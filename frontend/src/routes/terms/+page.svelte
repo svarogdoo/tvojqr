@@ -3,12 +3,12 @@
   import Navigation from "$lib/components/Navigation.svelte";
   import Seo from "$lib/components/Seo.svelte";
 
-  const lastUpdated = "23 June 2026";
+  const lastUpdated = "27 November 2026";
 </script>
 
 <Seo
   title="Terms of Use - HostingQr"
-  description="HostingQr Terms of Use for QR hosted pages, subscriptions, uploaded content, and acceptable use."
+  description="HostingQr Terms of Use for QR hosted pages, paid plans, manual invoicing, uploaded content, and acceptable use."
   path="/terms"
 />
 
@@ -44,12 +44,12 @@
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-stone-900">4. Subscriptions, Payments, Cancellations, And Refunds</h2>
+          <h2 class="text-xl font-semibold text-stone-900">4. Paid Plans, Invoices, Cancellations, And Refunds</h2>
           <p class="mt-3">
-            Paid plans are provided through the checkout and payment provider shown at purchase, including Polar where applicable. Your access to project tools depends on an active entitlement, subscription, trial, manually granted tier, or admin tier.
+            To request a paid plan, submit the contact form or contact us directly. We will confirm the selected plan and monthly or annual billing cycle, arrange setup, and issue invoices directly. Payment instructions and due dates will be shown on the invoice or agreed with you in writing. Access depends on an active paid plan, trial, manually granted tier, or admin tier.
           </p>
           <p class="mt-3">
-            If you cancel a paid subscription, access continues until the end of the paid billing period unless stated otherwise during checkout. Monthly plans are generally non-refundable once the billing period starts. Annual first purchases may be considered for refund within 14 days if the service was not materially used. Renewals are generally non-refundable unless required by law or caused by a billing error. Duplicate or accidental payments may be reviewed case by case.
+            You may cancel by contacting us. Unless agreed otherwise, access continues until the end of the invoiced period. Monthly plan fees are generally non-refundable once the billing period starts. Annual first payments may be considered for refund within 14 days if the service was not materially used. Renewals are generally non-refundable unless required by law or caused by a billing error. Duplicate or accidental payments may be reviewed case by case.
           </p>
         </section>
 
@@ -108,7 +108,7 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">12. Termination</h2>
           <p class="mt-3">
-            You may stop using the service or cancel your paid plan according to the checkout provider’s process. We may suspend or terminate access if you breach these Terms, misuse the service, create risk, fail to pay, or if we are required to do so by law or provider policy.
+            You may stop using the service or cancel your paid plan by contacting us. We may suspend or terminate access if you breach these Terms, misuse the service, create risk, fail to pay an invoice when due, or if we are required to do so by law.
           </p>
         </section>
 

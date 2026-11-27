@@ -36,6 +36,24 @@
     es: "Llamar al",
     hr: "Nazovi",
   };
+  const manualBillingNotices: Record<LanguageCode, { title: string; text: string }> = {
+    en: {
+      title: "Personal setup and invoicing.",
+      text: "Send this form and we will contact you to set up your plan. We will invoice you directly on your selected billing cycle; there is no online checkout.",
+    },
+    it: {
+      title: "Configurazione e fatturazione personali.",
+      text: "Invia questo modulo e ti contatteremo per configurare il piano. Ti fattureremo direttamente con la periodicità scelta; non è previsto il pagamento online.",
+    },
+    es: {
+      title: "Configuración y facturación personales.",
+      text: "Envía este formulario y te contactaremos para configurar el plan. Te facturaremos directamente según el ciclo elegido; no hay pago en línea.",
+    },
+    hr: {
+      title: "Osobno postavljanje i izdavanje računa.",
+      text: "Pošaljite obrazac i kontaktirat ćemo vas radi postavljanja paketa. Račun ćemo vam poslati izravno prema odabranom ciklusu; nema online naplate.",
+    },
+  };
 
   language.subscribe((value) => {
     currentLang = value;
@@ -102,10 +120,9 @@
 
         {#if isPaidPlanRequest}
           <div class="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-950">
-            <span class="font-semibold">Payments are almost ready.</span>
-            We are working on automating payment and it will be ready very soon.
-            For now, fill out this form and we will help you activate the
-            {selectedPlanLabel} plan manually.
+            <span class="font-semibold">{manualBillingNotices[currentLang].title}</span>
+            {manualBillingNotices[currentLang].text}
+            {selectedPlanLabel ? ` Selected plan: ${selectedPlanLabel}.` : ""}
           </div>
         {/if}
 

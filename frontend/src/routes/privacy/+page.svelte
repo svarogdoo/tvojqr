@@ -3,7 +3,7 @@
   import Navigation from "$lib/components/Navigation.svelte";
   import Seo from "$lib/components/Seo.svelte";
 
-  const lastUpdated = "23 July 2026";
+  const lastUpdated = "27 November 2026";
 </script>
 
 <Seo
@@ -35,7 +35,7 @@
             We collect account data such as your name, email address, authentication identifier, and session information. We also collect project data you create, including project names, slugs, language variants, QR-related public URLs, background settings, uploaded images or files, file names, generated image versions, and metadata needed to operate the service.
           </p>
           <p class="mt-3">
-            If you contact us, we collect the information you provide in the form or email, including your name, email address, message, optional language details, and optional uploaded files. If you subscribe to a paid plan, payment and billing details are handled by the checkout provider, such as Polar, and we receive subscription status information needed to unlock access.
+            If you contact us, we collect the information you provide in the form or email, including your name, email address, message, selected plan and billing cycle, optional language details, and optional uploaded files. For paid plans, we also keep billing schedules, invoice records, payment status, and related information needed to administer your account.
           </p>
           <p class="mt-3">
             On public marketing and legal pages, Cloudflare Web Analytics processes page-level usage and performance information to provide aggregate reports about pages viewed, referring pages, country, device and browser categories, and page performance. A beacon request necessarily reaches Cloudflare from the visitor's IP address, but Cloudflare states that it discards that address at the nearest data center and does not store it in its core analytics databases or logs. The service does not use cookies or browser storage and does not log query strings. We use these reports to understand traffic and improve HostingQr.
@@ -52,7 +52,7 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">4. How We Use Data</h2>
           <p class="mt-3">
-            We use data to provide accounts, authentication, hosted pages, uploads, language variants, QR-page access, support, subscription access, security, abuse prevention, service maintenance, legal compliance, and product improvement. We do not sell your personal data.
+            We use data to provide accounts, authentication, hosted pages, uploads, language variants, QR-page access, support, paid-plan access, invoicing, security, abuse prevention, service maintenance, legal compliance, and product improvement. We do not sell your personal data.
           </p>
         </section>
 
@@ -66,14 +66,14 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">6. Service Providers</h2>
           <p class="mt-3">
-            We use third-party providers to run the service. These may include Netlify for frontend hosting and domain/DNS services, Railway for backend/database hosting, Cloudflare for uploaded asset storage and privacy-first Web Analytics, Google for authentication, Polar for checkout/subscription handling where applicable, and our email provider for support and contact-form messages. These providers process data only as needed to provide their services to us.
+            We use third-party providers to run the service. These may include Netlify for frontend hosting and domain/DNS services, Railway for backend/database hosting, Cloudflare for uploaded asset and private invoice storage and privacy-first Web Analytics, Google for authentication, and our email provider for support, contact-form messages, and invoice delivery. These providers process data only as needed to provide their services to us.
           </p>
         </section>
 
         <section>
           <h2 class="text-xl font-semibold text-stone-900">7. Payments</h2>
           <p class="mt-3">
-            Payment details are processed by the payment provider shown during checkout, including Polar where applicable. We do not store full card details. We may store subscription tier, subscription status, customer identifiers, billing-period status, and related records needed to provide or restrict access.
+            HostingQr currently arranges paid plans and sends invoices directly rather than offering online checkout. Payment instructions and due dates are provided on the invoice or agreed with you directly. We may store your plan, billing cycle, invoice documents, invoice and payment status, and accounting records needed to provide access and meet legal obligations. We do not collect or store full card details.
           </p>
         </section>
 

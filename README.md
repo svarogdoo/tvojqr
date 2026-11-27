@@ -28,7 +28,7 @@ The app should become mostly autonomous:
 - A user comes in, creates an account, and manages their content without manual admin work.
 - The user controls their uploads and presentation from a simple dashboard/menu.
 - The system generates and maintains the public URL + QR code automatically.
-- The system also handles recurring payments/subscriptions automatically.
+- The owner handles onboarding and invoicing manually while the platform stores plan access, billing schedules, and customer invoice documents.
 
 ## Current Direction (What We Are Building Toward)
 
@@ -65,14 +65,14 @@ The intended control-panel flow is:
    - preview before final save/publish
 4. User saves changes and later retrieves the live project again from the dashboard.
 
-### Pricing & Payments
+### Pricing & Manual Invoicing
 
-To be fully autonomous, HostingQr should include built-in billing:
+For the initial launch, HostingQr uses assisted onboarding and manual invoicing:
 
-- Recurring payments (subscriptions)
-- Tier-based plans
-- Self-service plan upgrades/downgrades
-- Billing status visible in the user dashboard
+- Customers choose a tier and billing cycle, then send a contact request.
+- The owner confirms requirements, sets up or transfers the menu, and activates the tier.
+- The owner invoices customers directly on a monthly or annual schedule.
+- Billing schedule and invoice documents are visible in the customer account.
 
 The current product pricing is:
 
@@ -81,7 +81,7 @@ The current product pricing is:
 - Annual billing includes two months free.
 - A two-week free trial is available through the current contact-based onboarding flow.
 
-For now, billing and payment work is intentionally deferred until the core control-panel, upload, slug, preview, and public-page flows are working well.
+Automated checkout and recurring payment collection are intentionally deferred until the manual launch flow has been validated with customers.
 
 ### Public Hosted Page
 
@@ -169,6 +169,7 @@ Status markers for tasks:
 
 - `[DONE]` completed
 - `[PARTIAL]` started but needs another pass
+- `[DEFERRED]` intentionally postponed
 - No marker = not started yet
 
 ### 1. Front Page (Marketing / Landing)
@@ -345,21 +346,21 @@ Status markers for tasks:
 8.2.a Generate on demand vs persist generated assets
 8.3 Add QR regeneration rules if slug changes.
 
-### 9. Billing, Pricing & Payments (Deferred Until Core Product Flow Is Stable)
+### 9. Billing, Pricing & Manual Invoicing
 
 [DONE] 9.1 Define plan structure and pricing amounts.
 [DONE] 9.1.a Tier names
 [PARTIAL] 9.1.b Feature limits (projects and languages enforced; storage, traffic, file types remain)
 [PARTIAL] 9.1.c Free tier and/or free trial policy
 [DONE] 9.1.d Increase Digital Menu pricing to EUR 12 monthly or EUR 120 annually.
-9.2 [PARTIAL] Integrate recurring payments provider.
-9.2.a [PARTIAL] Subscription checkout temporarily routes paid-plan interest to contact form while Polar redirect is disabled.
-[DONE] 9.2.b Customer billing portal
-9.2.c [PARTIAL] Webhook handling for subscription events
+9.2 [DEFERRED] Integrate an automated recurring payments provider after validating the manual billing model.
+[DONE] 9.2.a Route paid-plan interest to the contact form with the selected plan and billing cycle.
+[DONE] 9.2.b Show billing schedules and owner-uploaded invoices in the customer account.
+9.2.c [DEFERRED] Activate subscription webhooks only if automated payments are introduced later.
 [PARTIAL] 9.3 Add billing status to dashboard.
 [DONE] 9.3.a Current plan
-9.3.b Renewal date
-9.3.c Payment status / failed payment warnings
+9.3.b [DONE] Next manual invoice date
+9.3.c Payment status / overdue invoice warnings
 [PARTIAL] 9.4 Implement plan enforcement.
 [DONE] 9.4.a Block/limit actions when user exceeds tier
 9.4.a.1 [DONE] Enforce project count and language count by tier.
@@ -501,7 +502,7 @@ Status markers for tasks:
 - What is the max upload size for MVP?
 - [DECIDED] Image compression MVP skips files under 500 KB and stores WebP only when it saves at least 15%.
 - Should preview changes be a temporary draft view or a fully generated unpublished public page?
-- Which payment provider should be used (for example Stripe)?
+- [DEFERRED] Which payment provider should be used if automated payments are introduced later?
 - What storage, upload-count, and traffic limits should supplement the current one-project/three-language plan limits?
 - [DECIDED] Offer a two-week free trial through contact-based onboarding initially.
 - How should failed payments affect hosted pages (grace period, soft lock, unpublish)?

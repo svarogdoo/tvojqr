@@ -1,16 +1,11 @@
 <script lang="ts">
-  import { apiFetch } from "$lib/api";
   import Footer from "$lib/components/Footer.svelte";
   import Navigation from "$lib/components/Navigation.svelte";
   import Seo from "$lib/components/Seo.svelte";
-  import { auth, startGoogleSignIn } from "$lib/stores/auth";
   import { language, type LanguageCode } from "$lib/stores/language";
   import { homepageCopy } from "$lib/homepageCopy";
-  import { get } from "svelte/store";
 
   type BillingCycle = "monthly" | "annual";
-
-  const usePolarCheckout = false;
 
   type Plan = {
     id: "standard" | "plus";
@@ -36,10 +31,10 @@
 
   let currentLang: LanguageCode = "en";
   const pricingMetaDescriptions: Record<LanguageCode, string> = {
-    en: "Choose a HostingQr plan and preview simple or multilanguage examples before checkout.",
-    it: "Scegli un piano HostingQr e guarda esempi semplici o multilingua prima del checkout.",
-    es: "Elige un plan de HostingQr y revisa ejemplos simples o multilingües antes de contratar.",
-    hr: "Odaberite HostingQr paket i pregledajte jednostavne ili višejezične primjere prije naplate.",
+    en: "Choose a HostingQr plan, send us your details, and receive personal setup help and invoices directly from us.",
+    it: "Scegli un piano HostingQr, inviaci i tuoi dati e ricevi assistenza personale per la configurazione e le fatture direttamente da noi.",
+    es: "Elige un plan de HostingQr, envíanos tus datos y recibe ayuda personal con la configuración y las facturas directamente de nosotros.",
+    hr: "Odaberite HostingQr paket, pošaljite nam svoje podatke i primite osobnu pomoć pri postavljanju te račune izravno od nas.",
   };
 
   language.subscribe((value) => {
@@ -52,47 +47,12 @@
     plus: copy.plans.plus,
   };
   let billingCycle: BillingCycle = "monthly";
-  let checkoutPlanId: string | null = null;
-  let checkoutError = "";
-
   function setBillingCycle(nextCycle: BillingCycle) {
     billingCycle = nextCycle;
   }
 
-  async function startCheckout(planId: string) {
-    checkoutError = "";
-
-    if (!usePolarCheckout) {
-      window.location.href = `/contact?plan=${encodeURIComponent(planId)}&billingCycle=${encodeURIComponent(billingCycle)}`;
-      return;
-    }
-
-    if (get(auth).status !== "authenticated") {
-      startGoogleSignIn();
-      return;
-    }
-
-    checkoutPlanId = planId;
-
-    try {
-      const response = await apiFetch("/api/billing/checkout", {
-        method: "POST",
-        body: JSON.stringify({
-          tier: planId,
-          billingCycle,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Checkout failed with status ${response.status}`);
-      }
-
-      const checkout = (await response.json()) as { checkoutUrl: string };
-      window.location.href = checkout.checkoutUrl;
-    } catch {
-      checkoutError = "Checkout is not available right now. Please try again or contact support.";
-      checkoutPlanId = null;
-    }
+  function requestPlan(planId: string) {
+    window.location.href = `/contact?plan=${encodeURIComponent(planId)}&billingCycle=${encodeURIComponent(billingCycle)}`;
   }
 </script>
 
@@ -148,7 +108,6 @@
         <article
           id={plan.id}
           class="group flex h-full flex-col rounded-[2.25rem] border border-stone-200 bg-white p-6 text-stone-900 shadow-[0_18px_50px_rgba(45,53,46,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-[0_26px_70px_rgba(45,53,46,0.12)] sm:p-7"
-          data-polar-tier={plan.id}
         >
           <div class="text-center">
             <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-100 text-stone-700">
@@ -225,12 +184,10 @@
             {/if}
             <button
               type="button"
-              on:click={() => startCheckout(plan.id)}
-              disabled={checkoutPlanId === plan.id}
+              on:click={() => requestPlan(plan.id)}
               class="inline-flex w-full items-center justify-center rounded-full bg-stone-900 px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800"
-              data-polar-plan={plan.id}
             >
-              {checkoutPlanId === plan.id ? "Opening checkout..." : planCopy[plan.id].button}
+              {planCopy[plan.id].button}
             </button>
           </div>
         </article>
@@ -252,12 +209,6 @@
       <span class="font-semibold text-stone-900">{copy.translationNote.label}:</span>
       {" "}{copy.translationNote.text}
     </p>
-
-    {#if checkoutError}
-      <p class="mx-auto mt-5 max-w-2xl rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-700">
-        {checkoutError}
-      </p>
-    {/if}
 
     <div class="mx-auto mt-10 max-w-3xl text-center">
       <p class="text-sm text-stone-600">
