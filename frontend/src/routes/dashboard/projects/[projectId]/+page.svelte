@@ -99,6 +99,7 @@
   let inviteEmail = "";
   let sendingInvitation = false;
   let invitationMessage = "";
+  let languageFeedback: { title: string; message: string; action: string } | null = null;
 
   $: hasFormChanges = form.name !== savedForm.name
     || form.slug !== savedForm.slug
@@ -762,46 +763,101 @@
 
   async function addLanguage(languageCode: string) {
     if (!project) {
-      return;
+      return false;
     }
 
     if (addingLanguage || removingLanguageCode || changingDefaultLanguageCode) {
-      return;
+      return false;
     }
 
     if (selectedMenuType === "image" && hasImageMenuChanges) {
       showSnackbar("Save your image changes before adding another language.", "error");
-      return;
+      return false;
     }
 
     const option = availableLanguageOptions.find((candidate) => candidate.code === languageCode);
     if (!option) {
-      showSnackbar("No more languages are available to add.", "error");
-      return;
+      languageFeedback = {
+        title: "Language couldn't be added",
+        message: "No additional supported languages are available for this menu.",
+        action: "Your existing menu is unchanged.",
+      };
+      return false;
     }
 
     addingLanguage = true;
+    languageFeedback = null;
     try {
       const response = await apiFetch(`/api/projects/${project.id}/languages`, {
         method: "POST",
         body: JSON.stringify({ languageCode: option.code, displayName: option.name }),
       });
+      const responseText = await response.text();
 
       if (!response.ok) {
-        const body = (await response.json()) as { message?: string };
-        showSnackbar(body.message ?? "Unable to add language.", "error");
-        return;
+        let message = response.status === 401
+          ? "Your session has expired."
+          : response.status === 403
+            ? "You do not have permission to change this menu."
+            : response.status >= 500
+              ? "The server could not add this language right now."
+              : "The language could not be added.";
+
+        if (responseText.trim()) {
+          try {
+            const body = JSON.parse(responseText) as { detail?: string; message?: string };
+            message = body.message ?? body.detail ?? message;
+          } catch {
+            // Infrastructure responses may be plain text or HTML; keep the useful fallback.
+          }
+        }
+
+        languageFeedback = {
+          title: `${option.name} wasn't added`,
+          message,
+          action: response.status === 401
+            ? "Sign in again, then retry. Your existing menu is unchanged."
+            : response.status === 409
+              ? "Review your existing languages or plan allowance. Your existing menu is unchanged."
+              : "Wait a moment and try again. Your existing menu is unchanged.",
+        };
+        return false;
       }
 
-      project = (await response.json()) as ProjectDetail;
+      if (!responseText.trim()) {
+        languageFeedback = {
+          title: `${option.name} needs confirmation`,
+          message: "The server accepted the request but did not return the updated menu details.",
+          action: "Refresh the page before trying again so you do not add the language twice.",
+        };
+        return false;
+      }
+
+      try {
+        project = JSON.parse(responseText) as ProjectDetail;
+      } catch {
+        languageFeedback = {
+          title: `${option.name} needs confirmation`,
+          message: "The server returned an unreadable confirmation instead of the updated menu details.",
+          action: "Refresh the page before trying again so you do not add the language twice.",
+        };
+        return false;
+      }
+
       savedAssetOrderIds = project.assets.map((asset) => asset.id);
       mixedAssetOrderIds = project.assets.map((asset) => savedOrderId(asset.id));
       baselineSavedAssetOrderIds = [...savedAssetOrderIds];
       baselineLanguages = project.languages.map((language) => ({ ...language }));
       activeImageLanguageCode = option.code;
       showSnackbar("Language added.", "success");
+      return true;
     } catch {
-      showSnackbar("Unable to add language.", "error");
+      languageFeedback = {
+        title: `${option.name} wasn't added`,
+        message: "HostingQr could not reach the server to add this language.",
+        action: "Check your connection and try again. Your existing menu is unchanged.",
+      };
+      return false;
     } finally {
       addingLanguage = false;
     }
@@ -1345,6 +1401,9 @@
                 adding={addingLanguage}
                 {removingLanguageCode}
                 {changingDefaultLanguageCode}
+                feedbackTitle={languageFeedback?.title ?? ""}
+                feedbackMessage={languageFeedback?.message ?? ""}
+                feedbackAction={languageFeedback?.action ?? ""}
                 onAdd={addLanguage}
                 onRemove={removeLanguage}
                 onMakeDefault={makeDefaultLanguage}
@@ -1475,6 +1534,9 @@
                 {addingLanguage}
                 {removingLanguageCode}
                 {changingDefaultLanguageCode}
+                languageFeedbackTitle={languageFeedback?.title ?? ""}
+                languageFeedbackMessage={languageFeedback?.message ?? ""}
+                languageFeedbackAction={languageFeedback?.action ?? ""}
                 onAddLanguage={addLanguage}
                 onRemoveLanguage={removeLanguage}
                 onMakeDefaultLanguage={makeDefaultLanguage}

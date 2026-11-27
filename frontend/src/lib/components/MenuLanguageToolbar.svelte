@@ -7,7 +7,10 @@
   export let adding = false;
   export let removingLanguageCode = "";
   export let changingDefaultLanguageCode = "";
-  export let onAdd: (languageCode: string) => void | Promise<void>;
+  export let feedbackTitle = "";
+  export let feedbackMessage = "";
+  export let feedbackAction = "";
+  export let onAdd: (languageCode: string) => boolean | Promise<boolean>;
   export let onRemove: (language: ProjectLanguageVariant) => void | Promise<void>;
   export let onMakeDefault: (language: ProjectLanguageVariant) => void | Promise<void>;
 
@@ -27,8 +30,10 @@
 
   async function addLanguage(languageCode: string) {
     dropdownOpen = false;
-    await onAdd(languageCode);
-    activeLanguageCode = languageCode;
+    const added = await onAdd(languageCode);
+    if (added) {
+      activeLanguageCode = languageCode;
+    }
   }
 </script>
 
@@ -77,4 +82,17 @@
       {/if}
     </div>
   </div>
+
+  {#if feedbackMessage}
+    <div class="mt-3 flex gap-3 rounded-xl border border-[rgba(165,93,79,0.18)] bg-[rgba(249,238,234,0.78)] px-4 py-3.5 text-[color:var(--error-strong)]" role="alert" aria-live="assertive">
+      <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/80 text-sm font-bold" aria-hidden="true">!</span>
+      <div class="min-w-0">
+        <p class="text-sm font-semibold">{feedbackTitle}</p>
+        <p class="mt-1 text-sm leading-6 text-stone-700">{feedbackMessage}</p>
+        {#if feedbackAction}
+          <p class="mt-1 text-xs font-medium leading-5 text-stone-600">{feedbackAction}</p>
+        {/if}
+      </div>
+    </div>
+  {/if}
 </div>

@@ -90,6 +90,22 @@ public sealed class ProjectEndpointTests
     }
 
     [Fact]
+    public async Task PostProjectLanguage_ReturnsStructuredConflictMessage()
+    {
+        await using TestApplicationFactory factory = new(authenticated: true);
+        HttpClient client = factory.CreateClient();
+
+        HttpResponseMessage response = await client.PostAsJsonAsync(
+            "/api/projects/11111111-1111-1111-1111-111111111111/languages",
+            new CreateProjectLanguageRequest("es", "Spanish"));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Dictionary<string, string>? payload = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
+        Assert.NotNull(payload);
+        Assert.Equal("Your Digital Menu plan includes up to 3 languages per project.", payload["message"]);
+    }
+
+    [Fact]
     public async Task GetCurrentUser_ReturnsAuthenticatedUser()
     {
         await using TestApplicationFactory factory = new(authenticated: true);
@@ -331,6 +347,11 @@ public sealed class ProjectEndpointTests
 
         public Task<ProjectDetailResponse?> AddLanguageAsync(Guid projectId, CreateProjectLanguageRequest request, CancellationToken cancellationToken = default)
         {
+            if (request.LanguageCode == "es")
+            {
+                throw new InvalidOperationException("Your Digital Menu plan includes up to 3 languages per project.");
+            }
+
             IReadOnlyList<ProjectLanguageVariantResponse> languages = [..Languages, new ProjectLanguageVariantResponse(Guid.NewGuid(), request.LanguageCode, request.DisplayName, false, 1)];
             return Task.FromResult<ProjectDetailResponse?>(new ProjectDetailResponse(projectId, "Summer Menu", "summer-menu", "active", "image", "UTC", "#f8f7f3", DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, 0, null, languages, []));
         }

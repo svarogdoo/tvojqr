@@ -18,7 +18,10 @@
   export let addingLanguage = false;
   export let removingLanguageCode = "";
   export let changingDefaultLanguageCode = "";
-  export let onAddLanguage: (languageCode: string) => void | Promise<void>;
+  export let languageFeedbackTitle = "";
+  export let languageFeedbackMessage = "";
+  export let languageFeedbackAction = "";
+  export let onAddLanguage: (languageCode: string) => boolean | Promise<boolean>;
   export let onRemoveLanguage: (language: ProjectLanguageVariant) => void | Promise<void>;
   export let onMakeDefaultLanguage: (language: ProjectLanguageVariant) => void | Promise<void>;
 
@@ -48,6 +51,8 @@
   let loading = true;
   let saving = false;
   let error = "";
+  let errorTitle = "";
+  let errorAction = "";
   let activeLanguageCode = "en";
   let expandedCategoryId = "";
   let savedItemIds = new Set<string>();
@@ -83,23 +88,38 @@
   async function loadMenu() {
     loading = true;
     error = "";
+    errorTitle = "";
+    errorAction = "";
     loadedSuccessfully = false;
     try {
       const response = await apiFetch(`/api/projects/${projectId}/digital-menu`);
+      const responseText = await response.text();
       if (!response.ok) {
         let message = response.status === 404
           ? "The Digital Menu service or project could not be found. Refresh after restarting the backend."
           : `Digital Menu could not be loaded (${response.status}).`;
-        try {
-          const body = (await response.json()) as { message?: string };
-          message = body.message ?? message;
-        } catch {
-          // Empty API responses still get the status-specific message above.
+        if (responseText.trim()) {
+          try {
+            const body = JSON.parse(responseText) as { detail?: string; message?: string };
+            message = body.message ?? body.detail ?? message;
+          } catch {
+            // Empty or non-JSON infrastructure responses use the status-specific fallback.
+          }
         }
         throw new Error(message);
       }
 
-      const loadedMenu = (await response.json()) as DigitalMenu;
+      if (!responseText.trim()) {
+        throw new Error("The server did not return the Digital Menu details.");
+      }
+
+      let loadedMenu: DigitalMenu;
+      try {
+        loadedMenu = JSON.parse(responseText) as DigitalMenu;
+      } catch {
+        throw new Error("The server returned an unreadable Digital Menu response.");
+      }
+
       menu = !loadedMenu.timeZoneConfigured && browserTimeZone
         ? { ...loadedMenu, timeZone: browserTimeZone }
         : loadedMenu;
@@ -109,7 +129,9 @@
       loadedSuccessfully = true;
       synchronizedLanguageCodes = sortedLanguages.map((language) => language.languageCode).sort().join(",");
     } catch (caught) {
+      errorTitle = "Digital Menu couldn't be loaded";
       error = caught instanceof Error ? caught.message : "Unable to load the digital menu right now.";
+      errorAction = "Refresh the page or try again in a moment.";
     } finally {
       loading = false;
     }
@@ -319,23 +341,46 @@
     if (!loadedSuccessfully) return;
     saving = true;
     error = "";
+    errorTitle = "";
+    errorAction = "";
     try {
       const response = await apiFetch(`/api/projects/${projectId}/digital-menu`, {
         method: "PUT",
         body: JSON.stringify(menu),
       });
+      const responseText = await response.text();
       if (!response.ok) {
-        const body = (await response.json()) as { message?: string };
-        throw new Error(body.message ?? "Unable to save the digital menu.");
+        let message = "Unable to save the Digital Menu.";
+        if (responseText.trim()) {
+          try {
+            const body = JSON.parse(responseText) as { detail?: string; message?: string };
+            message = body.message ?? body.detail ?? message;
+          } catch {
+            // Empty or non-JSON infrastructure responses use the friendly fallback.
+          }
+        }
+        throw new Error(message);
       }
 
-      menu = (await response.json()) as DigitalMenu;
+      if (!responseText.trim()) {
+        errorAction = "Refresh the page before saving again so changes are not submitted twice.";
+        throw new Error("The server accepted the menu but did not return confirmation.");
+      }
+
+      try {
+        menu = JSON.parse(responseText) as DigitalMenu;
+      } catch {
+        errorAction = "Refresh the page before saving again so changes are not submitted twice.";
+        throw new Error("The server returned an unreadable save confirmation.");
+      }
+
       baseline = JSON.stringify(menu);
       savedItemIds = new Set(menu.categories.flatMap((category) => category.items.map((item) => item.id)));
       showSnackbar("Digital menu saved.", "success");
     } catch (caught) {
+      errorTitle = "Menu changes weren't saved";
       error = caught instanceof Error ? caught.message : "Unable to save the digital menu.";
-      showSnackbar(error, "error");
+      errorAction ||= "Your edits are still in the editor. Review the message and try again.";
     } finally {
       saving = false;
     }
@@ -346,9 +391,14 @@
   {#if loading}
     <div class="rounded-2xl border border-stone-200 bg-white p-5 text-sm text-stone-600">Loading digital menu...</div>
   {:else if !loadedSuccessfully}
-    <div class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
-      <p>{error || "Unable to load the digital menu right now."}</p>
-      <button type="button" class="mt-3 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white" on:click={loadMenu}>Try again</button>
+    <div class="flex gap-3 rounded-2xl border border-[rgba(165,93,79,0.18)] bg-[rgba(249,238,234,0.78)] p-5 text-[color:var(--error-strong)]" role="alert">
+      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/80 text-sm font-bold" aria-hidden="true">!</span>
+      <div>
+        <p class="font-semibold">{errorTitle || "Digital Menu couldn't be loaded"}</p>
+        <p class="mt-1 text-sm leading-6 text-stone-700">{error || "Unable to load the Digital Menu right now."}</p>
+        {#if errorAction}<p class="mt-1 text-xs font-medium leading-5 text-stone-600">{errorAction}</p>{/if}
+        <button type="button" class="mt-3 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white" on:click={loadMenu}>Try again</button>
+      </div>
     </div>
   {:else}
     <div class="grid gap-3 sm:grid-cols-2">
@@ -381,6 +431,9 @@
         adding={addingLanguage}
         {removingLanguageCode}
         {changingDefaultLanguageCode}
+        feedbackTitle={languageFeedbackTitle}
+        feedbackMessage={languageFeedbackMessage}
+        feedbackAction={languageFeedbackAction}
         onAdd={onAddLanguage}
         onRemove={onRemoveLanguage}
         onMakeDefault={onMakeDefaultLanguage}
@@ -393,7 +446,14 @@
     </div>
 
     {#if error}
-      <p class="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+      <div class="mt-4 flex gap-3 rounded-2xl border border-[rgba(165,93,79,0.18)] bg-[rgba(249,238,234,0.78)] px-4 py-3.5 text-[color:var(--error-strong)]" role="alert" aria-live="assertive">
+        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/80 text-sm font-bold" aria-hidden="true">!</span>
+        <div>
+          <p class="text-sm font-semibold">{errorTitle || "Digital Menu needs attention"}</p>
+          <p class="mt-1 text-sm leading-6 text-stone-700">{error}</p>
+          {#if errorAction}<p class="mt-1 text-xs font-medium leading-5 text-stone-600">{errorAction}</p>{/if}
+        </div>
+      </div>
     {/if}
 
     {#if menu.categories.length === 0}

@@ -299,6 +299,7 @@ Status markers for tasks:
 [DONE] 6.2.f.11 Move language management into a shared Menu Editor toolbar and add a focused Image Menu editor tab.
 [DONE] 6.2.f.12 Support default-language changes, safe immediate language removal, and touch-friendly Image Menu ordering from the editor toolbar.
 [DONE] 6.2.f.13 Upload, replace, and remove a language-independent Digital Menu cover image from General Settings.
+[DONE] 6.2.f.14 Show structured inline feedback and safely handle empty API responses for Digital Menu language and save failures.
 [DONE] 6.2.g Manage languages
 [DONE] 6.2.g.1 Add/remove language sections in the project editor.
 [DONE] 6.2.g.2 Upload images into a selected language section.
