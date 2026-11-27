@@ -143,21 +143,18 @@
   }
 </script>
 
-<div class="rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-5 py-5 shadow-sm sm:px-6">
-  <div class="grid gap-5 xl:grid-cols-[0.85fr_1.15fr] xl:items-start">
-    <div class="rounded-[1.5rem] border border-stone-200 bg-white px-5 py-5 shadow-sm">
+<div class="min-w-0 rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm sm:p-5">
+  <div class="grid min-w-0 gap-3 xl:grid-cols-[0.85fr_1.15fr] xl:items-start">
+    <div class="min-w-0 rounded-[1.25rem] border border-stone-200 bg-white p-4 shadow-sm">
       <p class="text-xs uppercase tracking-[0.18em] text-stone-500">QR builder</p>
-      <p class="mt-2 text-sm leading-7 text-stone-600">
-        Preview how your QR code will look, choose a style and colors, then download the version you want to print or display.
-      </p>
-      <div class="mt-5 grid gap-4">
+      <div class="mt-3 grid gap-3">
         <div>
         <p class="mb-2 text-sm font-medium text-stone-700">Style</p>
         <div class="flex flex-wrap gap-2">
           {#each presetEntries as entry}
             <button
               type="button"
-              class={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${selectedPreset === entry.key
+              class={`rounded-full border px-3 py-2 text-sm font-medium transition-colors ${selectedPreset === entry.key
                 ? "border-stone-900 bg-stone-900 text-white"
                 : "border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:text-stone-900"}`}
               on:click={() => (selectedPreset = entry.key)}
@@ -168,10 +165,10 @@
         </div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
         <label class="block">
           <span class="mb-2 block text-sm font-medium text-stone-700">QR color</span>
-          <div class="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3">
+          <div class="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 py-2.5">
             <input type="color" bind:value={dotColor} class="h-9 w-12 rounded border-0 bg-transparent p-0" />
             <span class="text-sm text-stone-600">{dotColor}</span>
           </div>
@@ -179,7 +176,7 @@
 
         <label class="block">
           <span class="mb-2 block text-sm font-medium text-stone-700">Background</span>
-          <div class="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3">
+          <div class="flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 py-2.5">
             <input type="color" bind:value={backgroundColor} class="h-9 w-12 rounded border-0 bg-transparent p-0" />
             <span class="text-sm text-stone-600">{backgroundColor}</span>
           </div>
@@ -188,12 +185,12 @@
       </div>
     </div>
 
-    <div class="grid gap-4">
-      <div class="rounded-[1.5rem] border border-stone-200 bg-white p-4 shadow-sm">
+    <div class="grid min-w-0 gap-3">
+      <div class="min-w-0 rounded-[1.25rem] border border-stone-200 bg-white p-3 shadow-sm">
         <div bind:this={qrMount} class="flex min-h-[200px] items-center justify-center sm:min-h-[220px]"></div>
       </div>
 
-      <div class="rounded-[1.5rem] border border-stone-200 bg-white px-5 py-5 shadow-sm">
+      <div class="min-w-0 rounded-[1.25rem] border border-stone-200 bg-white p-4 shadow-sm">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div class="min-w-0">
           <p class="text-sm font-medium text-stone-700">Target</p>
@@ -215,7 +212,7 @@
         </button>
       </div>
 
-      <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div class="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 sm:flex sm:flex-wrap">
         <button type="button" class="btn-primary w-full text-sm sm:w-auto" on:click={() => downloadQr("png")}>
           Download PNG
         </button>

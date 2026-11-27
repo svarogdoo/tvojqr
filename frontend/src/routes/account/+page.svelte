@@ -63,11 +63,11 @@
 <svelte:head><title>Account & billing - HostingQr</title><meta name="robots" content="noindex, nofollow" /></svelte:head>
 <Navigation />
 
-<div class="min-h-screen bg-[rgba(243,244,246,0.98)] px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-[rgba(243,244,246,0.98)] px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:px-8">
   <main class="mx-auto max-w-5xl">
-    <div class="mb-8 max-w-2xl">
-      <h1 class="text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">Account & billing</h1>
-      <p class="mt-4 text-base leading-7 text-stone-600">Review your menus, billing schedule, and invoice documents.</p>
+    <div class="mb-5 max-w-2xl sm:mb-7">
+      <h1 class="text-3xl font-semibold tracking-tight text-stone-900 sm:text-5xl">Account & billing</h1>
+      <p class="mt-2 text-sm leading-6 text-stone-600 sm:text-base">Your account, service, and invoices.</p>
     </div>
 
     {#if $auth.status === "anonymous"}
@@ -76,22 +76,29 @@
       <section class="rounded-[2rem] border border-stone-200 bg-white p-8 text-stone-600 shadow-sm">Loading account settings...</section>
     {:else if $auth.status === "authenticated"}
       {#if error}<p class="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>{/if}
-      <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <section class="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+        <section class="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
           <p class="text-xs uppercase tracking-[0.2em] text-stone-500">Account details</p>
-          <div class="mt-6 space-y-5"><div><p class="text-sm text-stone-500">Name</p><p class="mt-1 text-lg font-semibold">{$auth.user.displayName}</p></div><div><p class="text-sm text-stone-500">Email</p><p class="mt-1 break-all text-lg font-semibold">{$auth.user.email}</p></div><div><p class="text-sm text-stone-500">Joined</p><p class="mt-1 text-lg font-semibold">{formatDate(summary?.joinedAt)}</p></div></div>
+          <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+            <div><p class="text-xs text-stone-500">Name</p><p class="mt-1 font-semibold">{$auth.user.displayName}</p></div>
+            <div><p class="text-xs text-stone-500">Joined</p><p class="mt-1 font-semibold">{formatDate(summary?.joinedAt)}</p></div>
+            <div class="col-span-2"><p class="text-xs text-stone-500">Email</p><p class="mt-1 break-all font-semibold">{$auth.user.email}</p></div>
+          </div>
         </section>
 
-        <section class="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <div class="flex items-start justify-between gap-4"><div><p class="text-xs uppercase tracking-[0.2em] text-stone-500">Your service</p><h2 class="mt-3 text-2xl font-semibold">{formatMenuTypes(summary?.menuTypes)}</h2></div><span class={`rounded-full border px-3 py-1 text-xs font-medium ${summary?.billingActive ? "border-green-200 bg-green-50 text-green-800" : "border-stone-200 bg-stone-100 text-stone-600"}`}>{summary?.billingActive === true ? "Active" : summary?.billingActive === false ? "Inactive" : "Not set"}</span></div>
-          <div class="mt-6 grid gap-4 rounded-3xl border border-stone-200 bg-stone-50 p-5 sm:grid-cols-3"><div><p class="text-xs uppercase tracking-wider text-stone-500">Plan</p><p class="mt-1 font-semibold capitalize">{summary?.billingCycle ?? "Not set"}</p></div><div><p class="text-xs uppercase tracking-wider text-stone-500">Last invoice</p><p class="mt-1 font-semibold">{formatDate(summary?.lastInvoiceDate)}</p></div><div><p class="text-xs uppercase tracking-wider text-stone-500">Next invoice</p><p class="mt-1 font-semibold">{formatDate(summary?.nextInvoiceDate)}</p></div></div>
-          <p class="mt-5 text-sm leading-6 text-stone-500">Billing details are maintained by HostingQr. Contact support if anything needs to be corrected.</p>
+        <section class="rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+          <div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-[0.2em] text-stone-500">Your service</p><h2 class="mt-2 text-xl font-semibold sm:text-2xl">{formatMenuTypes(summary?.menuTypes)}</h2></div><span class={`rounded-full border px-3 py-1 text-xs font-medium ${summary?.billingActive ? "border-green-200 bg-green-50 text-green-800" : "border-stone-200 bg-stone-100 text-stone-600"}`}>{summary?.billingActive === true ? "Active" : summary?.billingActive === false ? "Inactive" : "Not set"}</span></div>
+          <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-stone-200 bg-stone-50 p-4">
+            <div><p class="text-[0.65rem] uppercase tracking-wider text-stone-500">Plan</p><p class="mt-1 text-sm font-semibold capitalize">{summary?.billingCycle ?? "Not set"}</p></div>
+            <div><p class="text-[0.65rem] uppercase tracking-wider text-stone-500">Last invoice</p><p class="mt-1 text-sm font-semibold">{formatDate(summary?.lastInvoiceDate)}</p></div>
+            <div><p class="text-[0.65rem] uppercase tracking-wider text-stone-500">Next invoice</p><p class="mt-1 text-sm font-semibold">{formatDate(summary?.nextInvoiceDate)}</p></div>
+          </div>
         </section>
       </div>
 
-      <section class="mt-6 rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-stone-500">Invoices</p><h2 class="mt-2 text-2xl font-semibold">Invoice documents</h2>
-        {#if invoices.length === 0}<div class="mt-6 rounded-3xl border border-dashed border-stone-300 bg-stone-50 px-5 py-8 text-center text-sm text-stone-600">No invoices have been uploaded yet.</div>{:else}<div class="mt-6 divide-y divide-stone-100 overflow-hidden rounded-3xl border border-stone-200">{#each invoices as invoice}<div class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold">{invoice.originalFileName}</p><p class="mt-1 text-sm text-stone-500">Invoice date: {formatDate(invoice.invoiceDate)}</p></div><button type="button" class="btn-secondary text-sm" on:click={() => downloadInvoice(invoice)}>Download PDF</button></div>{/each}</div>{/if}
+      <section class="mt-4 rounded-[1.5rem] border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+        <h2 class="text-xl font-semibold">Invoices</h2>
+        {#if invoices.length === 0}<div class="mt-4 rounded-2xl border border-dashed border-stone-300 bg-stone-50 px-5 py-6 text-center text-sm text-stone-600">No invoices yet.</div>{:else}<div class="mt-4 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200">{#each invoices as invoice}<div class="flex items-center justify-between gap-3 p-4"><div class="min-w-0"><p class="truncate text-sm font-semibold">{invoice.originalFileName}</p><p class="mt-1 text-xs text-stone-500">{formatDate(invoice.invoiceDate)}</p></div><button type="button" class="btn-secondary shrink-0 text-sm" on:click={() => downloadInvoice(invoice)}>Download</button></div>{/each}</div>{/if}
       </section>
     {/if}
   </main>

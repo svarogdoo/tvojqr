@@ -1174,7 +1174,7 @@
 
 <Navigation />
 
-<div class="min-h-screen px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+<div class="min-h-screen px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8">
   <div class="mx-auto max-w-5xl">
     <a href="/dashboard" class="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-stone-500 transition-colors hover:text-stone-900">
       <span class="text-sm leading-none" aria-hidden="true">←</span>
@@ -1222,15 +1222,25 @@
         {/if}
       </section>
     {:else if project || isDraft}
-      <section class="rounded-[2rem] border border-black/8 bg-white/96 p-6 shadow-[0_20px_50px_rgba(45,53,46,0.09)] sm:p-10">
-          <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <div class="mb-2 flex flex-wrap items-center gap-2">
+      <section class="rounded-[1.75rem] border border-black/8 bg-white/96 p-4 shadow-[0_20px_50px_rgba(45,53,46,0.09)] sm:p-8">
+          <div class="mb-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
                 <p class="text-sm font-medium uppercase tracking-[0.2em] text-stone-500">Project settings</p>
                 <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600">{selectedMenuType === "digital" ? "Digital Menu" : "Image Menu"}</span>
               </div>
-              <div class="mt-1 flex flex-wrap items-center gap-3">
-                <h1 class="text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">{project?.name || form.name || "New project"}</h1>
+              {#if !isDraft}
+                <span class={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${project?.status === "disabled"
+                  ? "border-stone-200 bg-stone-100 text-stone-500"
+                  : "border-[rgba(77,106,83,0.14)] bg-[rgba(236,245,238,0.7)] text-[color:var(--success-strong)]"}`}>
+                  {project?.status === "disabled" ? "Disabled" : "Active"}
+                </span>
+              {:else}
+                <span class="shrink-0 rounded-full border border-stone-200 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-500">Draft</span>
+              {/if}
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+                <h1 class="min-w-0 text-3xl font-semibold tracking-tight text-stone-900 sm:text-5xl">{project?.name || form.name || "New project"}</h1>
                 {#if project?.slug}
                   <a
                     href={`/${project.slug}`}
@@ -1245,33 +1255,18 @@
                     </svg>
                   </a>
                 {/if}
-              </div>
-              <div class="mt-4 flex flex-wrap items-center gap-3">
-                <p class="text-base leading-7 text-stone-600">Update the core identity for this hosted page now. Uploads, language variants, preview, and publish flow can follow on top of these settings.</p>
-              </div>
             </div>
-            {#if !isDraft}
-              <span class={`w-fit rounded-full border px-3 py-1.5 text-sm font-medium ${project?.status === "disabled"
-                ? "border-stone-200 bg-stone-100 text-stone-500"
-                : "border-[rgba(77,106,83,0.14)] bg-[rgba(236,245,238,0.7)] text-[color:var(--success-strong)]"}`}>
-                {project?.status === "disabled" ? "Disabled" : "Active"}
-              </span>
-            {:else}
-              <span class="w-fit rounded-full border border-stone-200 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-500">
-                Draft
-              </span>
-            {/if}
           </div>
 
           {#if selectedMenuType}
-            <div class="mb-6 rounded-2xl border border-stone-200 bg-stone-100 p-1" role="tablist" aria-label="Project editor sections">
+            <div class="mb-4 rounded-2xl border border-stone-200 bg-stone-100 p-1" role="tablist" aria-label="Project editor sections">
               <div class="grid grid-cols-2 gap-1">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeEditorTab === "general"}
                   on:click={() => activeEditorTab = "general"}
-                  class={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${activeEditorTab === "general" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-800"}`}
+                  class={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${activeEditorTab === "general" ? "bg-[rgba(255,255,255,1)] text-stone-900 shadow-sm" : "bg-transparent text-stone-500 hover:text-stone-800"}`}
                 >
                   General Settings
                 </button>
@@ -1281,7 +1276,7 @@
                   aria-selected={activeEditorTab === "menu"}
                   on:click={() => activeEditorTab = "menu"}
                   disabled={isDraft}
-                  class={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${activeEditorTab === "menu" ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-800"} disabled:cursor-not-allowed disabled:opacity-45`}
+                  class={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${activeEditorTab === "menu" ? "bg-[rgba(255,255,255,1)] text-stone-900 shadow-sm" : "bg-transparent text-stone-500 hover:text-stone-800"} disabled:cursor-not-allowed disabled:opacity-45`}
                 >
                   Menu Editor
                 </button>
@@ -1289,8 +1284,8 @@
             </div>
           {/if}
 
-          <div class="grid gap-5">
-            <div class="rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-6 py-5 shadow-sm" class:hidden={activeEditorTab === "menu"}>
+          <div class="grid min-w-0 gap-3 sm:gap-4 [&>*]:min-w-0">
+            <div class="rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm sm:px-5" class:hidden={activeEditorTab === "menu"}>
               <p class="text-xs uppercase tracking-[0.18em] text-stone-500">Project name</p>
               <input
                 bind:value={form.name}
@@ -1300,11 +1295,11 @@
                 placeholder="Project title"
               />
             </div>
-            <div class="rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-6 py-5 shadow-sm" class:hidden={activeEditorTab === "menu"}>
+            <div class="rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm sm:px-5" class:hidden={activeEditorTab === "menu"}>
               <p class="text-xs uppercase tracking-[0.18em] text-stone-500">Active slug</p>
-              <div class="mt-3 flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-2 lg:flex-row lg:items-stretch">
-                <div class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[1rem] border border-stone-200 bg-stone-50 sm:flex-row">
-                  <span class="flex items-center border-b border-stone-200 px-4 py-2 text-sm text-stone-500 sm:border-b-0 sm:border-r sm:py-0">
+              <div class="mt-3 flex flex-col gap-2 rounded-2xl border border-stone-200 bg-white p-2 lg:flex-row lg:items-stretch">
+                <div class="flex min-w-0 flex-1 overflow-hidden rounded-[1rem] border border-stone-200 bg-stone-50">
+                  <span class="flex items-center border-r border-stone-200 px-3 text-xs text-stone-500 sm:px-4 sm:text-sm">
                     hostingqr.com/
                   </span>
                   <input
@@ -1314,7 +1309,7 @@
                   />
                 </div>
 
-                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-nowrap lg:items-stretch">
+                <div class="grid grid-cols-2 gap-2 lg:flex lg:flex-nowrap lg:items-stretch">
                   <button
                     type="button"
                     class="btn-secondary w-full text-sm lg:w-28"
@@ -1340,11 +1335,10 @@
                 <p class="mt-3 text-sm text-[color:var(--error-strong)]">{slugError}</p>
               {/if}
             </div>
-            <div class="rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-6 py-5 shadow-sm" class:hidden={activeEditorTab === "menu"}>
+            <div class="rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm sm:px-5" class:hidden={activeEditorTab === "menu"}>
               <p class="text-xs uppercase tracking-[0.18em] text-stone-500">Public page background</p>
-              <p class="mt-2 text-sm leading-7 text-stone-600">Choose the background color visitors see behind your menu.</p>
-              <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label class="flex h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 sm:w-auto">
+              <div class="mt-3 grid grid-cols-[1fr_1fr] gap-2 sm:flex sm:items-center">
+                <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 sm:w-auto">
                   <span class="text-sm font-medium text-stone-700">Color</span>
                   <input
                     type="color"
@@ -1360,15 +1354,11 @@
                   class="block w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 font-mono text-sm text-stone-900 outline-none transition-all focus:border-stone-400 sm:max-w-40"
                   aria-label="Background color hex value"
                 />
-                <div class="h-14 rounded-2xl border border-stone-200 px-5 py-3 text-sm text-stone-600 sm:flex-1" style={`background-color: ${form.backgroundColor};`}>
-                  Preview
-                </div>
               </div>
             </div>
             {#if selectedMenuType === "digital"}
-              <div class="rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-6 py-5 shadow-sm" class:hidden={activeEditorTab === "menu"}>
+              <div class="rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm sm:px-5" class:hidden={activeEditorTab === "menu"}>
                 <p class="text-xs uppercase tracking-[0.18em] text-stone-500">Restaurant cover</p>
-                <p class="mt-2 text-sm leading-7 text-stone-600">Add a wide restaurant or food photo to the top of your public menu.</p>
                 {#if project?.coverImage}
                   <div class="mt-4 overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white">
                     <img src={toApiUrl(project.coverImage.url)} alt="Current restaurant cover" class="aspect-[16/7] w-full object-cover" />
@@ -1383,7 +1373,7 @@
                     </div>
                   </div>
                 {:else if project}
-                  <label class="mt-4 flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-stone-300 bg-white px-5 py-7 text-center transition-colors hover:border-stone-400 hover:bg-stone-50">
+                  <label class="mt-3 flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-stone-300 bg-white px-5 py-5 text-center transition-colors hover:border-stone-400 hover:bg-stone-50">
                     <span class="text-sm font-semibold text-stone-800">{uploadingCover ? "Uploading..." : "Choose cover image"}</span>
                     <span class="mt-1 text-xs text-stone-500">JPG, PNG, WebP, or GIF</span>
                     <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" on:change={uploadCoverImage} disabled={uploadingCover} />
@@ -1448,24 +1438,25 @@
                 </section>
               {/each}
 
-              <div class="sticky bottom-4 z-10 mt-4 rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-[0_16px_40px_rgba(45,53,46,0.16)] backdrop-blur sm:flex sm:items-center sm:justify-between">
-                <p class="px-2 text-sm text-stone-600">{hasImageMenuChanges ? "You have unsaved image changes." : "Image menu is saved."}</p>
-                <button type="button" class={`mt-3 w-full text-sm sm:mt-0 sm:w-auto ${hasImageMenuChanges ? "btn-primary" : "btn-secondary"}`} on:click={saveProject} disabled={!hasImageMenuChanges || saving}>{saving ? "Saving..." : hasImageMenuChanges ? "Save menu" : "Saved"}</button>
-              </div>
+              {#if hasImageMenuChanges}
+                <div class="sticky bottom-2 z-10 mt-4 flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white/95 p-2.5 shadow-[0_12px_32px_rgba(45,53,46,0.14)] backdrop-blur">
+                  <p class="px-1 text-xs text-stone-600 sm:text-sm">Unsaved image changes</p>
+                  <button type="button" class="btn-primary shrink-0 text-sm" on:click={saveProject} disabled={saving}>{saving ? "Saving..." : "Save menu"}</button>
+                </div>
+              {/if}
             </div>
 
             <div class:hidden={activeEditorTab === "menu"}>
               <ProjectQrBuilder slug={form.slug} projectName={form.name || project?.name || ""} />
             </div>
 
-            <div class="flex flex-col gap-4 rounded-[1.5rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] px-6 py-5 shadow-sm sm:flex-row sm:items-center sm:justify-between" class:hidden={activeEditorTab === "menu"}>
+            <div class="flex flex-col gap-3 rounded-[1.25rem] border border-stone-200 bg-[rgba(248,247,243,0.96)] p-4 shadow-sm min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between sm:px-5" class:hidden={activeEditorTab === "menu"}>
               <div>
-                <p class="text-xs uppercase tracking-[0.18em] text-stone-500">Save settings</p>
-                <p class="mt-2 text-sm leading-7 text-stone-600">
+                <p class="text-sm text-stone-600">
                    {hasDigitalMenuChanges ? "Save your Digital Menu changes in the menu editor first." : hasProjectChanges ? "You have unsaved project changes. Save before leaving this page." : "Your project settings are saved."}
                 </p>
               </div>
-              <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div class="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
                 {#if !isDraft}
                   <button
                     type="button"
@@ -1480,14 +1471,16 @@
                         : "Disable project"}
                   </button>
                 {/if}
-                <button
-                  type="button"
-                  class={`w-full text-sm sm:w-auto ${hasProjectChanges && !hasDigitalMenuChanges ? "btn-primary shadow-[0_12px_28px_rgba(77,106,83,0.22)] ring-2 ring-[rgba(77,106,83,0.18)]" : "btn-secondary"}`}
-                  on:click={saveProject}
-                  disabled={saving || deletingProject || !hasProjectChanges || hasDigitalMenuChanges}
-                >
-                  {saving ? "Saving..." : hasProjectChanges ? "Save project" : "Saved"}
-                </button>
+                {#if hasProjectChanges || saving}
+                  <button
+                    type="button"
+                    class={`w-full text-sm sm:w-auto ${hasProjectChanges && !hasDigitalMenuChanges ? "btn-primary shadow-[0_12px_28px_rgba(77,106,83,0.22)] ring-2 ring-[rgba(77,106,83,0.18)]" : "btn-secondary"}`}
+                    on:click={saveProject}
+                    disabled={saving || deletingProject || !hasProjectChanges || hasDigitalMenuChanges}
+                  >
+                    {saving ? "Saving..." : "Save project"}
+                  </button>
+                {/if}
               </div>
             </div>
 
@@ -1505,15 +1498,15 @@
             {/if}
 
             {#if !isDraft}
-            <div class="mt-3 rounded-[1.5rem] border border-[rgba(165,93,79,0.16)] bg-[rgba(249,238,234,0.72)] px-6 py-5 shadow-sm" class:hidden={activeEditorTab === "menu"}>
-              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="mt-1 rounded-[1.25rem] border border-[rgba(165,93,79,0.16)] bg-[rgba(249,238,234,0.72)] p-4 shadow-sm sm:px-5" class:hidden={activeEditorTab === "menu"}>
+              <div class="flex flex-col gap-3 min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between">
                 <div>
                   <p class="text-xs uppercase tracking-[0.18em] text-[color:var(--error-strong)]">Danger zone</p>
-                  <p class="mt-2 text-sm leading-7 text-stone-600">Delete this project completely. This removes its settings, slug, and uploaded assets.</p>
+                  <p class="mt-1 text-xs leading-5 text-stone-600">Permanently remove this project and its files.</p>
                 </div>
                 <button
                   type="button"
-                  class="inline-flex w-full items-center justify-center rounded-full border border-[rgba(165,93,79,0.28)] bg-white px-5 py-3 text-sm font-medium text-[color:var(--error-strong)] transition-colors hover:bg-[rgba(249,238,234,0.5)] sm:w-auto"
+                  class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[rgba(165,93,79,0.28)] bg-white px-4 text-sm font-medium text-[color:var(--error-strong)] transition-colors hover:bg-[rgba(249,238,234,0.5)]"
                   on:click={promptDeleteProject}
                   disabled={deletingProject || saving || updatingStatus}
                 >

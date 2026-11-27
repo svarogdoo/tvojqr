@@ -215,6 +215,7 @@ Status markers for tasks:
 [DONE] 2.4.c Check public slug page readability on mobile.
 [DONE] 2.4.d Check dashboard and project settings responsiveness on mobile.
 [DONE] 2.4.e Fix project editor overflow on narrow screens.
+[DONE] 2.4.f Compact account and project settings, remove redundant copy/actions, and keep editing usable down to 320px.
 
 ### 3. Manual Intake Flow (`/create-new`) -> Product Onboarding
 
@@ -439,12 +440,14 @@ Status markers for tasks:
 12.3.b Upload validation
 12.3.c Public page rendering by slug
 [DONE] 12.3.d Billing webhook handling
+[DONE] 12.3.e Verify local public Image/Digital Menu rendering, language switching, disabled/missing states, pricing contact, and protected-page browser flows.
 12.4 Add environment setup documentation.
 [PARTIAL] 12.4.a Auth env vars
 [DONE] 12.4.a.1 Backend Google auth supports user-secrets / env-based local configuration.
 12.4.b [DONE] Storage env vars
 12.4.c [DONE] Billing env vars
 12.4.d Email env vars (if temporary flow remains)
+[DONE] 12.4.e Verify local PostgreSQL, migrations, backend, frontend, Google auth entry, and protected-route baseline.
 12.5 Add monitoring/error tracking for production.
 
 ### 13. Local Developer Orchestration

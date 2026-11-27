@@ -387,7 +387,7 @@
   }
 </script>
 
-<section class="rounded-[1.5rem] border border-stone-200 bg-stone-50/70 px-4 py-5 shadow-sm sm:px-6">
+<section class="rounded-[1.25rem] border border-stone-200 bg-stone-50/70 p-3 shadow-sm sm:p-5">
   {#if loading}
     <div class="rounded-2xl border border-stone-200 bg-white p-5 text-sm text-stone-600">Loading digital menu...</div>
   {:else if !loadedSuccessfully}
@@ -401,8 +401,8 @@
       </div>
     </div>
   {:else}
-    <div class="grid gap-3 sm:grid-cols-2">
-      <label class="block rounded-2xl border border-stone-200 bg-white p-4">
+    <div class="grid gap-2 sm:grid-cols-2">
+      <label class="block rounded-2xl border border-stone-200 bg-white p-3">
         <span class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Currency</span>
         <select bind:value={menu.currencyCode} class="mt-2 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-400">
           {#each currencies as currency}
@@ -410,7 +410,7 @@
           {/each}
         </select>
       </label>
-      <label class="block rounded-2xl border border-stone-200 bg-white p-4">
+      <label class="block rounded-2xl border border-stone-200 bg-white p-3">
         <span class="flex items-center justify-between gap-3">
           <span class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Restaurant timezone</span>
           <span class="text-xs font-medium text-stone-600">{selectedTimeZoneCity} · {selectedTimeZoneTime}</span>
@@ -423,7 +423,7 @@
       </label>
     </div>
 
-    <div class="mt-4">
+    <div class="mt-3">
       <MenuLanguageToolbar
         languages={sortedLanguages}
         bind:activeLanguageCode
@@ -440,9 +440,9 @@
       />
     </div>
 
-    <div class="mt-5 flex items-center justify-between gap-4">
+    <div class="mt-4 flex items-center justify-between gap-3">
       <h2 class="text-lg font-semibold text-stone-900">Menu sections</h2>
-      <button type="button" class="btn-primary text-sm" on:click={addCategory}>+ Add section</button>
+      <button type="button" class="inline-flex min-h-11 items-center rounded-full bg-stone-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-stone-800" on:click={addCategory}>+ Section</button>
     </div>
 
     {#if error}
@@ -461,7 +461,7 @@
         Your menu has no sections yet. Add the first one.
       </button>
     {:else}
-      <div class="mt-5 space-y-4">
+      <div class="mt-4 space-y-3">
         {#each menu.categories as category, categoryIndex}
           <article class="overflow-hidden rounded-[1.35rem] border border-stone-200 bg-white shadow-sm">
             <div class="flex items-center gap-2 p-3 sm:p-4">
@@ -541,9 +541,11 @@
       </div>
     {/if}
 
-    <div class="sticky bottom-4 z-10 mt-5 rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-[0_16px_40px_rgba(45,53,46,0.16)] backdrop-blur sm:flex sm:items-center sm:justify-between">
-      <p class="px-2 text-sm text-stone-600">{hasChanges ? "You have unsaved menu changes." : "Digital menu is saved."}</p>
-      <button type="button" class={`mt-3 w-full text-sm sm:mt-0 sm:w-auto ${hasChanges ? "btn-primary" : "btn-secondary"}`} on:click={saveMenu} disabled={!hasChanges || saving}>{saving ? "Saving..." : hasChanges ? "Save menu" : "Saved"}</button>
-    </div>
+    {#if hasChanges}
+      <div class="sticky bottom-2 z-10 mt-4 flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white/95 p-2.5 shadow-[0_12px_32px_rgba(45,53,46,0.14)] backdrop-blur">
+        <p class="min-w-0 px-1 text-xs text-stone-600 sm:text-sm">Unsaved changes</p>
+        <button type="button" class="btn-primary shrink-0 text-sm" on:click={saveMenu} disabled={saving}>{saving ? "Saving..." : "Save menu"}</button>
+      </div>
+    {/if}
   {/if}
 </section>
