@@ -165,6 +165,10 @@
         <form method="POST" enctype="multipart/form-data" class="mt-8 space-y-5">
           <input type="hidden" name="plan" value={selectedPlan} />
           <input type="hidden" name="billingCycle" value={selectedBillingCycle} />
+          <label class="absolute left-[-9999px]" aria-hidden="true">
+            Website
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
 
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -174,6 +178,7 @@
                 name="name"
                 type="text"
                 required
+                maxlength="100"
                 class="w-full rounded-2xl border border-stone-200 bg-stone-50/70 px-4 py-3 text-stone-900 outline-none transition-all focus:border-stone-400 focus:bg-white"
                 placeholder={copy.placeholders.name}
               />
@@ -186,6 +191,7 @@
                 name="email"
                 type="email"
                 required
+                maxlength="254"
                 class="w-full rounded-2xl border border-stone-200 bg-stone-50/70 px-4 py-3 text-stone-900 outline-none transition-all focus:border-stone-400 focus:bg-white"
                 placeholder={copy.placeholders.email}
               />
@@ -203,7 +209,7 @@
               name="files"
               type="file"
               multiple
-              accept="image/*,.pdf"
+              accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.pdf"
               class="sr-only"
               on:change={handleFileChange}
             />
@@ -238,8 +244,9 @@
                 <input
                   id="languages"
                   name="languages"
-                  type="text"
-                  required={needsLanguages}
+                    type="text"
+                    required={needsLanguages}
+                    maxlength="500"
                   placeholder={copy.placeholders.languages}
                   class="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-stone-900 outline-none transition-all focus:border-stone-400"
                 />
@@ -254,6 +261,7 @@
               name="message"
               rows="6"
               required
+              maxlength="4000"
               class="w-full resize-none rounded-2xl border border-stone-200 bg-stone-50/70 px-4 py-3 text-stone-900 outline-none transition-all focus:border-stone-400 focus:bg-white"
               placeholder={copy.placeholders.message}
             ></textarea>

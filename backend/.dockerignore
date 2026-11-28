@@ -6,3 +6,4 @@ tests/**/obj/
 *.user
 *.rsuser
 TestResults/
+src/HostingQr.Api/wwwroot/uploads/*

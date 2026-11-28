@@ -38,12 +38,6 @@ public sealed class MigrationRunner
             return Task.CompletedTask;
         }
 
-        if (string.IsNullOrWhiteSpace(_databaseOptions.ConnectionString))
-        {
-            _logger.LogWarning("Database migrations were requested, but no connection string is configured.");
-            return Task.CompletedTask;
-        }
-
         return RunMigrationsInternalAsync(cancellationToken);
     }
 

@@ -321,8 +321,9 @@ Status markers for tasks:
 [DONE] 7.1.a Choose storage backend (Cloudflare R2).
 [DONE] 7.1.b Implement upload pipeline from authenticated users.
 [PARTIAL] 7.1.c Save metadata (file type, size, language, order).
-[DONE] 7.1.d Convert uploaded images to a compressed safe web format (`.webp`) when appropriate.
-[DONE] 7.1.d.1 Skip WebP conversion for images under 500 KB and keep WebP only when it saves at least 15%.
+[DEFERRED] 7.1.d Convert uploaded images to a compressed safe web format (`.webp`) when an actively maintained, production-licensed image processor is selected.
+[DEFERRED] 7.1.d.1 Skip WebP conversion for images under 500 KB and keep WebP only when it saves at least 15%.
+[DONE] 7.1.d.2 Remove the vulnerable image-processing dependency and validate JPG, PNG, WebP, and GIF signatures before preserving originals.
 [DONE] 7.1.e Prefer R2 automatically when configured so production uploads resolve from durable object storage.
 [DONE] 7.1.f Store R2 object keys in Postgres while returning direct R2 public URLs to the frontend.
 7.2 Add file lifecycle management.
@@ -333,9 +334,10 @@ Status markers for tasks:
 [DONE] 7.2.d.1 Persist saved image display order per project.
 7.2.e Use a custom R2 asset domain for production image URLs, e.g. `assets.hostingqr.com` via `Storage__R2__PublicBaseUrl`.
 7.3 Enforce limits (especially once billing exists).
-7.3.a Max file size
+7.3.a [DONE] Enforce a 10 MB maximum per authenticated menu image.
 7.3.b Max total storage
-7.3.c Allowed MIME types
+7.3.c [DONE] Restrict authenticated uploads to validated JPG, PNG, WebP, and GIF files.
+7.3.d [DONE] Limit authenticated upload requests to 10 images.
 
 ### 8. QR Code Generation
 
@@ -370,10 +372,11 @@ Status markers for tasks:
 9.4.b Grace period behavior after failed payment
 9.4.c Downgrade handling when usage exceeds new tier
 [DONE] 9.5 Add a pricing contact form that emails inbound requests.
-9.5.a Name and email required
-9.5.b Optional file upload for hosted content
-9.5.c Optional multiple-language request details
-9.5.d Success confirmation after submission
+[DONE] 9.5.a Name and email required
+[DONE] 9.5.b Optional file upload for hosted content
+[DONE] 9.5.c Optional multiple-language request details
+[DONE] 9.5.d Success confirmation after submission
+[DONE] 9.5.e Validate contact text, email, file count, size, MIME type, and file signatures before sending.
 
 ### 10. Data Model & Backend Foundation
 
@@ -422,33 +425,37 @@ Status markers for tasks:
 
 ### 12. Quality, Security & Operations
 
-12.1 Add form/file validation on both client and server for all upload flows.
+[PARTIAL] 12.1 Add form/file validation on both client and server for all upload flows.
 [DONE] 12.1.a Slug format validation
 [DONE] 12.1.b Random slug generation validation/path coverage
-[PARTIAL] 12.1.c Image-only upload validation for MVP
+[DONE] 12.1.c Image-only upload validation for MVP
 [DONE] 12.1.e Reusable snackbar feedback for save/upload outcomes
 [DONE] 12.1.f Reusable confirmation modal for destructive actions
 [DONE] 12.1.g Unsaved-change warning for project editor navigation/refresh.
-12.1.d Per-language upload validation
+12.1.d [DONE] Per-language upload validation
 12.2 Add abuse protection.
 12.2.a Rate limiting
-12.2.b Spam protection
+[PARTIAL] 12.2.b Spam protection
+12.2.b.1 [DONE] Add a contact-form honeypot and strict anonymous attachment limits.
 12.2.c File scanning policy (if needed)
 12.2.d Scope dependent-data deletion by project owner before removing project assets or slugs.
 12.3 Add tests for core flows.
 12.3.a Slug validation
-12.3.b Upload validation
+[DONE] 12.3.b Upload validation
 12.3.c Public page rendering by slug
 [DONE] 12.3.d Billing webhook handling
 [DONE] 12.3.e Verify local public Image/Digital Menu rendering, language switching, disabled/missing states, pricing contact, and protected-page browser flows.
 12.4 Add environment setup documentation.
-[PARTIAL] 12.4.a Auth env vars
+[DONE] 12.4.a Auth env vars
 [DONE] 12.4.a.1 Backend Google auth supports user-secrets / env-based local configuration.
 12.4.b [DONE] Storage env vars
 12.4.c [DONE] Billing env vars
-12.4.d Email env vars (if temporary flow remains)
+12.4.d [DONE] Contact and invitation email env vars
 [DONE] 12.4.e Verify local PostgreSQL, migrations, backend, frontend, Google auth entry, and protected-route baseline.
-12.5 Add monitoring/error tracking for production.
+[DONE] 12.4.f Add a production runbook for Netlify, Railway, PostgreSQL, R2, email, Google OAuth, smoke tests, and rollback.
+[PARTIAL] 12.5 Add monitoring/error tracking for production.
+12.5.a [DONE] Add database and migration-aware `/api/ready` readiness checks.
+12.5.b [DONE] Restrict Swagger to development and return generic production exception responses with HSTS enabled.
 
 ### 13. Local Developer Orchestration
 
@@ -499,12 +506,12 @@ Status markers for tasks:
 
 ## Open Questions (To Decide Later)
 
-- Which storage provider will host uploaded files?
+- [DECIDED] Cloudflare R2 hosts production uploads.
 - Will public pages support only images first, or PDFs too in MVP?
 - What slug rules should apply (length, allowed characters, uniqueness)?
 - Should QR codes be stored permanently or generated on-demand?
-- What is the max upload size for MVP?
-- [DECIDED] Image compression MVP skips files under 500 KB and stores WebP only when it saves at least 15%.
+- [DECIDED] Authenticated menu images are limited to 10 MB each and 10 files per request; contact attachments are limited to 8 MB each, 5 files, and 20 MB total.
+- [DEFERRED] Reintroduce WebP conversion only with an actively maintained image processor that is licensed for production use.
 - Should preview changes be a temporary draft view or a fully generated unpublished public page?
 - [DEFERRED] Which payment provider should be used if automated payments are introduced later?
 - What storage, upload-count, and traffic limits should supplement the current one-project/three-language plan limits?
@@ -517,6 +524,8 @@ Status markers for tasks:
 Use this README as the working product brief when planning changes. If the product direction changes, update this file first so implementation stays aligned.
 
 ## Local Development
+
+Production deployment and launch checks are documented in [`PRODUCTION.md`](PRODUCTION.md).
 
 ```sh
 npm install

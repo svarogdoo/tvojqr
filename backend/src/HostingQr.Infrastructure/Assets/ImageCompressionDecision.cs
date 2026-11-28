@@ -1,59 +1,45 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Webp;
-
 namespace HostingQr.Infrastructure.Assets;
 
 public sealed record PreparedImageAsset(byte[] Bytes, string ContentType, string Extension);
 
 public static class ImageCompressionDecision
 {
-    private const long SkipCompressionUnderBytes = 500_000;
-    private const decimal MinimumSavingsRatio = 0.15m;
-
     public static async Task<PreparedImageAsset> PrepareAsync(Stream stream, string originalFileName, string contentType, CancellationToken cancellationToken = default)
     {
         await using MemoryStream original = new();
         await stream.CopyToAsync(original, cancellationToken);
         byte[] originalBytes = original.ToArray();
-        string originalExtension = GetSafeExtension(originalFileName, contentType);
-
-        if (originalBytes.Length < SkipCompressionUnderBytes)
+        if (!HasValidSignature(originalBytes, contentType))
         {
-            return new PreparedImageAsset(originalBytes, contentType, originalExtension);
+            throw new ArgumentException("File content is not a valid image.");
         }
 
-        original.Position = 0;
-        await using MemoryStream webp = new();
-        using Image image = await Image.LoadAsync(original, cancellationToken);
-        WebpEncoder encoder = new()
-        {
-            Quality = 100,
-            FileFormat = WebpFileFormatType.Lossy,
-        };
-
-        await image.SaveAsWebpAsync(webp, encoder, cancellationToken);
-        byte[] webpBytes = webp.ToArray();
-        decimal savingsRatio = 1m - ((decimal)webpBytes.Length / originalBytes.Length);
-
-        return savingsRatio >= MinimumSavingsRatio
-            ? new PreparedImageAsset(webpBytes, "image/webp", ".webp")
-            : new PreparedImageAsset(originalBytes, contentType, originalExtension);
+        return new PreparedImageAsset(originalBytes, contentType, GetSafeExtension(originalFileName, contentType));
     }
+
+    private static bool HasValidSignature(byte[] bytes, string contentType) => contentType switch
+    {
+        "image/jpeg" => bytes.Length >= 3 && bytes[0] == 0xff && bytes[1] == 0xd8 && bytes[2] == 0xff,
+        "image/png" => bytes.Length >= 8 && bytes.AsSpan(0, 8).SequenceEqual(new byte[] { 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a }),
+        "image/webp" => bytes.Length >= 12 && bytes.AsSpan(0, 4).SequenceEqual("RIFF"u8) && bytes.AsSpan(8, 4).SequenceEqual("WEBP"u8),
+        "image/gif" => bytes.Length >= 6 && (bytes.AsSpan(0, 6).SequenceEqual("GIF87a"u8) || bytes.AsSpan(0, 6).SequenceEqual("GIF89a"u8)),
+        _ => false,
+    };
 
     private static string GetSafeExtension(string originalFileName, string contentType)
     {
-        string extension = Path.GetExtension(originalFileName).ToLowerInvariant();
-        return extension switch
+        string expectedExtension = contentType switch
         {
-            ".jpg" or ".jpeg" or ".png" or ".webp" or ".gif" => extension,
-            _ => contentType switch
-            {
-                "image/jpeg" => ".jpg",
-                "image/png" => ".png",
-                "image/webp" => ".webp",
-                "image/gif" => ".gif",
-                _ => ".img",
-            },
+            "image/jpeg" => ".jpg",
+            "image/png" => ".png",
+            "image/webp" => ".webp",
+            "image/gif" => ".gif",
+            _ => ".img",
         };
+
+        string extension = Path.GetExtension(originalFileName).ToLowerInvariant();
+        return contentType == "image/jpeg" && extension is ".jpg" or ".jpeg"
+            ? extension
+            : expectedExtension;
     }
 }

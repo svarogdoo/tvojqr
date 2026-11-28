@@ -1,8 +1,4 @@
 using HostingQr.Infrastructure.Assets;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.PixelFormats;
 
 namespace HostingQr.Api.Tests;
 
@@ -11,7 +7,7 @@ public sealed class ImageCompressionDecisionTests
     [Fact]
     public async Task PrepareAsync_KeepsSmallOriginalImage()
     {
-        byte[] bytes = await CreatePngAsync(64, 64);
+        byte[] bytes = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=");
         using MemoryStream stream = new(bytes);
 
         PreparedImageAsset prepared = await ImageCompressionDecision.PrepareAsync(stream, "tiny.png", "image/png");
@@ -22,55 +18,14 @@ public sealed class ImageCompressionDecisionTests
     }
 
     [Fact]
-    public async Task PrepareAsync_UsesWebpWhenLargeImageShrinksEnough()
+    public async Task PrepareAsync_RejectsInvalidSmallImageContent()
     {
-        byte[] bytes = await CreateJpegAsync(2200, 2200);
-        using MemoryStream stream = new(bytes);
+        using MemoryStream stream = new([1, 2, 3, 4]);
 
-        PreparedImageAsset prepared = await ImageCompressionDecision.PrepareAsync(stream, "large.jpg", "image/jpeg");
+        ArgumentException exception = await Assert.ThrowsAsync<ArgumentException>(() =>
+            ImageCompressionDecision.PrepareAsync(stream, "fake.png", "image/png"));
 
-        Assert.Equal("image/webp", prepared.ContentType);
-        Assert.Equal(".webp", prepared.Extension);
-        Assert.True(prepared.Bytes.Length < bytes.Length * 0.85);
+        Assert.Equal("File content is not a valid image.", exception.Message);
     }
 
-    private static async Task<byte[]> CreatePngAsync(int width, int height)
-    {
-        using Image<Rgba32> image = new(width, height);
-        image.ProcessPixelRows(accessor =>
-        {
-            for (int y = 0; y < accessor.Height; y++)
-            {
-                Span<Rgba32> row = accessor.GetRowSpan(y);
-                for (int x = 0; x < row.Length; x++)
-                {
-                    row[x] = new Rgba32((byte)(x % 255), (byte)(y % 255), (byte)((x + y) % 255));
-                }
-            }
-        });
-
-        await using MemoryStream stream = new();
-        await image.SaveAsPngAsync(stream, new PngEncoder());
-        return stream.ToArray();
-    }
-
-    private static async Task<byte[]> CreateJpegAsync(int width, int height)
-    {
-        using Image<Rgba32> image = new(width, height);
-        image.ProcessPixelRows(accessor =>
-        {
-            for (int y = 0; y < accessor.Height; y++)
-            {
-                Span<Rgba32> row = accessor.GetRowSpan(y);
-                for (int x = 0; x < row.Length; x++)
-                {
-                    row[x] = new Rgba32((byte)(x % 255), (byte)(y % 255), (byte)((x + y) % 255));
-                }
-            }
-        });
-
-        await using MemoryStream stream = new();
-        await image.SaveAsJpegAsync(stream, new JpegEncoder { Quality = 100 });
-        return stream.ToArray();
-    }
 }

@@ -7,6 +7,9 @@ namespace HostingQr.Application.Assets;
 
 public sealed class AssetService : IAssetService
 {
+    private const int MaxFilesPerUpload = 10;
+    private const long MaxImageBytes = 10 * 1024 * 1024;
+
     private static readonly HashSet<string> AllowedContentTypes =
     [
         "image/jpeg",
@@ -42,6 +45,11 @@ public sealed class AssetService : IAssetService
             throw new ArgumentException("At least one image is required.");
         }
 
+        if (files.Count > MaxFilesPerUpload)
+        {
+            throw new ArgumentException($"Upload up to {MaxFilesPerUpload} images at a time.");
+        }
+
         var project = await _projectAccessService.GetAccessibleProjectAsync(projectId, cancellationToken);
         if (project is null)
         {
@@ -56,10 +64,7 @@ public sealed class AssetService : IAssetService
         for (int i = 0; i < files.Count; i++)
         {
             IFormFile file = files[i];
-            if (!AllowedContentTypes.Contains(file.ContentType))
-            {
-                throw new ArgumentException($"Unsupported file type '{file.ContentType}'.");
-            }
+            ValidateImage(file);
 
             await using Stream stream = file.OpenReadStream();
             StoredAssetFile stored = await _assetStorageService.SaveImageAsync(projectId, stream, file.FileName, file.ContentType, cancellationToken);
@@ -223,6 +228,16 @@ public sealed class AssetService : IAssetService
 
     private static void ValidateImage(IFormFile file)
     {
+        if (file.Length <= 0)
+        {
+            throw new ArgumentException("Image files cannot be empty.");
+        }
+
+        if (file.Length > MaxImageBytes)
+        {
+            throw new ArgumentException("Each image must be 10 MB or smaller.");
+        }
+
         if (!AllowedContentTypes.Contains(file.ContentType))
         {
             throw new ArgumentException($"Unsupported file type '{file.ContentType}'.");

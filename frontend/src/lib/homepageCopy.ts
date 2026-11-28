@@ -195,7 +195,7 @@ export const homepageCopy = {
         files: "No files selected",
       },
       helper: {
-        files: "Optional",
+        files: "Optional · up to 5, 8 MB each",
         browse: "Browse files",
         languages: "I need multiple languages",
       },
@@ -398,7 +398,7 @@ export const homepageCopy = {
         files: "No hay archivos seleccionados",
       },
       helper: {
-        files: "Opcional",
+        files: "Opcional · hasta 5, 8 MB cada uno",
         browse: "Buscar archivos",
         languages: "Necesito varios idiomas",
       },
@@ -601,7 +601,7 @@ export const homepageCopy = {
         files: "Nessun file selezionato",
       },
       helper: {
-        files: "Opzionale",
+        files: "Opzionale · fino a 5, 8 MB ciascuno",
         browse: "Sfoglia file",
         languages: "Ho bisogno di più lingue",
       },
@@ -804,7 +804,7 @@ export const homepageCopy = {
         files: "Nema odabranih datoteka",
       },
       helper: {
-        files: "Opcionalno",
+        files: "Opcionalno · do 5, svaki do 8 MB",
         browse: "Odaberi datoteke",
         languages: "Trebam više jezika",
       },

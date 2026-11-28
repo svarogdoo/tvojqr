@@ -38,8 +38,20 @@ var app = builder.Build();
 await app.Services.RunDatabaseMigrationsAsync();
 
 app.UseForwardedHeaders();
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+else
+{
+    app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsJsonAsync(new { message = "An unexpected server error occurred." });
+    }));
+    app.UseHsts();
+}
 app.UseStaticFiles();
 var storageOptions = app.Services.GetRequiredService<IOptions<StorageOptions>>().Value;
 if (!storageOptions.UsesR2() && !string.IsNullOrWhiteSpace(storageOptions.UploadsRootPath))

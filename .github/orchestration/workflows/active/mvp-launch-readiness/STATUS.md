@@ -2,21 +2,23 @@
 
 ## Current Phase
 
-Step 3 complete: mobile-first settings refinement
+Completed with documented launch blockers
 
 ## Next Role
 
-Step 4: production readiness and launch report
+None
 
 ## Approval State
 
-The user approved the readiness plan and explicitly requested step 1 to begin.
+The user approved and executed the full readiness plan through the final production review.
 
 ## Blockers
 
-- Contact email credentials are not configured in the current frontend environment.
 - Live authenticated browser testing requires an interactive Google login session.
+- Backend upgrade from unsupported .NET 9 to a supported LTS release.
+- Deploy this work and configure Railway health checks to use `/api/ready`.
+- Verify private-invoice R2, invitation SMTP, owner admin bootstrap, backups, and the complete authenticated production flow.
 
 ## Notes
 
-Account and project settings were compacted and verified at 320px, 390px, and desktop. Frontend checks/build and all backend tests pass; the local stack remains running.
+The production-readiness audit, in-scope hardening, regression verification, runbook, and launch verdict are complete. Pitch/demo use is ready; paid onboarding remains gated by the blockers above.

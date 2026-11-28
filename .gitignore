@@ -146,6 +146,7 @@ vite.config.ts.timestamp-*
 **/bin/
 **/obj/
 **/TestResults/
+backend/src/HostingQr.Api/wwwroot/uploads/*
 .vs/
 *.user
 *.rsuser

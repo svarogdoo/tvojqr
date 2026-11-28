@@ -72,6 +72,42 @@ public sealed class AssetServiceTests
         Assert.Contains("cover.webp", storage.DeletedFiles);
     }
 
+    [Fact]
+    public async Task UploadImagesAsync_RejectsMoreThanTenFiles()
+    {
+        var storage = new FakeAssetStorageService("unused.webp");
+        var service = CreateService(ProjectMenuType.Image, new FakeAssetRepository([]), storage);
+        FormFileCollection files = new();
+        for (int index = 0; index < 11; index++)
+        {
+            files.Add(CreateFormFile($"menu-{index}.jpg", "image/jpeg"));
+        }
+
+        ArgumentException exception = await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.UploadImagesAsync(_projectId, "en", files));
+
+        Assert.Equal("Upload up to 10 images at a time.", exception.Message);
+        Assert.Empty(storage.SavedFiles);
+    }
+
+    [Fact]
+    public async Task UploadDigitalMenuCoverAsync_RejectsFilesOverTenMegabytes()
+    {
+        var storage = new FakeAssetStorageService("unused.webp");
+        var service = CreateService(ProjectMenuType.Digital, new FakeAssetRepository([]), storage);
+        IFormFile file = new FormFile(Stream.Null, 0, 10 * 1024 * 1024 + 1, "file", "cover.jpg")
+        {
+            Headers = new HeaderDictionary(),
+            ContentType = "image/jpeg",
+        };
+
+        ArgumentException exception = await Assert.ThrowsAsync<ArgumentException>(() =>
+            service.UploadDigitalMenuCoverAsync(_projectId, file));
+
+        Assert.Equal("Each image must be 10 MB or smaller.", exception.Message);
+        Assert.Empty(storage.SavedFiles);
+    }
+
     private AssetService CreateService(string menuType, FakeAssetRepository repository, FakeAssetStorageService storage)
     {
         FakeCurrentUserContext userContext = new(_userId);
