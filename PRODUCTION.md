@@ -13,7 +13,7 @@ This runbook is the source of truth for deploying and checking the manual-invoic
 - Frontend domain: `https://hostingqr.com`
 - Backend domain: `https://api.hostingqr.com`
 
-Pin a supported Node LTS release in Netlify. The backend currently targets .NET 9 and must move to a supported .NET LTS release before general availability.
+Pin a supported Node LTS release in Netlify. The backend Docker image targets .NET 10 LTS; confirm Railway deploys the upgraded image before general availability.
 
 ## Netlify Variables
 

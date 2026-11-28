@@ -456,6 +456,7 @@ Status markers for tasks:
 [PARTIAL] 12.5 Add monitoring/error tracking for production.
 12.5.a [DONE] Add database and migration-aware `/api/ready` readiness checks.
 12.5.b [DONE] Restrict Swagger to development and return generic production exception responses with HSTS enabled.
+[DONE] 12.6 Upgrade the backend, tests, and production container from .NET 9 to .NET 10 LTS.
 
 ### 13. Local Developer Orchestration
 
@@ -526,6 +527,8 @@ Use this README as the working product brief when planning changes. If the produ
 ## Local Development
 
 Production deployment and launch checks are documented in [`PRODUCTION.md`](PRODUCTION.md).
+
+Install the .NET 10 SDK before running the backend locally. Docker is required for the local PostgreSQL service.
 
 ```sh
 npm install
