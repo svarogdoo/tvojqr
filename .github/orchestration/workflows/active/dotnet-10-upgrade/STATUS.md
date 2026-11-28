@@ -14,8 +14,8 @@ Approved by the user's instruction to continue the active .NET 10 upgrade.
 
 ## Blockers
 
-None. Production deployment remains an operational follow-up.
+None.
 
 ## Notes
 
-Implementation and review are complete. The backend is verified on .NET 10 without application behavior or schema changes.
+Implementation, review, and production deployment are complete. Railway is serving commit `54190f9`; readiness, migrations, public API access, and the Google OAuth redirect were verified in production.

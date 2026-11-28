@@ -456,6 +456,7 @@ Status markers for tasks:
 [PARTIAL] 12.5 Add monitoring/error tracking for production.
 12.5.a [DONE] Add database and migration-aware `/api/ready` readiness checks.
 12.5.b [DONE] Restrict Swagger to development and return generic production exception responses with HSTS enabled.
+[DONE] 12.5.c Add a dependency-free production smoke command for public routes, readiness, migrations, auth boundaries, and OAuth configuration.
 [DONE] 12.6 Upgrade the backend, tests, and production container from .NET 9 to .NET 10 LTS.
 
 ### 13. Local Developer Orchestration
@@ -593,4 +594,10 @@ Cloudflare Web Analytics reports referring sites but currently does not report U
 ```sh
 npm run build
 npm run preview
+```
+
+Run the anonymous, non-mutating production checks after a deployment:
+
+```sh
+npm run smoke:production
 ```

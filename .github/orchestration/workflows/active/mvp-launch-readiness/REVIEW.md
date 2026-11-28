@@ -22,8 +22,6 @@
 - Authenticated project editing, QR generation, client transfer, and invoice screens were covered by the backend test harness but not by a live authenticated browser session.
 - Browser smoke coverage is currently ephemeral; the repository does not yet have a persistent Playwright suite.
 - Account identity remains read-only; editable profile data would require a separate product/backend decision.
-- The backend still targets unsupported .NET 9 and must move to a supported .NET LTS release before general availability.
-- The new readiness endpoint and migration fix are not live until this work is deployed and Railway uses `/api/ready`.
 - Private-invoice R2 storage, invitation SMTP, owner admin bootstrap, and the complete authenticated production flow remain externally unverified.
 - Production Data Protection keys are not persisted, so redeploys may invalidate sessions.
 - Durable rate limiting/CAPTCHA, monitoring, CI gates, and a tested database restore procedure remain outstanding.
@@ -40,9 +38,11 @@
 - Dependency audits are clean, backend release build has zero warnings, all 65 tests pass, and the production Docker image builds without vulnerable image-processing dependencies.
 - Local and containerized readiness checks pass with 15 migrations.
 - Production public pages, R2 assets, pricing contact routing, Google OAuth entry, and contact email transport were smoke-tested successfully.
+- The .NET 10 backend is deployed; production readiness, all 15 migrations, HTTPS OAuth callback generation, and anonymous authorization behavior passed.
+- Railway uses `/api/ready` as its health-check path, and the repeatable anonymous production smoke command covers public routes and configuration checks.
 
 ## Launch Verdict
 
 - Pitch/demo: ready.
-- Controlled pilot: ready after deploying this work and completing the external storage/auth/admin checks in `PRODUCTION.md`.
-- General paid launch: not yet; the .NET LTS upgrade and remaining go-live gates are blockers.
+- Controlled pilot: ready after completing the external storage/auth/admin checks in `PRODUCTION.md`.
+- General paid launch: not yet; the remaining go-live gates are blockers.

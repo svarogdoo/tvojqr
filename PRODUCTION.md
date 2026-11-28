@@ -13,7 +13,7 @@ This runbook is the source of truth for deploying and checking the manual-invoic
 - Frontend domain: `https://hostingqr.com`
 - Backend domain: `https://api.hostingqr.com`
 
-Pin a supported Node LTS release in Netlify. The backend Docker image targets .NET 10 LTS; confirm Railway deploys the upgraded image before general availability.
+Pin a supported Node LTS release in Netlify. The backend Docker image and live Railway deployment target .NET 10 LTS.
 
 ## Netlify Variables
 
@@ -102,7 +102,17 @@ The backend frontend origin must be exactly `https://hostingqr.com` without a tr
 7. Sign in as the owner and grant that account the `admin` entitlement using a controlled database operation.
 8. Complete the smoke tests below before accepting a customer.
 
-## Production Smoke Test
+## Automated Production Smoke Test
+
+After each deployment, run the anonymous checks from the repository root:
+
+```sh
+npm run smoke:production
+```
+
+Override `SMOKE_SITE_URL`, `SMOKE_API_URL`, or `SMOKE_TIMEOUT_MS` when checking another environment. Set `SMOKE_ASSET_URL` to a known public R2 object URL to include direct asset availability without incrementing project view analytics.
+
+## Manual Production Smoke Test
 
 1. Open the homepage, pricing, privacy, and terms pages.
 2. Submit a plan request and confirm the support mailbox receives it.
