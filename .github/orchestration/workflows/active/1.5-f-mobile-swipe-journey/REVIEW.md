@@ -2,7 +2,7 @@
 
 ## Findings
 
-No unresolved findings after implementation and responsive review. Scroll duration, visible focus handoff, reduced-motion semantics, product terminology, mobile card proportions, excessive desktop card height, and compact localized heading overflow were corrected during review.
+No unresolved findings after implementation and responsive review. Scroll duration, visible focus handoff, reduced-motion semantics, product terminology, mobile card proportions, excessive desktop card height, compact localized heading overflow, and desktop opening balance were corrected during review.
 
 ## Residual Risks
 

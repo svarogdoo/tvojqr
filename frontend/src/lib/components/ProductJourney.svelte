@@ -426,7 +426,7 @@
     z-index: 2;
     max-width: 48rem;
     margin-inline: auto;
-    padding: 6rem 1rem 1.5rem;
+    padding: 7rem 1rem 0.5rem;
     text-align: center;
   }
 
@@ -543,6 +543,10 @@
 
   .free-stage {
     height: min(calc(100% - 8rem), 24rem);
+  }
+
+  .product-stage {
+    inset: 39% 0.75rem auto;
   }
 
   .grouped-stage {
@@ -1100,8 +1104,8 @@
 
   @media (min-width: 700px) {
     .journey-intro {
-      padding-top: 7.5rem;
-      padding-bottom: 2rem;
+      padding-top: 9.25rem;
+      padding-bottom: 0;
     }
 
     .journey-intro h1 {
@@ -1126,6 +1130,10 @@
 
     .free-stage {
       height: min(calc(100% - 10rem), 22rem);
+    }
+
+    .product-stage {
+      inset: 39% 2rem auto;
     }
 
     .grouped-stage {
@@ -1283,6 +1291,10 @@
     .split-stage {
       inset: 50% 0.75rem auto;
       height: min(calc(100% - 6rem), 24rem);
+    }
+
+    .product-stage {
+      inset: 39% 0.75rem auto;
     }
 
     .free-stage {
