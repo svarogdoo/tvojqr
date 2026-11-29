@@ -2,15 +2,25 @@ export const homepageCopy = {
   en: {
     journey: {
       question: "Want your menu digital?",
-      subtitle: "Two simple options. All the support you need.",
+      subtitle: "See how we set everything up for you.",
       pricingCta: "View pricing",
+      process: {
+        step: "Step",
+        of: "of",
+        chooseTitle: "Choose your menu",
+        prepareTitle: "We prepare it for free",
+        guestsTitle: "Ready for every guest",
+        manageTitle: "Easy to find and update",
+        launchTitle: "Live in just a few days",
+        launchDescription: "We handle the setup and can have your menu ready in just a few days. Reach out to get started.",
+      },
       imageMenu: {
         title: "Image Menu",
         description: "Keep your menu's original look in a simple, scan-ready format.",
         example: "See example",
       },
       webMenu: {
-        title: "Web Page Menu",
+        title: "Digital Menu",
         description: "Give guests a fast, mobile-friendly menu built for the web.",
         example: "See example",
       },
@@ -38,7 +48,7 @@ export const homepageCopy = {
       },
       changes: {
         title: "Easy changes",
-        description: "Update and reupload your Image Menu files, or edit Web Page Menu items and prices in a few clicks.",
+        description: "Update and reupload your Image Menu files, or edit Digital Menu items and prices in a few clicks.",
       },
       contact: {
         title: "Reach out!",
@@ -204,15 +214,25 @@ export const homepageCopy = {
   es: {
     journey: {
       question: "¿Quieres tu menú digital?",
-      subtitle: "Dos opciones sencillas. Todo el apoyo que necesitas.",
+      subtitle: "Descubre cómo lo preparamos todo por ti.",
       pricingCta: "Ver precios",
+      process: {
+        step: "Paso",
+        of: "de",
+        chooseTitle: "Elige tu menú",
+        prepareTitle: "Lo preparamos gratis",
+        guestsTitle: "Listo para todos tus clientes",
+        manageTitle: "Fácil de encontrar y actualizar",
+        launchTitle: "Listo en solo unos días",
+        launchDescription: "Nos encargamos de la configuración y podemos tener tu menú listo en solo unos días. Contáctanos para empezar.",
+      },
       imageMenu: {
         title: "Menú en imágenes",
         description: "Mantén el diseño original de tu menú en un formato sencillo para escanear.",
         example: "Ver ejemplo",
       },
       webMenu: {
-        title: "Menú en página web",
+        title: "Menú digital",
         description: "Ofrece a tus clientes un menú rápido y adaptado al móvil.",
         example: "Ver ejemplo",
       },
@@ -240,7 +260,7 @@ export const homepageCopy = {
       },
       changes: {
         title: "Cambios fáciles",
-        description: "Actualiza y vuelve a subir tu menú en imágenes, o edita los platos y precios del menú web en pocos clics.",
+        description: "Actualiza y vuelve a subir tu menú en imágenes, o edita los platos y precios del Menú digital en pocos clics.",
       },
       contact: {
         title: "¡Contáctanos!",
@@ -407,15 +427,25 @@ export const homepageCopy = {
   it: {
     journey: {
       question: "Vuoi il tuo menu digitale?",
-      subtitle: "Due opzioni semplici. Tutto il supporto che ti serve.",
+      subtitle: "Scopri come prepariamo tutto per te.",
       pricingCta: "Vedi i prezzi",
+      process: {
+        step: "Passaggio",
+        of: "di",
+        chooseTitle: "Scegli il tuo menu",
+        prepareTitle: "Lo prepariamo gratuitamente",
+        guestsTitle: "Pronto per ogni ospite",
+        manageTitle: "Facile da trovare e aggiornare",
+        launchTitle: "Online in pochi giorni",
+        launchDescription: "Ci occupiamo della configurazione e possiamo preparare il tuo menu in pochi giorni. Contattaci per iniziare.",
+      },
       imageMenu: {
         title: "Menu con immagini",
         description: "Mantieni l'aspetto originale del menu in un formato semplice da scansionare.",
         example: "Vedi esempio",
       },
       webMenu: {
-        title: "Menu su pagina web",
+        title: "Menu digitale",
         description: "Offri agli ospiti un menu veloce e ottimizzato per lo smartphone.",
         example: "Vedi esempio",
       },
@@ -443,7 +473,7 @@ export const homepageCopy = {
       },
       changes: {
         title: "Modifiche semplici",
-        description: "Aggiorna e ricarica i file del Menu con immagini oppure modifica piatti e prezzi del Menu web in pochi clic.",
+        description: "Aggiorna e ricarica i file del Menu con immagini oppure modifica piatti e prezzi del Menu digitale in pochi clic.",
       },
       contact: {
         title: "Contattaci!",
@@ -610,15 +640,25 @@ export const homepageCopy = {
   hr: {
     journey: {
       question: "Želite digitalni jelovnik?",
-      subtitle: "Dvije jednostavne opcije. Sva podrška koja vam treba.",
+      subtitle: "Pogledajte kako sve postavljamo za vas.",
       pricingCta: "Pogledaj cijene",
+      process: {
+        step: "Korak",
+        of: "od",
+        chooseTitle: "Odaberite svoj jelovnik",
+        prepareTitle: "Pripremamo ga besplatno",
+        guestsTitle: "Spreman za svakog gosta",
+        manageTitle: "Jednostavan za pronaći i ažurirati",
+        launchTitle: "Spreman za samo nekoliko dana",
+        launchDescription: "Mi ćemo sve postaviti i vaš jelovnik može biti spreman za samo nekoliko dana. Javite nam se za početak.",
+      },
       imageMenu: {
         title: "Slikovni jelovnik",
         description: "Zadržite izvorni izgled jelovnika u jednostavnom formatu za skeniranje.",
         example: "Pogledaj primjer",
       },
       webMenu: {
-        title: "Jelovnik na web-stranici",
+        title: "Digitalni jelovnik",
         description: "Ponudite gostima brz jelovnik prilagođen mobilnim uređajima.",
         example: "Pogledaj primjer",
       },
@@ -646,7 +686,7 @@ export const homepageCopy = {
       },
       changes: {
         title: "Jednostavne izmjene",
-        description: "Ažurirajte i ponovno učitajte slikovni jelovnik ili u nekoliko klikova uredite jela i cijene web-jelovnika.",
+        description: "Ažurirajte i ponovno učitajte slikovni jelovnik ili u nekoliko klikova uredite jela i cijene Digitalnog jelovnika.",
       },
       contact: {
         title: "Javite nam se!",

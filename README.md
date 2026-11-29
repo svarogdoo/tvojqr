@@ -194,6 +194,7 @@ Status markers for tasks:
 [DONE] 1.5.c Simplify the homepage by removing examples and contact, then add a short story section.
 [DONE] 1.5.d Make the page shell fill to the footer so no extra background shows below it.
 [DONE] 1.5.e Replace the hero and comparison sections with a mobile-first branching product journey.
+[DONE] 1.5.f Present the split product journey as a localized five-step setup story, ending with a ready-in-days contact CTA.
 
 ### 2. UI Redesign / Visual System
 
