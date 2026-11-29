@@ -91,13 +91,12 @@ Storage__R2__BucketName=your-r2-bucket-name
 Storage__R2__PublicBaseUrl=https://your-public-r2-url-or-custom-domain
 ```
 
-When R2 is enabled, the backend stores the R2 object key in Postgres and returns public image URLs built from `Storage__R2__PublicBaseUrl`. For example, the database stores `projects/.../image.webp`, while API responses return `https://assets.hostingqr.com/projects/.../image.webp`.
+When R2 is enabled, the backend stores the R2 object key in Postgres and returns public image URLs built from `Storage__R2__PublicBaseUrl`. For example, the database stores `projects/.../image.jpg`, while API responses return `https://assets.hostingqr.com/projects/.../image.jpg`.
 
-Image upload compression:
+Image upload handling:
 
-- images under 500 KB are stored as the original file to avoid unnecessary quality loss
-- larger images are encoded as a WebP candidate in memory and compared with the original
-- WebP is stored only when it is at least 15% smaller; otherwise the original file bytes/content type are stored
+- JPG, PNG, WebP, and GIF signatures are validated against their declared content type
+- valid images are stored in their original format; the backend does not currently convert or compress uploads
 
 Pricing entitlement tiers:
 
@@ -125,7 +124,9 @@ To remove access, set `is_active = false` for that user's entitlement row.
 
 To grant unrestricted internal access, use tier `admin` instead of `free`.
 
-Polar checkout config:
+Dormant Polar checkout config:
+
+The initial launch uses manual invoicing. The Polar endpoints and integration remain in the backend but are not part of the current customer flow.
 
 - keep the Polar access token and product IDs only in backend env/user-secrets/Railway variables, never in frontend env
 - `Polar__AccessToken` should be an API key with `checkouts:write` and `customer_sessions:write`; `checkouts:read` is optional
@@ -169,10 +170,11 @@ Billing event audit storage:
 - invalid webhook signatures are rejected before any event is stored
 - duplicate provider event IDs are ignored safely
 - use `user_entitlements` for current access state and `billing_events` for historical webhook investigation
+- raw webhook payloads are retained; define a retention and privacy policy before using this integration long term
 
 Customer billing portal:
 
-- frontend route: `/account`
+- this is a dormant Polar flow and is not exposed by the current manual-invoicing frontend
 - backend endpoint: `POST /api/billing/portal`
 - the endpoint requires auth, creates a short-lived Polar customer session, and returns `portalUrl`
 - users can manage billing, payment details, and cancellation through Polar

@@ -116,6 +116,8 @@ Project settings MVP should include:
 
 Because users are authenticated in the dashboard flow, project creation should not require asking for email again.
 
+New projects remain frontend-only drafts until Save. Unsaved draft work is intentionally lost on refresh or tab close.
+
 ## Post-MVP / Future Enhancements
 
 - Support more file types (PDFs, docs)
@@ -460,20 +462,16 @@ Status markers for tasks:
 [DONE] 12.5.c Add a dependency-free production smoke command for public routes, readiness, migrations, auth boundaries, and OAuth configuration.
 [DONE] 12.6 Upgrade the backend, tests, and production container from .NET 9 to .NET 10 LTS.
 
-### 13. Local Developer Orchestration
+### 13. Local Developer Workflow
 
-[DONE] 13.1 Replace the local orchestration runtime with a markdown-only repo workflow.
-[DONE] 13.1.a Use `.github/orchestration/main.instructions.md` as the orchestration entry point.
-[DONE] 13.1.b Define role behavior in `.github/orchestration/roles/*.instructions.md`.
-[DONE] 13.1.c Define workflow document shapes in `.github/orchestration/templates/*.template.md`.
-[DONE] 13.1.d Keep active and completed workflow folders under `.github/orchestration/workflows/`.
-13.1.e Decide whether active workflow files should be committed or kept ephemeral per task.
-13.1.f Add example completed workflow records once the process has been used end to end.
+[DONE] 13.1 Retire the per-change Markdown orchestration system after it proved duplicative and difficult to keep current.
+[DONE] 13.1.a Keep planning and approval requirements in `AGENTS.md` and the active conversation.
+[DONE] 13.1.b Keep durable product, operational, and backend decisions in their existing source-of-truth documents and use Git history for completed implementation details.
 
 [DONE] 13.2 Restructure the workspace for clearer frontend/backend/tooling separation.
 [DONE] 13.2.a Move the Svelte app into `frontend/`.
-[DONE] 13.2.b Keep local developer orchestration under `.github/orchestration/`.
-[DONE] 13.2.c Reserve `backend/` for the future `.NET` product backend.
+[DONE] 13.2.b Keep repository collaboration rules in `AGENTS.md`.
+[DONE] 13.2.c Keep the `.NET` product backend in `backend/`.
 
 ### 14. Analytics
 

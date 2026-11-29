@@ -132,13 +132,17 @@ Override `SMOKE_SITE_URL`, `SMOKE_API_URL`, or `SMOKE_TIMEOUT_MS` when checking 
 Do not accept paying customers until all items are true:
 
 - `/api/ready` returns HTTP 200 after a clean deploy.
-- PostgreSQL backup and restore ownership is known.
+- PostgreSQL backup ownership is known and a restore has been tested.
 - Public assets and private invoices use durable R2 storage.
 - Contact and invitation emails are delivered successfully.
 - Google sign-in works on the production domains.
+- Data Protection keys use persistent storage so backend redeploys do not invalidate sessions.
 - The owner admin entitlement is configured.
 - The backend runs on a supported .NET release.
-- The production smoke test passes.
+- The automated and authenticated manual production smoke tests pass.
+- Privacy and Terms text has received qualified local legal review.
+
+Known operational follow-ups include durable rate limiting or CAPTCHA, production monitoring, CI quality gates, and deleting R2 objects when an entire project is removed. Three local JPG uploads also remain tracked under `backend/src/HostingQr.Api/wwwroot/uploads/`; confirm their provenance before removing them from Git.
 
 ## Rollback
 
