@@ -68,6 +68,22 @@
     }
   }
 
+  function scrollToStep(index: number) {
+    if (!storyShell || !storyStage || reducedMotion) return;
+
+    const shellTop = window.scrollY + storyShell.getBoundingClientRect().top;
+    const scrollableDistance = Math.max(
+      storyShell.offsetHeight - storyStage.offsetHeight,
+      1,
+    );
+    const targetProgress = (index + 0.5) / stepCount;
+
+    window.scrollTo({
+      top: shellTop + scrollableDistance * targetProgress,
+      behavior: "smooth",
+    });
+  }
+
   async function ensureQrCode() {
     if (qrRequested || !componentMounted || !qrMount) return;
     qrRequested = true;
@@ -357,6 +373,20 @@
           </div>
         </article>
       </div>
+
+      <nav class="story-progress" aria-label={copy.process.progressLabel}>
+        {#each Array(stepCount) as _, index}
+          <button
+            type="button"
+            class:is-active={activeStep === index}
+            aria-current={activeStep === index ? "step" : undefined}
+            aria-label={`${copy.process.step} ${index + 1} ${copy.process.of} ${stepCount}`}
+            on:click={() => scrollToStep(index)}
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        {/each}
+      </nav>
     </div>
   </div>
 </section>
@@ -508,7 +538,7 @@
   .story-scroll {
     position: relative;
     z-index: 1;
-    height: calc(100svh + 410svh);
+    height: calc(100svh + 625svh);
     margin-top: clamp(-10rem, -18svh, -7rem);
   }
 
@@ -522,6 +552,45 @@
   .story-stage:focus {
     outline: 3px solid rgba(82, 104, 86, 0.3);
     outline-offset: -4px;
+  }
+
+  .story-progress {
+    position: absolute;
+    z-index: 20;
+    bottom: 0.75rem;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    transform: translateX(-50%);
+  }
+
+  .story-progress button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    place-items: center;
+    border-radius: 9999px;
+  }
+
+  .story-progress button:focus-visible {
+    outline: 3px solid rgba(82, 104, 86, 0.28);
+    outline-offset: -2px;
+  }
+
+  .story-progress span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: rgba(82, 104, 86, 0.35);
+    transition:
+      width 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .story-progress button.is-active span {
+    width: 1.25rem;
+    background: #526856;
   }
 
   .story-scenes {
@@ -1142,6 +1211,14 @@
       padding: 6rem 2rem 2rem;
     }
 
+    .story-scroll {
+      height: calc(100svh + 410svh);
+    }
+
+    .story-progress {
+      display: none;
+    }
+
     .story-scene {
       inset: 6rem 2rem 2rem;
     }
@@ -1390,6 +1467,10 @@
       height: auto;
       margin-top: 0;
       padding: 1rem 0.75rem 5rem;
+    }
+
+    .story-progress {
+      display: none;
     }
 
     .story-stage {

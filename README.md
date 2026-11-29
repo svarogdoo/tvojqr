@@ -185,6 +185,7 @@ Status markers for tasks:
 [DONE] 1.3.a Show planned tiers and key differences.
 [DONE] 1.3.b Add billing/subscription CTA.
 [DONE] 1.3.c Replace generic tiers with Image Menu and Digital Menu pricing plus a separate two-week trial prompt.
+[DONE] 1.3.d Restyle pricing with a compact localized title as a concise static editorial extension of the landing-page visual language.
 [DONE] 1.4 Improve navigation for product app flow.
 [DONE] 1.4.a Add clear links for authentication, project access, and pricing.
 [DONE] 1.4.b Keep current multilingual language switch but ensure labels remain consistent.
@@ -199,6 +200,7 @@ Status markers for tasks:
 [DONE] 1.5.g Keep every product-journey step vertically centered when switching cards.
 [DONE] 1.5.h Add a handwritten looping arrow cue and keep the question-to-steps spacing responsive across mobile, laptop, and large desktop displays.
 [DONE] 1.5.i Optically center the taller third and fourth product-journey steps on mobile.
+[DONE] 1.5.j Give each mobile journey step a longer scroll dwell and an accessible progress navigator.
 
 ### 2. UI Redesign / Visual System
 
@@ -206,6 +208,7 @@ Status markers for tasks:
 [DONE] 2.1.a Define a softer/smoother color palette (brand colors, neutrals, success/error states).
 [DONE] 2.1.b Replace harsh/high-contrast combinations where they feel rough.
 [DONE] 2.1.c Document palette usage rules (primary action, secondary action, surfaces, borders).
+[DONE] 2.1.d Give the shared footer a distinct deep-sage surface with accessible warm-light text.
 [PARTIAL] 2.2 Improve typography and spacing consistency across the app.
 [PARTIAL] 2.2.a Define heading/body/button text styles.
 [PARTIAL] 2.2.b Standardize spacing scale for sections/cards/forms.
