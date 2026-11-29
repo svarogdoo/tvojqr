@@ -198,6 +198,7 @@ Status markers for tasks:
 [DONE] 1.5.f Present the split product journey as a localized five-step setup story, ending with a ready-in-days contact CTA.
 [DONE] 1.5.g Keep every product-journey step vertically centered when switching cards.
 [DONE] 1.5.h Add a handwritten looping arrow cue and keep the question-to-steps spacing responsive across mobile, laptop, and large desktop displays.
+[DONE] 1.5.i Optically center the taller third and fourth product-journey steps on mobile.
 
 ### 2. UI Redesign / Visual System
 

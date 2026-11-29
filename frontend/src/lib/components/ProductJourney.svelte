@@ -594,7 +594,7 @@
   }
 
   .grouped-stage {
-    inset: 50% 0.75rem auto;
+    inset: calc(50% + 2rem) 0.75rem auto;
     display: grid;
     height: min(calc(100% - 8rem), 34rem);
     grid-template-rows: auto minmax(0, 1fr);
