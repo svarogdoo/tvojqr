@@ -2,7 +2,7 @@ export const homepageCopy = {
   en: {
     journey: {
       question: "Want your menu digital?",
-      subtitle: "See how we set everything up for you.",
+      processHint: "Here's how we do it for you",
       pricingCta: "View pricing",
       process: {
         step: "Step",
@@ -219,7 +219,7 @@ export const homepageCopy = {
   es: {
     journey: {
       question: "¿Quieres tu menú digital?",
-      subtitle: "Descubre cómo lo preparamos todo por ti.",
+      processHint: "Así es como lo hacemos por ti",
       pricingCta: "Ver precios",
       process: {
         step: "Paso",
@@ -439,7 +439,7 @@ export const homepageCopy = {
   it: {
     journey: {
       question: "Vuoi il tuo menu digitale?",
-      subtitle: "Scopri come prepariamo tutto per te.",
+      processHint: "Ecco come lo facciamo per te",
       pricingCta: "Vedi i prezzi",
       process: {
         step: "Passaggio",
@@ -659,7 +659,7 @@ export const homepageCopy = {
   hr: {
     journey: {
       question: "Želite digitalni jelovnik?",
-      subtitle: "Pogledajte kako sve postavljamo za vas.",
+      processHint: "Evo kako to radimo za vas",
       pricingCta: "Pogledaj cijene",
       process: {
         step: "Korak",

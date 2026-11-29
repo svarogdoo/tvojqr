@@ -136,7 +136,17 @@
         >{copy.question.slice(questionBreak + 1)}</span
       >
     </h1>
-    <p>{copy.subtitle}</p>
+    <div class="process-cue">
+      <svg viewBox="0 0 40 150" fill="none" aria-hidden="true">
+        <path
+          class="cue-line"
+          pathLength="1"
+          d="M18 3c0 13 16 13 16 27S6 44 6 29c0-10 12-10 12 3v104"
+        />
+        <path class="cue-arrowhead" d="m10 128 8 9 8-9" />
+      </svg>
+      <span>{copy.processHint}</span>
+    </div>
   </header>
 
   <div class="story-scroll" bind:this={storyShell}>
@@ -417,18 +427,89 @@
     color: #526856;
   }
 
-  .journey-intro p {
-    max-width: 24rem;
-    margin: 1rem auto 0;
-    color: #6c706a;
-    font-size: clamp(0.9rem, 2vw, 1.05rem);
-    line-height: 1.6;
+  .process-cue {
+    display: flex;
+    width: fit-content;
+    margin: 1.1rem auto 0;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+  }
+
+  .process-cue svg {
+    width: 2.25rem;
+    height: 8.8rem;
+    overflow: visible;
+    stroke: #526856;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .process-cue span {
+    width: 6.5rem;
+    color: #526856;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: clamp(0.88rem, 2vw, 1.05rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    transform: rotate(-2deg);
+  }
+
+  .cue-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cue-draw 2.8s ease-in-out infinite;
+  }
+
+  .cue-arrowhead {
+    opacity: 0;
+    animation: cue-arrow 2.8s ease-in-out infinite;
+  }
+
+  @keyframes cue-draw {
+    0%,
+    12% {
+      opacity: 0;
+      stroke-dashoffset: 1;
+    }
+    22% {
+      opacity: 1;
+    }
+    68%,
+    82% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cue-arrow {
+    0%,
+    58% {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+    70%,
+    84% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(0.2rem);
+    }
   }
 
   .story-scroll {
     position: relative;
     z-index: 1;
     height: calc(100svh + 410svh);
+    margin-top: clamp(-10rem, -18svh, -7rem);
   }
 
   .story-stage {
@@ -510,10 +591,6 @@
 
   .free-stage {
     height: min(calc(100% - 8rem), 24rem);
-  }
-
-  .product-stage {
-    inset: 39% 0.75rem auto;
   }
 
   .grouped-stage {
@@ -1081,10 +1158,6 @@
       height: min(calc(100% - 10rem), 22rem);
     }
 
-    .product-stage {
-      inset: 39% 2rem auto;
-    }
-
     .grouped-stage {
       inset: 50% 2rem auto;
       height: min(calc(100% - 10rem), 30rem);
@@ -1227,7 +1300,17 @@
     }
   }
 
+  @media (min-width: 1200px) and (min-height: 1000px) {
+    .story-scroll {
+      margin-top: clamp(-36rem, calc(18rem - 50svh), -10rem);
+    }
+  }
+
   @media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+    .story-scroll {
+      margin-top: -4rem;
+    }
+
     .story-scenes {
       padding-top: 4.25rem;
       padding-bottom: 0.5rem;
@@ -1240,10 +1323,6 @@
     .split-stage {
       inset: 50% 0.75rem auto;
       height: min(calc(100% - 6rem), 24rem);
-    }
-
-    .product-stage {
-      inset: 39% 0.75rem auto;
     }
 
     .free-stage {
@@ -1300,8 +1379,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .cue-line,
+    .cue-arrowhead {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
     .story-scroll {
       height: auto;
+      margin-top: 0;
       padding: 1rem 0.75rem 5rem;
     }
 

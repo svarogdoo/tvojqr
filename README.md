@@ -196,6 +196,8 @@ Status markers for tasks:
 [DONE] 1.5.d Make the page shell fill to the footer so no extra background shows below it.
 [DONE] 1.5.e Replace the hero and comparison sections with a mobile-first branching product journey.
 [DONE] 1.5.f Present the split product journey as a localized five-step setup story, ending with a ready-in-days contact CTA.
+[DONE] 1.5.g Keep every product-journey step vertically centered when switching cards.
+[DONE] 1.5.h Add a handwritten looping arrow cue and keep the question-to-steps spacing responsive across mobile, laptop, and large desktop displays.
 
 ### 2. UI Redesign / Visual System
 
