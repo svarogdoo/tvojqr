@@ -52,14 +52,9 @@ public static class DependencyInjection
             .AddOptions<StorageOptions>()
             .Bind(configuration.GetSection(StorageOptions.SectionName));
 
-        services
-            .AddOptions<PolarOptions>()
-            .Bind(configuration.GetSection(PolarOptions.SectionName));
-
         services.AddOptions<PrivateInvoiceStorageOptions>().Bind(configuration.GetSection(PrivateInvoiceStorageOptions.SectionName));
         services.AddOptions<SmtpOptions>().Bind(configuration.GetSection(SmtpOptions.SectionName));
 
-        services.AddHttpClient();
         services.AddHttpContextAccessor();
         services.AddCors(options =>
         {
@@ -143,7 +138,6 @@ public static class DependencyInjection
         services.AddSingleton<IPrivateInvoiceStorage>(provider => privateInvoiceOptions.UsesR2()
             ? provider.GetRequiredService<R2PrivateInvoiceStorage>()
             : provider.GetRequiredService<LocalPrivateInvoiceStorage>());
-        services.AddScoped<IBillingEventRepository, BillingEventRepository>();
         services.AddScoped<IEntitlementRepository, EntitlementRepository>();
         services.AddScoped<IEntitlementService, EntitlementService>();
         services.AddScoped<IProjectRepository, ProjectRepository>();

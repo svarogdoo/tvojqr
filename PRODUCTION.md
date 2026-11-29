@@ -79,7 +79,9 @@ Smtp__FromName=HostingQr
 Smtp__EnableSsl=true
 ```
 
-Use a private R2 bucket and separate credentials for invoices. Automated Polar billing variables are not required for the manual-invoicing MVP.
+Use a private R2 bucket and separate credentials for invoices. The manual-invoicing deployment does not use automated payment-provider variables.
+
+If Polar was configured before the manual-invoicing launch, remove its Railway variables and local user-secrets, delete the webhook targeting `/api/billing/polar/webhook`, and revoke the unused API token and webhook secret. Historical billing-event migrations remain in place to preserve migration history.
 
 ## Google OAuth
 
@@ -142,7 +144,7 @@ Do not accept paying customers until all items are true:
 - The automated and authenticated manual production smoke tests pass.
 - Privacy and Terms text has received qualified local legal review.
 
-Known operational follow-ups include durable rate limiting or CAPTCHA, production monitoring, CI quality gates, and deleting R2 objects when an entire project is removed. Three local JPG uploads also remain tracked under `backend/src/HostingQr.Api/wwwroot/uploads/`; confirm their provenance before removing them from Git.
+Known operational follow-ups include durable rate limiting or CAPTCHA, production monitoring, CI quality gates, and deleting R2 objects when an entire project is removed.
 
 ## Rollback
 

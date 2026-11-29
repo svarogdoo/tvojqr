@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@config "../tailwind.config.ts";
 
 @layer base {
   html {
@@ -42,36 +41,12 @@
     background-color: #657164;
   }
 
-  /* Brand palette + usage notes (2.1.c)
-     Custom brand palette
-     - `Ivory Canvas`  : #fffdf6 (main page background)
-     - `Blush Mist`    : #e2d4e0 (soft section tint / borders)
-     - `Cloud Slate`   : #949ab1 (muted accents / dividers)
-     - `Dusty Indigo`  : #7c7e9d (primary buttons / active states)
-     - `Ink Slate`     : #4c5372 (headings / strong contrast)
-     - Use olive-* utilities as the shared project palette aliases
-     - Use white + olive-50/100 for surfaces, olive-700/800 for CTAs
-     - Prefer subtle borders and minimal contrast transitions
-     - Reserve red/green for status only (error/success)
-  */
   :root {
     --ivory-canvas: #f8f7f4;
     --blush-mist: #e7e4dc;
     --cloud-slate: #b8beb4;
     --dusty-indigo: #7b8579;
     --ink-slate: #2f362f;
-
-    /* Project palette aliases used by existing components */
-    --olive-50: theme(colors.olive.50);
-    --olive-100: theme(colors.olive.100);
-    --olive-200: theme(colors.olive.200);
-    --olive-300: theme(colors.olive.300);
-    --olive-400: theme(colors.olive.400);
-    --olive-500: theme(colors.olive.500);
-    --olive-600: theme(colors.olive.600);
-    --olive-700: theme(colors.olive.700);
-    --olive-800: theme(colors.olive.800);
-    --olive-900: theme(colors.olive.900);
 
     --surface-0: #f8f7f4;
     --surface-1: #ffffff;

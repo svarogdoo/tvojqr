@@ -180,14 +180,13 @@ Status markers for tasks:
 [DONE] 1.1.a Update hero text to explain upload -> slug -> QR flow.
 [DONE] 1.1.b Update CTA labels to match account/signup flow instead of manual submission.
 [DONE] 1.1.c Align examples/services sections with actual MVP features.
-1.2 Replace placeholder contact form behavior with real backend handling or remove it until supported.
-1.2.a `src/lib/components/Contact.svelte` currently simulates success locally only.
+[DONE] 1.2 Replace placeholder contact behavior with validated email handling on the `/contact` route.
 [DONE] 1.3 Add pricing section on front page (even if prices are "coming soon" initially).
 [DONE] 1.3.a Show planned tiers and key differences.
 [DONE] 1.3.b Add billing/subscription CTA.
 [DONE] 1.3.c Replace generic tiers with Image Menu and Digital Menu pricing plus a separate two-week trial prompt.
-1.4 Improve navigation for product app flow.
-1.4.a Add clear links for `Login`, `Dashboard`, `Pricing`.
+[DONE] 1.4 Improve navigation for product app flow.
+[DONE] 1.4.a Add clear links for authentication, project access, and pricing.
 [DONE] 1.4.b Keep current multilingual language switch but ensure labels remain consistent.
 [DONE] 1.4.c Limit the language switch to English, Italian, Spanish, and Croatian.
 1.5 Front-page polish/fixes.
@@ -211,7 +210,7 @@ Status markers for tasks:
 2.3 Create consistent component styling patterns.
 [PARTIAL] 2.3.a Buttons (primary/secondary/ghost/destructive).
 [DONE] 2.3.b Form fields (inputs, labels, hints, errors).
-2.3.c Modals (`SuccessModal`, `ErrorModal`) visual consistency and motion polish.
+[DONE] 2.3.c Use shared snackbar and confirmation patterns for feedback and destructive actions.
 [PARTIAL] 2.4 Mobile-first visual polish pass.
 [DONE] 2.4.a Check landing page sections for spacing and overflow.
 [DONE] 2.4.b Check create/upload flow form readability on smaller screens.
@@ -220,15 +219,15 @@ Status markers for tasks:
 [DONE] 2.4.e Fix project editor overflow on narrow screens.
 [DONE] 2.4.f Compact account and project settings, remove redundant copy/actions, and keep editing usable down to 320px.
 
-### 3. Manual Intake Flow (`/create-new`) -> Product Onboarding
+### 3. Account-Based Product Onboarding
 
-3.1 Replace manual "send us files" form with account-based onboarding flow.
-3.1.a Add sign-in/sign-up entry point (Google auth first).
-3.1.b Remove personal info fields that are only used for email intake (`firstName`, `lastName`, `email`) once auth exists.
-3.2 Keep current upload UI pieces, but refactor for authenticated asset uploads.
-3.2.a Reuse/keep multi-file preview and remove-file behavior from `src/routes/create-new/+page.svelte`.
-3.2.b Add upload validation (file type, file size, max file count).
-3.2.c Add user-facing validation messages before submit.
+[DONE] 3.1 Replace the former manual file-intake flow with authenticated project creation.
+[DONE] 3.1.a Add Google authentication entry points.
+[DONE] 3.1.b Keep project drafts client-side until the user explicitly saves.
+[DONE] 3.2 Support authenticated image uploads in the project editor.
+[DONE] 3.2.a Keep multi-file preview and remove-file behavior.
+[DONE] 3.2.b Validate file type, file size, and request file count.
+[DONE] 3.2.c Show user-facing validation and save feedback.
 [PARTIAL] 3.3 Add language-aware content management to onboarding/dashboard.
 [DONE] 3.3.a Let user assign files to language variants.
 [DONE] 3.3.b Let user set default language.
@@ -237,21 +236,15 @@ Status markers for tasks:
 3.4.b Check slug availability.
 3.4.c Explain final URL before publish.
 
-### 4. Current Server Action / Email Submission (Short-Term Fixes)
+### 4. Contact Email Handling
 
-[DONE] 4.1 Fix server action bug in `src/routes/create-new/+page.server.ts`.
-[DONE] 4.1.a `from:` currently uses `${EMAIL_USER}` but only `env.EMAIL_USER` is defined.
-4.2 Decide whether to keep email submission temporarily.
-4.2.a If kept: harden it (validation, rate limiting, spam protection).
-4.2.b If removed: replace with authenticated upload/storage flow.
-4.3 Add robust error handling for file/email submission path.
-[DONE] 4.3.a Handle missing env vars (`EMAIL_USER`, `EMAIL_PASS`) gracefully.
-4.3.b Return user-friendly error states for upload/send failures.
+[DONE] 4.1 Send pricing and onboarding inquiries through the validated `/contact` server action.
+[DONE] 4.2 Add attachment limits, file-signature validation, and honeypot protection.
+[DONE] 4.3 Handle missing email configuration and delivery failures with user-facing errors.
 
 ### 5. Public Hosted Page (`/[slug]`)
 
-5.1 Replace hardcoded demo data with dynamic data source.
-5.1.a `src/lib/restaurants.ts` is currently a static example object.
+[DONE] 5.1 Load public projects from the backend by slug instead of hardcoded demo data.
 [DONE] 5.2 Implement real language switching on public pages.
 [DONE] 5.2.a Public page currently reads language store but does not render per-language assets/content yet.
 [DONE] 5.2.b Show only languages available for that page.
@@ -396,7 +389,7 @@ Status markers for tasks:
 [PARTIAL] 10.1.e Assets/files
 [DONE] 10.1.h Project menu type and structured Digital Menu categories, items, translations, and schedules.
 10.1.f Subscriptions/plans
-[DONE] 10.1.g Billing events
+10.1.g [DEFERRED] Add provider billing-event handling only when automated payments are introduced.
 [PARTIAL] 10.2 Build server-side CRUD endpoints/actions for dashboard operations.
 [DONE] 10.2.a List projects for the current user dashboard
 [DONE] 10.2.b Create a new project
@@ -418,8 +411,7 @@ Status markers for tasks:
 
 ### 11. Localization / Translation System
 
-11.1 Refactor translations to support both marketing UI and user-hosted content cleanly.
-11.1.a Current `src/lib/translations.ts` is app-UI focused and very large.
+[DONE] 11.1 Keep shared shell translations focused on active navigation and footer copy.
 11.2 Ensure consistency and proofreading across all languages.
 11.2.a Fix wording/typos in current translations.
 [DONE] 11.2.b Standardize "HostingQr" casing (`HostingQr` vs `HostingQR`).
@@ -446,13 +438,13 @@ Status markers for tasks:
 12.3.a Slug validation
 [DONE] 12.3.b Upload validation
 12.3.c Public page rendering by slug
-[DONE] 12.3.d Billing webhook handling
+12.3.d [DEFERRED] Add billing webhook coverage with a future automated payment provider.
 [DONE] 12.3.e Verify local public Image/Digital Menu rendering, language switching, disabled/missing states, pricing contact, and protected-page browser flows.
 12.4 Add environment setup documentation.
 [DONE] 12.4.a Auth env vars
 [DONE] 12.4.a.1 Backend Google auth supports user-secrets / env-based local configuration.
 12.4.b [DONE] Storage env vars
-12.4.c [DONE] Billing env vars
+12.4.c [DONE] Manual invoice storage env vars
 12.4.d [DONE] Contact and invitation email env vars
 [DONE] 12.4.e Verify local PostgreSQL, migrations, backend, frontend, Google auth entry, and protected-route baseline.
 [DONE] 12.4.f Add a production runbook for Netlify, Railway, PostgreSQL, R2, email, Google OAuth, smoke tests, and rollback.
@@ -461,6 +453,7 @@ Status markers for tasks:
 12.5.b [DONE] Restrict Swagger to development and return generic production exception responses with HSTS enabled.
 [DONE] 12.5.c Add a dependency-free production smoke command for public routes, readiness, migrations, auth boundaries, and OAuth configuration.
 [DONE] 12.6 Upgrade the backend, tests, and production container from .NET 9 to .NET 10 LTS.
+12.7 Upgrade to SvelteKit 3 after compatibility validation; the current 2.x line has unresolved npm audit advisories without a non-breaking fix.
 
 ### 13. Local Developer Workflow
 

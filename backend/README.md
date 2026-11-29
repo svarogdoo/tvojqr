@@ -17,12 +17,13 @@ Current structure:
 - `src/HostingQr.Infrastructure`
 - `tests/HostingQr.Api.Tests`
 
-Current endpoint:
+Swagger/OpenAPI is the source of truth for the complete endpoint list. Main endpoint groups include:
 
 - `GET /api/auth/google`
 - `GET /api/auth/me`
 - `POST /api/auth/sign-out`
 - `GET /api/ping`
+- `GET /api/ready`
 - `GET /api/projects`
 - `POST /api/projects`
 - `GET /api/projects/{projectId}`
@@ -33,8 +34,8 @@ Current endpoint:
 - `GET /api/public/{slug}`
 - `GET /api/billing/entitlement`
 - `GET /api/billing/manual-profile`
-- `POST /api/billing/checkout`
-- `POST /api/billing/polar/webhook`
+- `GET /api/billing/account-summary`
+- `GET /api/admin/overview`
 - `GET /api/admin/clients`
 - `GET /api/admin/menus`
 - `PUT /api/admin/clients/{userId}/billing`
@@ -108,7 +109,7 @@ Pricing entitlement tiers:
   - `standard`: 1 project, 3 languages per project
   - `plus`: 5 projects, 7 languages per project
   - `admin`: unrestricted
-- until checkout/admin tooling exists, a tier can be assigned manually in SQL:
+- owner/admin tooling is the normal way to assign customer access; use SQL only for controlled bootstrap or recovery:
 
 ```sql
 insert into user_entitlements (user_id, tier, is_active, granted_manually)
@@ -123,62 +124,6 @@ on conflict (user_id) do update set
 To remove access, set `is_active = false` for that user's entitlement row.
 
 To grant unrestricted internal access, use tier `admin` instead of `free`.
-
-Dormant Polar checkout config:
-
-The initial launch uses manual invoicing. The Polar endpoints and integration remain in the backend but are not part of the current customer flow.
-
-- keep the Polar access token and product IDs only in backend env/user-secrets/Railway variables, never in frontend env
-- `Polar__AccessToken` should be an API key with `checkouts:write` and `customer_sessions:write`; `checkouts:read` is optional
-- `Polar__SuccessUrl` is where Polar redirects after successful checkout
-- `Polar__CancelUrl` is used as Polar's checkout return URL/back destination
-- checkout creates Polar sessions; the basic webhook updates `user_entitlements` after trusted Polar payment/subscription events
-- the account billing portal creates Polar customer sessions from the current app user ID as `external_customer_id`
-- `Polar__WebhookSecret` is required for the Polar Raw webhook endpoint and must match the endpoint secret in Polar
-
-```bash
-Polar__AccessToken=your-polar-api-key
-Polar__WebhookSecret=your-polar-webhook-secret
-Polar__SuccessUrl=https://hostingqr.com/dashboard
-Polar__CancelUrl=https://hostingqr.com/pricing
-Polar__Products__StandardMonthly=b0e6fd14-2373-4a77-99aa-ee9dc4b8bc92
-Polar__Products__StandardAnnual=0f0ea548-09da-4eea-95ad-38423b1184ab
-Polar__Products__PlusMonthly=817a9d13-84c2-4d8-9cf5-1a3caaf7e627
-Polar__Products__PlusAnnual=387c57c1-abde-44f3-1b511d27c34b
-```
-
-For local development, use user-secrets instead of committing real values:
-
-```bash
-dotnet user-secrets --project src/HostingQr.Api set "Polar:AccessToken" "your-polar-api-key"
-dotnet user-secrets --project src/HostingQr.Api set "Polar:WebhookSecret" "your-polar-webhook-secret"
-```
-
-Polar webhook setup:
-
-- endpoint URL: `https://api.hostingqr.com/api/billing/polar/webhook`
-- format: `Raw`
-- selected events for the basic integration: `order.paid`, `subscription.active`, `subscription.created`, `subscription.updated`, `subscription.canceled`, and `subscription.revoked`
-- webhook requests are verified using Standard Webhooks headers before entitlement changes are applied
-- activation events update `user_entitlements` for `standard` and `plus` tiers from checkout metadata
-- cancellation events only change access when Polar includes a clear period end or immediate revocation event
-- signed webhook deliveries are stored in `billing_events` for debugging and support investigation; Polar remains the source of truth for payment records
-
-Billing event audit storage:
-
-- `billing_events` records the provider, provider event ID, event type, optional user/tier/provider object IDs, processed action, entitlement result, raw payload, and timestamps
-- invalid webhook signatures are rejected before any event is stored
-- duplicate provider event IDs are ignored safely
-- use `user_entitlements` for current access state and `billing_events` for historical webhook investigation
-- raw webhook payloads are retained; define a retention and privacy policy before using this integration long term
-
-Customer billing portal:
-
-- this is a dormant Polar flow and is not exposed by the current manual-invoicing frontend
-- backend endpoint: `POST /api/billing/portal`
-- the endpoint requires auth, creates a short-lived Polar customer session, and returns `portalUrl`
-- users can manage billing, payment details, and cancellation through Polar
-- customers must have a Polar customer associated with their app user ID, which is created by checkout via `external_customer_id`
 
 Public page view counts:
 
@@ -199,7 +144,7 @@ Owner client management:
 
 - active `admin` entitlement is the only owner/admin gate
 - manual billing profiles grant the existing `plus` entitlement so assigned Image and Digital Menus remain editable; accepting additional transfers does not overwrite an existing entitlement
-- manually granted entitlements take precedence over dormant Polar webhook updates
+- owner-managed entitlements control current customer access
 - invoice PDFs are limited to 10 MB, stored privately, and streamed only through authenticated endpoints
 - local private invoices default to `data/private-invoices` under the API content root; set `PrivateInvoices__RootPath` to a persistent mounted directory in production
 - private R2 storage uses a separate non-public bucket and credentials; it never uses `Storage__R2__PublicBaseUrl`
@@ -270,6 +215,4 @@ Config note:
 - localhost Postgres defaults now live only in `appsettings.Development.json`
 - production no longer falls back to `127.0.0.1:5433`
 
-Open Swagger:
-
-- `http://localhost:5030/swagger` or the port shown by the app
+Open Swagger at `http://localhost:5115/swagger` while the backend is running in Development.

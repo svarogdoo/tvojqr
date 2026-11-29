@@ -10,6 +10,9 @@
     "dev:down": "docker compose down",
     "dev:frontend": "npm run dev --prefix frontend",
     "dev:backend": "Migrations__RunOnStartup=true dotnet run --project backend/src/HostingQr.Api",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend",
+    "check": "npm run check --prefix frontend",
     "smoke:production": "node scripts/production-smoke.mjs"
   },
   "devDependencies": {

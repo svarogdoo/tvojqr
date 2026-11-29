@@ -12,22 +12,24 @@ export const homepageCopy = {
         guestsTitle: "Ready for every guest",
         manageTitle: "Easy to find and update",
         launchTitle: "Live in just a few days",
-        launchDescription: "We handle the setup and can have your menu ready in just a few days. Reach out to get started.",
+        launchDescription:
+          "We handle the setup and can have your menu ready in just a few days. Reach out to get started.",
       },
       imageMenu: {
         title: "Image Menu",
-        description: "Keep your menu's original look in a simple, scan-ready format.",
-        example: "See example",
+        description:
+          "Keep your menu's original look in a simple, scan-ready format.",
       },
       webMenu: {
         title: "Digital Menu",
-        description: "Give guests a fast, mobile-friendly menu built for the web.",
-        example: "See example",
+        description:
+          "Give guests a fast, mobile-friendly menu built for the web.",
       },
       redesign: {
         title: "Free redesign",
         highlight: "Free",
-        description: "Use your own menu or let us redesign it. We set everything up for you.",
+        description:
+          "Use your own menu or let us redesign it. We set everything up for you.",
       },
       setup: {
         title: "Free setup",
@@ -36,7 +38,8 @@ export const homepageCopy = {
       },
       translations: {
         title: "Translations",
-        description: "We can help prepare your menu in the languages your guests need.",
+        description:
+          "We can help prepare your menu in the languages your guests need.",
       },
       qrCode: {
         title: "QR Code",
@@ -44,11 +47,13 @@ export const homepageCopy = {
       },
       googleMaps: {
         title: "Google Maps",
-        description: "We help add your menu link to your Google pin so more guests can find it.",
+        description:
+          "We help add your menu link to your Google pin so more guests can find it.",
       },
       changes: {
         title: "Easy changes",
-        description: "Update and reupload your Image Menu files, or edit Digital Menu items and prices in a few clicks.",
+        description:
+          "Update and reupload your Image Menu files, or edit Digital Menu items and prices in a few clicks.",
       },
       contact: {
         title: "Reach out!",
@@ -59,7 +64,8 @@ export const homepageCopy = {
     },
     whyUseUs: {
       title: "Why use us?",
-      subtitle: "Faster updates, no reprints, and easy translations when you need them.",
+      subtitle:
+        "Faster updates, no reprints, and easy translations when you need them.",
       traditionalLabel: "Traditional solution",
       traditionalHeading: "What you usually have to do",
       traditionalSteps: [
@@ -81,8 +87,7 @@ export const homepageCopy = {
     family: {
       label: "Who are we?",
       title: "A small family-run team, built to care.",
-      body:
-        "We’re experienced coders and graphic designers working together under one roof. We keep it humble, stay hands-on, and put real care into the details.",
+      body: "We’re experienced coders and graphic designers working together under one roof. We keep it humble, stay hands-on, and put real care into the details.",
       cta: "Get in touch",
       faqLabel: "FAQ",
       faq: [
@@ -115,7 +120,8 @@ export const homepageCopy = {
     pricing: {
       eyebrow: "Pricing",
       title: "Choose how your menu works",
-      subtitle: "Share the menu you already have, or build a digital menu you can update anytime.",
+      subtitle:
+        "Share the menu you already have, or build a digital menu you can update anytime.",
       monthly: "Monthly",
       annual: "Annual",
       annualNote: "Pay annually and get 2 months free.",
@@ -127,13 +133,10 @@ export const homepageCopy = {
         standard: "Image Menu",
         plus: "Digital Menu",
       },
-      examples: {
-        image: "View Image Menu example",
-        digitalSoon: "Digital Menu example coming soon",
-      },
       plans: {
         standard: {
-          description: "Turn your existing menu into a polished, multilingual QR menu. Upload a replacement whenever your menu changes.",
+          description:
+            "Turn your existing menu into a polished, multilingual QR menu. Upload a replacement whenever your menu changes.",
           included: "FREE redesign and translations",
           button: "Choose Image Menu",
           features: [
@@ -146,7 +149,8 @@ export const homepageCopy = {
           ],
         },
         plus: {
-          description: "A clean mobile menu you can update anytime. Edit dishes and prices, manage translations, and control what guests can order.",
+          description:
+            "A clean mobile menu you can update anytime. Edit dishes and prices, manage translations, and control what guests can order.",
           included: "FREE setup and translations",
           button: "Choose Digital Menu",
           features: [
@@ -162,7 +166,8 @@ export const homepageCopy = {
       trial: {
         eyebrow: "Try it first",
         title: "Free trial for 2 weeks",
-        description: "See how your own menu looks and works before choosing a paid plan.",
+        description:
+          "See how your own menu looks and works before choosing a paid plan.",
         button: "Start free trial",
       },
       translationNote: {
@@ -224,43 +229,50 @@ export const homepageCopy = {
         guestsTitle: "Listo para todos tus clientes",
         manageTitle: "Fácil de encontrar y actualizar",
         launchTitle: "Listo en solo unos días",
-        launchDescription: "Nos encargamos de la configuración y podemos tener tu menú listo en solo unos días. Contáctanos para empezar.",
+        launchDescription:
+          "Nos encargamos de la configuración y podemos tener tu menú listo en solo unos días. Contáctanos para empezar.",
       },
       imageMenu: {
         title: "Menú en imágenes",
-        description: "Mantén el diseño original de tu menú en un formato sencillo para escanear.",
-        example: "Ver ejemplo",
+        description:
+          "Mantén el diseño original de tu menú en un formato sencillo para escanear.",
       },
       webMenu: {
         title: "Menú digital",
-        description: "Ofrece a tus clientes un menú rápido y adaptado al móvil.",
-        example: "Ver ejemplo",
+        description:
+          "Ofrece a tus clientes un menú rápido y adaptado al móvil.",
       },
       redesign: {
         title: "Rediseño gratis",
         highlight: "gratis",
-        description: "Usa tu propio menú o deja que lo rediseñemos. Nosotros lo configuramos todo.",
+        description:
+          "Usa tu propio menú o deja que lo rediseñemos. Nosotros lo configuramos todo.",
       },
       setup: {
         title: "Configuración gratis",
         highlight: "gratis",
-        description: "Envíanos tu menú y lo convertimos en una página web clara.",
+        description:
+          "Envíanos tu menú y lo convertimos en una página web clara.",
       },
       translations: {
         title: "Traducciones",
-        description: "Podemos ayudarte a preparar el menú en los idiomas que necesiten tus clientes.",
+        description:
+          "Podemos ayudarte a preparar el menú en los idiomas que necesiten tus clientes.",
       },
       qrCode: {
         title: "Tu código QR",
-        description: "Recibe un código QR para compartir que será tuyo para siempre.",
+        description:
+          "Recibe un código QR para compartir que será tuyo para siempre.",
       },
       googleMaps: {
         title: "Google Maps",
-        description: "Te ayudamos a añadir el menú a tu ficha de Google para llegar a más clientes.",
+        description:
+          "Te ayudamos a añadir el menú a tu ficha de Google para llegar a más clientes.",
       },
       changes: {
         title: "Cambios fáciles",
-        description: "Actualiza y vuelve a subir tu menú en imágenes, o edita los platos y precios del Menú digital en pocos clics.",
+        description:
+          "Actualiza y vuelve a subir tu menú en imágenes, o edita los platos y precios del Menú digital en pocos clics.",
       },
       contact: {
         title: "¡Contáctanos!",
@@ -294,8 +306,7 @@ export const homepageCopy = {
     family: {
       label: "¿Quiénes somos?",
       title: "Un pequeño equipo familiar, hecho para cuidar los detalles.",
-      body:
-        "Somos desarrolladores y diseñadores gráficos con experiencia, trabajando juntos bajo un mismo techo. Mantenemos los pies en la tierra, trabajamos de forma cercana y cuidamos cada detalle.",
+      body: "Somos desarrolladores y diseñadores gráficos con experiencia, trabajando juntos bajo un mismo techo. Mantenemos los pies en la tierra, trabajamos de forma cercana y cuidamos cada detalle.",
       cta: "Contáctanos",
       faqLabel: "Preguntas frecuentes",
       faq: [
@@ -319,7 +330,8 @@ export const homepageCopy = {
         },
         {
           id: "tech-setup",
-          question: "¿Los visitantes necesitan una aplicación para abrir el código QR?",
+          question:
+            "¿Los visitantes necesitan una aplicación para abrir el código QR?",
           answerText:
             "No. Los visitantes escanean el código QR con la cámara del teléfono y abren tu página alojada en el navegador.",
         },
@@ -328,7 +340,8 @@ export const homepageCopy = {
     pricing: {
       eyebrow: "Precios",
       title: "Elige cómo funciona tu menú",
-      subtitle: "Comparte el menú que ya tienes o crea un menú digital que puedas actualizar cuando quieras.",
+      subtitle:
+        "Comparte el menú que ya tienes o crea un menú digital que puedas actualizar cuando quieras.",
       monthly: "Mensual",
       annual: "Anual",
       annualNote: "Paga anualmente y obtén 2 meses gratis.",
@@ -340,13 +353,10 @@ export const homepageCopy = {
         standard: "Menú en imágenes",
         plus: "Menú digital",
       },
-      examples: {
-        image: "Ver ejemplo de menú en imágenes",
-        digitalSoon: "Ejemplo de menú digital próximamente",
-      },
       plans: {
         standard: {
-          description: "Convierte tu menú actual en un menú QR cuidado y multilingüe. Sube un reemplazo cuando cambie tu menú.",
+          description:
+            "Convierte tu menú actual en un menú QR cuidado y multilingüe. Sube un reemplazo cuando cambie tu menú.",
           included: "Rediseño y traducciones GRATIS",
           button: "Elegir menú en imágenes",
           features: [
@@ -359,7 +369,8 @@ export const homepageCopy = {
           ],
         },
         plus: {
-          description: "Un menú móvil limpio que puedes actualizar cuando quieras. Edita platos y precios, gestiona traducciones y controla qué se puede pedir.",
+          description:
+            "Un menú móvil limpio que puedes actualizar cuando quieras. Edita platos y precios, gestiona traducciones y controla qué se puede pedir.",
           included: "Configuración y traducciones GRATIS",
           button: "Elegir menú digital",
           features: [
@@ -375,7 +386,8 @@ export const homepageCopy = {
       trial: {
         eyebrow: "Pruébalo primero",
         title: "Prueba gratis durante 2 semanas",
-        description: "Comprueba cómo se ve y funciona tu propio menú antes de elegir un plan de pago.",
+        description:
+          "Comprueba cómo se ve y funciona tu propio menú antes de elegir un plan de pago.",
         button: "Empezar prueba gratis",
       },
       translationNote: {
@@ -437,43 +449,50 @@ export const homepageCopy = {
         guestsTitle: "Pronto per ogni ospite",
         manageTitle: "Facile da trovare e aggiornare",
         launchTitle: "Online in pochi giorni",
-        launchDescription: "Ci occupiamo della configurazione e possiamo preparare il tuo menu in pochi giorni. Contattaci per iniziare.",
+        launchDescription:
+          "Ci occupiamo della configurazione e possiamo preparare il tuo menu in pochi giorni. Contattaci per iniziare.",
       },
       imageMenu: {
         title: "Menu con immagini",
-        description: "Mantieni l'aspetto originale del menu in un formato semplice da scansionare.",
-        example: "Vedi esempio",
+        description:
+          "Mantieni l'aspetto originale del menu in un formato semplice da scansionare.",
       },
       webMenu: {
         title: "Menu digitale",
-        description: "Offri agli ospiti un menu veloce e ottimizzato per lo smartphone.",
-        example: "Vedi esempio",
+        description:
+          "Offri agli ospiti un menu veloce e ottimizzato per lo smartphone.",
       },
       redesign: {
         title: "Restyling gratuito",
         highlight: "gratuito",
-        description: "Usa il tuo menu o lascia che lo ridisegniamo. Pensiamo noi a configurare tutto.",
+        description:
+          "Usa il tuo menu o lascia che lo ridisegniamo. Pensiamo noi a configurare tutto.",
       },
       setup: {
         title: "Configurazione gratuita",
         highlight: "gratuita",
-        description: "Inviaci il menu e lo trasformiamo in una pagina web chiara.",
+        description:
+          "Inviaci il menu e lo trasformiamo in una pagina web chiara.",
       },
       translations: {
         title: "Traduzioni",
-        description: "Possiamo preparare il menu nelle lingue di cui hanno bisogno i tuoi ospiti.",
+        description:
+          "Possiamo preparare il menu nelle lingue di cui hanno bisogno i tuoi ospiti.",
       },
       qrCode: {
         title: "Il tuo codice QR",
-        description: "Ricevi un codice QR da condividere che resterà tuo per sempre.",
+        description:
+          "Ricevi un codice QR da condividere che resterà tuo per sempre.",
       },
       googleMaps: {
         title: "Google Maps",
-        description: "Ti aiutiamo ad aggiungere il menu alla scheda Google per raggiungere più clienti.",
+        description:
+          "Ti aiutiamo ad aggiungere il menu alla scheda Google per raggiungere più clienti.",
       },
       changes: {
         title: "Modifiche semplici",
-        description: "Aggiorna e ricarica i file del Menu con immagini oppure modifica piatti e prezzi del Menu digitale in pochi clic.",
+        description:
+          "Aggiorna e ricarica i file del Menu con immagini oppure modifica piatti e prezzi del Menu digitale in pochi clic.",
       },
       contact: {
         title: "Contattaci!",
@@ -507,8 +526,7 @@ export const homepageCopy = {
     family: {
       label: "Chi siamo?",
       title: "Un piccolo team familiare, fatto per curare i dettagli.",
-      body:
-        "Siamo sviluppatori e designer grafici con esperienza, lavoriamo insieme sotto lo stesso tetto. Restiamo concreti, seguiamo tutto da vicino e mettiamo cura in ogni dettaglio.",
+      body: "Siamo sviluppatori e designer grafici con esperienza, lavoriamo insieme sotto lo stesso tetto. Restiamo concreti, seguiamo tutto da vicino e mettiamo cura in ogni dettaglio.",
       cta: "Contattaci",
       faqLabel: "FAQ",
       faq: [
@@ -532,7 +550,8 @@ export const homepageCopy = {
         },
         {
           id: "tech-setup",
-          question: "I visitatori devono installare un'app per aprire il codice QR?",
+          question:
+            "I visitatori devono installare un'app per aprire il codice QR?",
           answerText:
             "No. I visitatori scansionano il codice QR con la fotocamera del telefono e aprono la pagina ospitata nel browser.",
         },
@@ -541,7 +560,8 @@ export const homepageCopy = {
     pricing: {
       eyebrow: "Prezzi",
       title: "Scegli come funziona il tuo menu",
-      subtitle: "Condividi il menu che hai già oppure crea un menu digitale che puoi aggiornare in qualsiasi momento.",
+      subtitle:
+        "Condividi il menu che hai già oppure crea un menu digitale che puoi aggiornare in qualsiasi momento.",
       monthly: "Mensile",
       annual: "Annuale",
       annualNote: "Paga annualmente e ricevi 2 mesi gratis.",
@@ -553,13 +573,10 @@ export const homepageCopy = {
         standard: "Menu con immagini",
         plus: "Menu digitale",
       },
-      examples: {
-        image: "Vedi un esempio di Menu con immagini",
-        digitalSoon: "Esempio di Menu digitale in arrivo",
-      },
       plans: {
         standard: {
-          description: "Trasforma il tuo menu attuale in un menu QR curato e multilingue. Carica una nuova versione ogni volta che cambia.",
+          description:
+            "Trasforma il tuo menu attuale in un menu QR curato e multilingue. Carica una nuova versione ogni volta che cambia.",
           included: "Restyling e traduzioni GRATIS",
           button: "Scegli Menu con immagini",
           features: [
@@ -572,7 +589,8 @@ export const homepageCopy = {
           ],
         },
         plus: {
-          description: "Un menu mobile pulito che puoi aggiornare quando vuoi. Modifica piatti e prezzi, gestisci le traduzioni e controlla cosa si può ordinare.",
+          description:
+            "Un menu mobile pulito che puoi aggiornare quando vuoi. Modifica piatti e prezzi, gestisci le traduzioni e controlla cosa si può ordinare.",
           included: "Configurazione e traduzioni GRATIS",
           button: "Scegli Menu digitale",
           features: [
@@ -588,7 +606,8 @@ export const homepageCopy = {
       trial: {
         eyebrow: "Provalo prima",
         title: "Prova gratuita per 2 settimane",
-        description: "Scopri come appare e funziona il tuo menu prima di scegliere un piano a pagamento.",
+        description:
+          "Scopri come appare e funziona il tuo menu prima di scegliere un piano a pagamento.",
         button: "Inizia la prova gratuita",
       },
       translationNote: {
@@ -650,31 +669,35 @@ export const homepageCopy = {
         guestsTitle: "Spreman za svakog gosta",
         manageTitle: "Jednostavan za pronaći i ažurirati",
         launchTitle: "Spreman za samo nekoliko dana",
-        launchDescription: "Mi ćemo sve postaviti i vaš jelovnik može biti spreman za samo nekoliko dana. Javite nam se za početak.",
+        launchDescription:
+          "Mi ćemo sve postaviti i vaš jelovnik može biti spreman za samo nekoliko dana. Javite nam se za početak.",
       },
       imageMenu: {
         title: "Slikovni jelovnik",
-        description: "Zadržite izvorni izgled jelovnika u jednostavnom formatu za skeniranje.",
-        example: "Pogledaj primjer",
+        description:
+          "Zadržite izvorni izgled jelovnika u jednostavnom formatu za skeniranje.",
       },
       webMenu: {
         title: "Digitalni jelovnik",
-        description: "Ponudite gostima brz jelovnik prilagođen mobilnim uređajima.",
-        example: "Pogledaj primjer",
+        description:
+          "Ponudite gostima brz jelovnik prilagođen mobilnim uređajima.",
       },
       redesign: {
         title: "Besplatan redizajn",
         highlight: "Besplatan",
-        description: "Koristite svoj jelovnik ili ga prepustite nama. Mi ćemo sve postaviti.",
+        description:
+          "Koristite svoj jelovnik ili ga prepustite nama. Mi ćemo sve postaviti.",
       },
       setup: {
         title: "Besplatno postavljanje",
         highlight: "Besplatno",
-        description: "Pošaljite nam jelovnik, a mi ćemo ga pretvoriti u urednu web-stranicu.",
+        description:
+          "Pošaljite nam jelovnik, a mi ćemo ga pretvoriti u urednu web-stranicu.",
       },
       translations: {
         title: "Prijevodi",
-        description: "Možemo pripremiti jelovnik na jezicima koji su potrebni vašim gostima.",
+        description:
+          "Možemo pripremiti jelovnik na jezicima koji su potrebni vašim gostima.",
       },
       qrCode: {
         title: "Vaš QR kod",
@@ -682,11 +705,13 @@ export const homepageCopy = {
       },
       googleMaps: {
         title: "Google Maps",
-        description: "Pomažemo dodati jelovnik na vašu Google lokaciju kako bi vas našlo više gostiju.",
+        description:
+          "Pomažemo dodati jelovnik na vašu Google lokaciju kako bi vas našlo više gostiju.",
       },
       changes: {
         title: "Jednostavne izmjene",
-        description: "Ažurirajte i ponovno učitajte slikovni jelovnik ili u nekoliko klikova uredite jela i cijene Digitalnog jelovnika.",
+        description:
+          "Ažurirajte i ponovno učitajte slikovni jelovnik ili u nekoliko klikova uredite jela i cijene Digitalnog jelovnika.",
       },
       contact: {
         title: "Javite nam se!",
@@ -720,8 +745,7 @@ export const homepageCopy = {
     family: {
       label: "Tko smo mi?",
       title: "Mali obiteljski tim koji pazi na detalje.",
-      body:
-        "Mi smo iskusni programeri i grafički dizajneri koji rade zajedno pod istim krovom. Ostajemo praktični, radimo blisko s vama i brinemo o svakom detalju.",
+      body: "Mi smo iskusni programeri i grafički dizajneri koji rade zajedno pod istim krovom. Ostajemo praktični, radimo blisko s vama i brinemo o svakom detalju.",
       cta: "Kontaktirajte nas",
       faqLabel: "Česta pitanja",
       faq: [
@@ -754,7 +778,8 @@ export const homepageCopy = {
     pricing: {
       eyebrow: "Cijene",
       title: "Odaberite kako vaš jelovnik radi",
-      subtitle: "Objavite jelovnik koji već imate ili izradite digitalni jelovnik koji možete mijenjati kad god želite.",
+      subtitle:
+        "Objavite jelovnik koji već imate ili izradite digitalni jelovnik koji možete mijenjati kad god želite.",
       monthly: "Mjesečno",
       annual: "Godišnje",
       annualNote: "Platite godišnje i dobijte 2 mjeseca besplatno.",
@@ -766,13 +791,10 @@ export const homepageCopy = {
         standard: "Slikovni jelovnik",
         plus: "Digitalni jelovnik",
       },
-      examples: {
-        image: "Pogledaj primjer slikovnog jelovnika",
-        digitalSoon: "Primjer digitalnog jelovnika uskoro",
-      },
       plans: {
         standard: {
-          description: "Pretvorite postojeći jelovnik u uredan višejezični QR jelovnik. Učitajte novu verziju kad god se jelovnik promijeni.",
+          description:
+            "Pretvorite postojeći jelovnik u uredan višejezični QR jelovnik. Učitajte novu verziju kad god se jelovnik promijeni.",
           included: "Redizajn i prijevodi BESPLATNO",
           button: "Odaberi slikovni jelovnik",
           features: [
@@ -785,7 +807,8 @@ export const homepageCopy = {
           ],
         },
         plus: {
-          description: "Uredan mobilni jelovnik koji možete mijenjati kad god želite. Uredite jela i cijene, upravljajte prijevodima i ponudom.",
+          description:
+            "Uredan mobilni jelovnik koji možete mijenjati kad god želite. Uredite jela i cijene, upravljajte prijevodima i ponudom.",
           included: "Postavljanje i prijevodi BESPLATNO",
           button: "Odaberi digitalni jelovnik",
           features: [
@@ -801,7 +824,8 @@ export const homepageCopy = {
       trial: {
         eyebrow: "Prvo isprobajte",
         title: "Besplatna proba 2 tjedna",
-        description: "Pogledajte kako vaš jelovnik izgleda i radi prije odabira plaćenog paketa.",
+        description:
+          "Pogledajte kako vaš jelovnik izgleda i radi prije odabira plaćenog paketa.",
         button: "Pokreni besplatnu probu",
       },
       translationNote: {

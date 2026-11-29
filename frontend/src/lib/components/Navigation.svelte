@@ -54,7 +54,9 @@
 
     try {
       const response = await apiFetch("/api/billing/entitlement");
-      entitlement = response.ok ? ((await response.json()) as Entitlement) : null;
+      entitlement = response.ok
+        ? ((await response.json()) as Entitlement)
+        : null;
     } catch {
       entitlement = null;
     }
@@ -62,13 +64,14 @@
 
   onMount(loadEntitlement);
 
-  const localizedTranslations = translations as any;
-
-  $: t = localizedTranslations[currentLang];
+  $: t = translations[currentLang];
   $: currentLanguage =
     languages.find((lang) => lang.code === currentLang) ?? languages[0];
   $: isAdmin = entitlement?.tier === "admin" && entitlement.isActive;
-  $: if ($auth.status === "authenticated" && loadedEntitlementUserId !== $auth.user.id) {
+  $: if (
+    $auth.status === "authenticated" &&
+    loadedEntitlementUserId !== $auth.user.id
+  ) {
     loadEntitlement();
   }
 </script>
@@ -92,13 +95,6 @@
         class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900"
       >
         {t.nav.services}
-      </a>
-      <a
-        href="/example"
-        target="_blank"
-        class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900"
-      >
-        {t.nav.examples}
       </a>
       <a
         href="/pricing"

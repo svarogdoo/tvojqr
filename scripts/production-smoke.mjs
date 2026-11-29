@@ -47,7 +47,7 @@ async function checkPublicRoute(path) {
 async function run() {
 	console.log(`Checking ${siteBaseUrl} and ${apiBaseUrl}\n`);
 
-	for (const path of ['', '/pricing', '/privacy', '/terms', '/sitemap.xml', '/robots.txt', '/paname', '/example']) {
+	for (const path of ['', '/pricing', '/privacy', '/terms', '/sitemap.xml', '/robots.txt']) {
 		await checkPublicRoute(path);
 	}
 

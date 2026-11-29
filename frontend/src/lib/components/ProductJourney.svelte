@@ -9,7 +9,7 @@
 
   let storyShell: HTMLDivElement;
   let storyStage: HTMLDivElement;
-  let qrMount: HTMLAnchorElement;
+  let qrMount: HTMLDivElement;
   let activeStep = 0;
   let reducedMotion = false;
   let componentMounted = false;
@@ -76,7 +76,7 @@
     if (!componentMounted || !qrMount) return;
 
     const qrCode = new QRCodeStyling({
-      data: "https://hostingqr.com/example",
+      data: "https://hostingqr.com",
       width: 160,
       height: 160,
       margin: 5,
@@ -154,19 +154,6 @@
             <div class="panel-copy">
               <h3>{copy.imageMenu.title}</h3>
               <p>{copy.imageMenu.description}</p>
-              <a
-                href="https://hostingqr.com/paname"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={copy.imageMenu.example}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path
-                    d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
-                  ></path>
-                  <circle cx="12" cy="12" r="2.5"></circle>
-                </svg>
-              </a>
             </div>
             <div class="phone-preview image-phone" aria-hidden="true">
               <span class="phone-speaker"></span>
@@ -180,19 +167,6 @@
             <div class="panel-copy">
               <h3>{copy.webMenu.title}</h3>
               <p>{copy.webMenu.description}</p>
-              <a
-                href="/example"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={copy.webMenu.example}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path
-                    d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
-                  ></path>
-                  <circle cx="12" cy="12" r="2.5"></circle>
-                </svg>
-              </a>
             </div>
             <div class="phone-preview web-phone" aria-hidden="true">
               <span class="phone-speaker"></span>
@@ -283,14 +257,7 @@
             <div class="merged-card">
               <div class="qr-scene-visual">
                 <div class="qr-orbit" aria-hidden="true"></div>
-                <a
-                  class="qr-visual"
-                  href="/example"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={copy.webMenu.example}
-                  bind:this={qrMount}
-                ></a>
+                <div class="qr-visual" bind:this={qrMount}></div>
               </div>
               <div class="merged-copy">
                 <h3>{copy.qrCode.title}</h3>
@@ -618,24 +585,6 @@
     font-size: clamp(0.65rem, 2.6vw, 0.9rem);
   }
 
-  .panel-copy a {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    margin-top: 0.75rem;
-    place-items: center;
-    border-radius: 50%;
-    background: #e7eee3;
-    color: #405344;
-  }
-
-  .panel-copy a svg {
-    width: 1.05rem;
-    stroke-width: 1.8;
-  }
-
-  .panel-copy a:focus-visible,
-  .qr-visual:focus-visible,
   .contact-actions a:focus-visible {
     outline: 3px solid rgba(82, 104, 86, 0.3);
     outline-offset: 3px;
