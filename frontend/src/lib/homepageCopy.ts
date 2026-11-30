@@ -7,7 +7,6 @@ export const homepageCopy = {
       process: {
         step: "Step",
         of: "of",
-        progressLabel: "Setup steps",
         chooseTitle: "Choose your menu",
         prepareTitle: "We prepare it for free",
         guestsTitle: "Ready for every guest",
@@ -225,7 +224,6 @@ export const homepageCopy = {
       process: {
         step: "Paso",
         of: "de",
-        progressLabel: "Pasos de configuración",
         chooseTitle: "Elige tu menú",
         prepareTitle: "Lo preparamos gratis",
         guestsTitle: "Listo para todos tus clientes",
@@ -446,7 +444,6 @@ export const homepageCopy = {
       process: {
         step: "Passaggio",
         of: "di",
-        progressLabel: "Passaggi di configurazione",
         chooseTitle: "Scegli il tuo menu",
         prepareTitle: "Lo prepariamo gratuitamente",
         guestsTitle: "Pronto per ogni ospite",
@@ -667,7 +664,6 @@ export const homepageCopy = {
       process: {
         step: "Korak",
         of: "od",
-        progressLabel: "Koraci postavljanja",
         chooseTitle: "Odaberite svoj jelovnik",
         prepareTitle: "Pripremamo ga besplatno",
         guestsTitle: "Spreman za svakog gosta",

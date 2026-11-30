@@ -201,6 +201,7 @@ Status markers for tasks:
 [DONE] 1.5.h Add a handwritten looping arrow cue and keep the question-to-steps spacing responsive across mobile, laptop, and large desktop displays.
 [DONE] 1.5.i Optically center the taller third and fourth product-journey steps on mobile.
 [DONE] 1.5.j Give each mobile journey step a longer scroll dwell and an accessible progress navigator.
+[DONE] 1.5.k Replace the scroll-driven journey with a static five-step timeline connected between content blocks without crossing text.
 
 ### 2. UI Redesign / Visual System
 

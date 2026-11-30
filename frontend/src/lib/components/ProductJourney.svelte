@@ -7,11 +7,7 @@
   const panameMenuImage =
     "https://pub-e2af383507a44b5b8e7458cf487429f7.r2.dev/projects/c9b71089cebc4dc7bce8bc4c0cceb8e6/languages/default/d3d3477cb54c42e8a9ba29cf2bb56df9.webp";
 
-  let storyShell: HTMLDivElement;
-  let storyStage: HTMLDivElement;
   let qrMount: HTMLDivElement;
-  let activeStep = 0;
-  let reducedMotion = false;
   let componentMounted = false;
   let qrRequested = false;
 
@@ -37,53 +33,6 @@
   );
   $: setupTitle = splitHighlight(copy.setup.title, copy.setup.highlight);
 
-  function updateActiveStep() {
-    if (!storyShell || !storyStage || reducedMotion) return;
-
-    const shellTop = window.scrollY + storyShell.getBoundingClientRect().top;
-    const scrollableDistance = Math.max(
-      storyShell.offsetHeight - storyStage.offsetHeight,
-      1,
-    );
-    const progress = Math.min(
-      1,
-      Math.max(0, (window.scrollY - shellTop) / scrollableDistance),
-    );
-    const nextStep = Math.min(stepCount - 1, Math.floor(progress * stepCount));
-
-    if (nextStep === activeStep) return;
-
-    const activeScene = storyShell.querySelector<HTMLElement>(
-      ".story-scene.is-active",
-    );
-    const moveFocus = activeScene?.contains(document.activeElement) ?? false;
-
-    activeStep = nextStep;
-    if (activeStep >= 1) void ensureQrCode();
-
-    if (moveFocus) {
-      window.requestAnimationFrame(() => {
-        storyStage.focus({ preventScroll: true });
-      });
-    }
-  }
-
-  function scrollToStep(index: number) {
-    if (!storyShell || !storyStage || reducedMotion) return;
-
-    const shellTop = window.scrollY + storyShell.getBoundingClientRect().top;
-    const scrollableDistance = Math.max(
-      storyShell.offsetHeight - storyStage.offsetHeight,
-      1,
-    );
-    const targetProgress = (index + 0.5) / stepCount;
-
-    window.scrollTo({
-      top: shellTop + scrollableDistance * targetProgress,
-      behavior: "smooth",
-    });
-  }
-
   async function ensureQrCode() {
     if (qrRequested || !componentMounted || !qrMount) return;
     qrRequested = true;
@@ -107,35 +56,11 @@
   }
 
   onMount(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let animationFrame = 0;
     componentMounted = true;
-
-    const queueUpdate = () => {
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        updateActiveStep();
-      });
-    };
-
-    const updateMotionPreference = () => {
-      reducedMotion = motionQuery.matches;
-      if (reducedMotion) void ensureQrCode();
-      queueUpdate();
-    };
-
-    updateMotionPreference();
-    window.addEventListener("scroll", queueUpdate, { passive: true });
-    window.addEventListener("resize", queueUpdate);
-    motionQuery.addEventListener("change", updateMotionPreference);
+    void ensureQrCode();
 
     return () => {
       componentMounted = false;
-      window.cancelAnimationFrame(animationFrame);
-      window.removeEventListener("scroll", queueUpdate);
-      window.removeEventListener("resize", queueUpdate);
-      motionQuery.removeEventListener("change", updateMotionPreference);
       qrMount?.replaceChildren();
     };
   });
@@ -165,13 +90,11 @@
     </div>
   </header>
 
-  <div class="story-scroll" bind:this={storyShell}>
-    <div class="story-stage" bind:this={storyStage} tabindex="-1">
+  <div class="story-scroll">
+    <div class="story-stage">
       <div class="story-scenes">
-        <article
-          class="story-scene split-stage product-stage"
-          class:is-active={activeStep === 0}
-        >
+        <article class="story-scene split-stage product-stage">
+          <div class="timeline-marker" aria-hidden="true">1</div>
           <div class="stage-heading">
             <span>{copy.process.step} 1 {copy.process.of} {stepCount}</span>
             <h2>{copy.process.chooseTitle}</h2>
@@ -217,10 +140,8 @@
           </section>
         </article>
 
-        <article
-          class="story-scene split-stage free-stage"
-          class:is-active={activeStep === 1}
-        >
+        <article class="story-scene split-stage free-stage">
+          <div class="timeline-marker" aria-hidden="true">2</div>
           <div class="stage-heading">
             <span>{copy.process.step} 2 {copy.process.of} {stepCount}</span>
             <h2>{copy.process.prepareTitle}</h2>
@@ -259,10 +180,8 @@
           </section>
         </article>
 
-        <article
-          class="story-scene grouped-stage"
-          class:is-active={activeStep === 2}
-        >
+        <article class="story-scene grouped-stage">
+          <div class="timeline-marker" aria-hidden="true">3</div>
           <div class="stage-heading">
             <span>{copy.process.step} 3 {copy.process.of} {stepCount}</span>
             <h2>{copy.process.guestsTitle}</h2>
@@ -293,10 +212,8 @@
           </div>
         </article>
 
-        <article
-          class="story-scene grouped-stage"
-          class:is-active={activeStep === 3}
-        >
+        <article class="story-scene grouped-stage">
+          <div class="timeline-marker" aria-hidden="true">4</div>
           <div class="stage-heading">
             <span>{copy.process.step} 4 {copy.process.of} {stepCount}</span>
             <h2>{copy.process.manageTitle}</h2>
@@ -356,10 +273,8 @@
           </div>
         </article>
 
-        <article
-          class="story-scene final-stage"
-          class:is-active={activeStep === 4}
-        >
+        <article class="story-scene final-stage">
+          <div class="timeline-marker" aria-hidden="true">5</div>
           <div class="final-card">
             <span class="final-step"
               >{copy.process.step} 5 {copy.process.of} {stepCount}</span
@@ -373,20 +288,6 @@
           </div>
         </article>
       </div>
-
-      <nav class="story-progress" aria-label={copy.process.progressLabel}>
-        {#each Array(stepCount) as _, index}
-          <button
-            type="button"
-            class:is-active={activeStep === index}
-            aria-current={activeStep === index ? "step" : undefined}
-            aria-label={`${copy.process.step} ${index + 1} ${copy.process.of} ${stepCount}`}
-            on:click={() => scrollToStep(index)}
-          >
-            <span aria-hidden="true"></span>
-          </button>
-        {/each}
-      </nav>
     </div>
   </div>
 </section>
@@ -554,45 +455,6 @@
     outline-offset: -4px;
   }
 
-  .story-progress {
-    position: absolute;
-    z-index: 20;
-    bottom: 0.75rem;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    transform: translateX(-50%);
-  }
-
-  .story-progress button {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    cursor: pointer;
-    place-items: center;
-    border-radius: 9999px;
-  }
-
-  .story-progress button:focus-visible {
-    outline: 3px solid rgba(82, 104, 86, 0.28);
-    outline-offset: -2px;
-  }
-
-  .story-progress span {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 9999px;
-    background: rgba(82, 104, 86, 0.35);
-    transition:
-      width 220ms ease,
-      background-color 220ms ease;
-  }
-
-  .story-progress button.is-active span {
-    width: 1.25rem;
-    background: #526856;
-  }
-
   .story-scenes {
     position: relative;
     width: min(100%, 72rem);
@@ -611,13 +473,6 @@
       opacity 480ms ease,
       transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
       visibility 0s linear 650ms;
-  }
-
-  .story-scene.is-active {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    visibility: visible;
-    transition-delay: 0s;
   }
 
   .stage-heading {
@@ -654,10 +509,6 @@
     transform: translateY(calc(-50% + 2rem)) scale(0.98);
   }
 
-  .split-stage.is-active {
-    transform: translateY(-50%) scale(1);
-  }
-
   .free-stage {
     height: min(calc(100% - 8rem), 24rem);
   }
@@ -669,10 +520,6 @@
     grid-template-rows: auto minmax(0, 1fr);
     gap: 0.75rem;
     transform: translateY(calc(-50% + 2rem)) scale(0.98);
-  }
-
-  .grouped-stage.is-active {
-    transform: translateY(-50%) scale(1);
   }
 
   .grouped-cards {
@@ -1215,10 +1062,6 @@
       height: calc(100svh + 410svh);
     }
 
-    .story-progress {
-      display: none;
-    }
-
     .story-scene {
       inset: 6rem 2rem 2rem;
     }
@@ -1469,10 +1312,6 @@
       padding: 1rem 0.75rem 5rem;
     }
 
-    .story-progress {
-      display: none;
-    }
-
     .story-stage {
       position: static;
       height: auto;
@@ -1511,6 +1350,140 @@
 
     .final-stage {
       min-height: 26rem;
+    }
+  }
+
+  /* Static timeline: every step stays in normal document flow. */
+  .story-scroll {
+    height: auto;
+    margin-top: -2rem;
+  }
+
+  .story-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .story-scenes {
+    position: relative;
+    display: grid;
+    width: min(100%, 72rem);
+    height: auto;
+    gap: 0;
+    padding: 0 0.75rem 5rem;
+  }
+
+  .story-scene:not(:first-child)::before {
+    position: absolute;
+    top: -3rem;
+    left: 50%;
+    width: 2px;
+    height: 6.45rem;
+    background: linear-gradient(
+      180deg,
+      rgba(82, 104, 86, 0.12),
+      rgba(82, 104, 86, 0.55) 35%,
+      rgba(82, 104, 86, 0.55)
+    );
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .story-scene,
+  .split-stage,
+  .grouped-stage,
+  .final-stage {
+    position: relative;
+    z-index: 1;
+    inset: auto;
+    height: auto;
+    min-height: 0;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .story-scene {
+    padding: 2.25rem 0 3rem;
+  }
+
+  .story-scene > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .split-stage,
+  .grouped-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 0.75rem;
+  }
+
+  .grouped-cards {
+    grid-template-rows: repeat(2, auto);
+  }
+
+  .final-stage {
+    display: grid;
+    gap: 1rem;
+    place-items: center;
+  }
+
+  .timeline-marker {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0 auto 0.65rem;
+    place-items: center;
+    border: 1px solid rgba(82, 104, 86, 0.28);
+    border-radius: 50%;
+    background: #f8f7f2;
+    color: #526856;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 0.55rem #f8f7f2;
+  }
+
+  .stage-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  @media (min-width: 700px) {
+    .story-scenes {
+      padding: 0 2rem 7rem;
+    }
+
+    .story-scene {
+      padding: 3.25rem 0 4rem;
+    }
+
+    .story-scene:not(:first-child)::before {
+      top: -4rem;
+      height: 8.45rem;
+    }
+
+    .split-stage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .timeline-marker,
+    .stage-heading {
+      grid-column: 1 / -1;
+    }
+
+    .grouped-stage {
+      gap: 1rem;
+    }
+
+    .grouped-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+      gap: 1.5rem;
     }
   }
 </style>
