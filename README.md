@@ -202,6 +202,7 @@ Status markers for tasks:
 [DONE] 1.5.i Optically center the taller third and fourth product-journey steps on mobile.
 [DONE] 1.5.j Give each mobile journey step a longer scroll dwell and an accessible progress navigator.
 [DONE] 1.5.k Replace the scroll-driven journey with a static five-step timeline connected between content blocks without crossing text.
+[DONE] 1.5.l Highlight that initial translation assistance is free across every localized homepage journey.
 
 ### 2. UI Redesign / Visual System
 
@@ -248,6 +249,7 @@ Status markers for tasks:
 [DONE] 4.1 Send pricing and onboarding inquiries through the validated `/contact` server action.
 [DONE] 4.2 Add attachment limits, file-signature validation, and honeypot protection.
 [DONE] 4.3 Handle missing email configuration and delivery failures with user-facing errors.
+[DONE] 4.4 Reframe the localized contact page around sending existing material and receiving a prepared menu by email.
 
 ### 5. Public Hosted Page (`/[slug]`)
 

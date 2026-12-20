@@ -37,7 +37,8 @@ export const homepageCopy = {
         description: "Send us your menu and we turn it into a clean web page.",
       },
       translations: {
-        title: "Translations",
+        title: "Free translations",
+        highlight: "Free",
         description:
           "We can help prepare your menu in the languages your guests need.",
       },
@@ -182,13 +183,14 @@ export const homepageCopy = {
     },
     contactPage: {
       label: "Contact",
-      title: "Tell us what you need",
+      title: "Let's get you ready!",
       subtitle:
-        "Share the file you want hosted, any language needs, and anything else you want us to know.",
+        "Send us your current menu, a photo, a PDF, or simply your idea. We'll prepare it and email you when your menu is ready.",
       success:
-        "We received your request and will be contacting you shortly. Watch for an email from us.",
+        "We have it. We'll prepare your menu and email you when it's ready.",
+      steps: ["Send what you have", "We prepare your menu", "Receive it ready by email"],
       directContact: {
-        title: "Prefer WhatsApp or call?",
+        title: "Want to talk first?",
         description:
           "Message us there for the quickest reply, or call the same number if that is easier.",
         whatsapp: "WhatsApp",
@@ -197,21 +199,21 @@ export const homepageCopy = {
       fields: {
         name: "Name",
         email: "Email",
-        files: "Upload image or PDF (optional)",
+        files: "Your menu or inspiration",
         languages: "Which languages?",
-        message: "What do you need?",
-        submit: "Send request",
+        message: "Anything else?",
+        submit: "Get my menu ready",
       },
       placeholders: {
         name: "Your name",
         email: "you@example.com",
         languages: "English, Spanish, German...",
-        message: "Tell us anything else we should know",
+        message: "Style, special requests, or anything else we should know",
         files: "No files selected",
       },
       helper: {
         files: "Optional · up to 5, 8 MB each",
-        browse: "Browse files",
+        browse: "Choose files",
         languages: "I need multiple languages",
       },
     },
@@ -255,7 +257,8 @@ export const homepageCopy = {
           "Envíanos tu menú y lo convertimos en una página web clara.",
       },
       translations: {
-        title: "Traducciones",
+        title: "Traducciones gratis",
+        highlight: "gratis",
         description:
           "Podemos ayudarte a preparar el menú en los idiomas que necesiten tus clientes.",
       },
@@ -402,13 +405,14 @@ export const homepageCopy = {
     },
     contactPage: {
       label: "Contacto",
-      title: "Cuéntanos lo que necesitas",
+      title: "¡Vamos a preparar tu menú!",
       subtitle:
-        "Comparte el archivo que quieres alojar, cualquier necesidad de idiomas y cualquier otra cosa que debamos saber.",
+        "Envíanos tu menú actual, una foto, un PDF o simplemente tu idea. Lo prepararemos y te escribiremos cuando esté listo.",
       success:
-        "Hemos recibido tu solicitud y nos pondremos en contacto contigo pronto. Estate atento al correo.",
+        "Ya lo tenemos. Prepararemos tu menú y te escribiremos cuando esté listo.",
+      steps: ["Envíanos lo que tengas", "Preparamos tu menú", "Recíbelo listo por correo"],
       directContact: {
-        title: "¿Prefieres WhatsApp o llamar?",
+        title: "¿Prefieres hablar primero?",
         description:
           "Escríbenos allí para una respuesta más rápida, o llama al mismo número si te resulta más fácil.",
         whatsapp: "WhatsApp",
@@ -417,21 +421,21 @@ export const homepageCopy = {
       fields: {
         name: "Nombre",
         email: "Correo electrónico",
-        files: "Subir imagen o PDF (opcional)",
+        files: "Tu menú o inspiración",
         languages: "¿Qué idiomas?",
-        message: "¿Qué necesitas?",
-        submit: "Enviar solicitud",
+        message: "¿Algo más?",
+        submit: "Preparar mi menú",
       },
       placeholders: {
         name: "Tu nombre",
         email: "tu@ejemplo.com",
         languages: "Inglés, español, alemán...",
-        message: "Cuéntanos cualquier otra cosa que debamos saber",
+        message: "Estilo, peticiones especiales o cualquier otra cosa que debamos saber",
         files: "No hay archivos seleccionados",
       },
       helper: {
         files: "Opcional · hasta 5, 8 MB cada uno",
-        browse: "Buscar archivos",
+        browse: "Elegir archivos",
         languages: "Necesito varios idiomas",
       },
     },
@@ -475,7 +479,8 @@ export const homepageCopy = {
           "Inviaci il menu e lo trasformiamo in una pagina web chiara.",
       },
       translations: {
-        title: "Traduzioni",
+        title: "Traduzioni gratuite",
+        highlight: "gratuite",
         description:
           "Possiamo preparare il menu nelle lingue di cui hanno bisogno i tuoi ospiti.",
       },
@@ -622,13 +627,14 @@ export const homepageCopy = {
     },
     contactPage: {
       label: "Contatto",
-      title: "Raccontaci cosa ti serve",
+      title: "Prepariamo il tuo menu!",
       subtitle:
-        "Condividi il file che vuoi ospitare, eventuali esigenze di lingua e qualsiasi altra cosa dovremmo sapere.",
+        "Inviaci il tuo menu attuale, una foto, un PDF o semplicemente la tua idea. Lo prepareremo e ti scriveremo quando sarà pronto.",
       success:
-        "Abbiamo ricevuto la tua richiesta e ti contatteremo presto. Controlla la tua email.",
+        "Abbiamo tutto. Prepareremo il tuo menu e ti scriveremo quando sarà pronto.",
+      steps: ["Inviaci ciò che hai", "Prepariamo il tuo menu", "Ricevilo pronto via email"],
       directContact: {
-        title: "Preferisci WhatsApp o chiamare?",
+        title: "Preferisci parlarne prima?",
         description:
           "Scrivici lì per una risposta più rapida, oppure chiama lo stesso numero se è più comodo.",
         whatsapp: "WhatsApp",
@@ -637,21 +643,21 @@ export const homepageCopy = {
       fields: {
         name: "Nome",
         email: "Email",
-        files: "Carica immagine o PDF (opzionale)",
+        files: "Il tuo menu o la tua ispirazione",
         languages: "Quali lingue?",
-        message: "Di cosa hai bisogno?",
-        submit: "Invia richiesta",
+        message: "Altro da aggiungere?",
+        submit: "Prepara il mio menu",
       },
       placeholders: {
         name: "Il tuo nome",
         email: "tu@esempio.com",
         languages: "Inglese, spagnolo, tedesco...",
-        message: "Raccontaci qualsiasi altra cosa dovremmo sapere",
+        message: "Stile, richieste particolari o qualsiasi altra cosa dovremmo sapere",
         files: "Nessun file selezionato",
       },
       helper: {
         files: "Opzionale · fino a 5, 8 MB ciascuno",
-        browse: "Sfoglia file",
+        browse: "Scegli file",
         languages: "Ho bisogno di più lingue",
       },
     },
@@ -695,7 +701,8 @@ export const homepageCopy = {
           "Pošaljite nam jelovnik, a mi ćemo ga pretvoriti u urednu web-stranicu.",
       },
       translations: {
-        title: "Prijevodi",
+        title: "Besplatni prijevodi",
+        highlight: "Besplatni",
         description:
           "Možemo pripremiti jelovnik na jezicima koji su potrebni vašim gostima.",
       },
@@ -840,13 +847,14 @@ export const homepageCopy = {
     },
     contactPage: {
       label: "Kontakt",
-      title: "Recite nam što trebate",
+      title: "Pripremimo vaš jelovnik!",
       subtitle:
-        "Podijelite datoteku koju želite objaviti, potrebe za jezicima i sve ostalo što trebamo znati.",
+        "Pošaljite nam postojeći jelovnik, fotografiju, PDF ili samo svoju ideju. Pripremit ćemo ga i javiti vam se kada bude spreman.",
       success:
-        "Primili smo vaš zahtjev i uskoro ćemo vas kontaktirati. Provjerite svoju e-poštu.",
+        "Imamo sve. Pripremit ćemo vaš jelovnik i javiti vam se e-poštom kada bude spreman.",
+      steps: ["Pošaljite što imate", "Pripremamo vaš jelovnik", "Primite ga spremnog e-poštom"],
       directContact: {
-        title: "Preferirate WhatsApp ili poziv?",
+        title: "Želite prvo razgovarati?",
         description:
           "Pošaljite nam poruku tamo za najbrži odgovor ili nazovite isti broj ako vam je lakše.",
         whatsapp: "WhatsApp",
@@ -855,16 +863,16 @@ export const homepageCopy = {
       fields: {
         name: "Ime",
         email: "E-pošta",
-        files: "Učitaj sliku ili PDF (opcionalno)",
+        files: "Vaš jelovnik ili inspiracija",
         languages: "Koji jezici?",
-        message: "Što trebate?",
-        submit: "Pošalji zahtjev",
+        message: "Želite još nešto dodati?",
+        submit: "Pripremite moj jelovnik",
       },
       placeholders: {
         name: "Vaše ime",
         email: "vi@primjer.com",
         languages: "Engleski, španjolski, njemački...",
-        message: "Recite nam sve ostalo što trebamo znati",
+        message: "Stil, posebni zahtjevi ili sve ostalo što trebamo znati",
         files: "Nema odabranih datoteka",
       },
       helper: {

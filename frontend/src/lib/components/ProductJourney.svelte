@@ -32,6 +32,10 @@
     copy.redesign.highlight,
   );
   $: setupTitle = splitHighlight(copy.setup.title, copy.setup.highlight);
+  $: translationsTitle = splitHighlight(
+    copy.translations.title,
+    copy.translations.highlight,
+  );
 
   async function ensureQrCode() {
     if (qrRequested || !componentMounted || !qrMount) return;
@@ -195,7 +199,11 @@
                 <div><span>🇭🇷</span><strong>Jelovnik</strong></div>
               </div>
               <div class="merged-copy">
-                <h3>{copy.translations.title}</h3>
+                <h3>
+                  {translationsTitle.before}{#if translationsTitle.highlight}<mark
+                      >{translationsTitle.highlight}</mark
+                    >{/if}{translationsTitle.after}
+                </h3>
                 <p>{copy.translations.description}</p>
               </div>
             </div>
