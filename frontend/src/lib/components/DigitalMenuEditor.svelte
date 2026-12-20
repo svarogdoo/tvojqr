@@ -82,6 +82,7 @@
   let synchronizedLanguageCodes = "";
   let translationSourceCode = "";
   let translationTargetCode = "";
+  let translationFileInput: HTMLInputElement | null = null;
 
   $: sortedLanguages = [...languages].sort((a, b) => a.sortOrder - b.sortOrder);
   $: if (!sortedLanguages.some((language) => language.languageCode === activeLanguageCode)) {
@@ -580,9 +581,9 @@
   }
 </script>
 
-<section class="rounded-[1.25rem] border border-stone-200 bg-stone-50/70 p-3 shadow-sm sm:p-5">
+<section>
   {#if loading}
-    <div class="rounded-2xl border border-stone-200 bg-white p-5 text-sm text-stone-600">Loading digital menu...</div>
+    <div class="border-y border-stone-200 py-6 text-sm text-stone-500">Loading digital menu...</div>
   {:else if !loadedSuccessfully}
     <div class="flex gap-3 rounded-2xl border border-[rgba(165,93,79,0.18)] bg-[rgba(249,238,234,0.78)] p-5 text-[color:var(--error-strong)]" role="alert">
       <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/80 text-sm font-bold" aria-hidden="true">!</span>
@@ -594,21 +595,21 @@
       </div>
     </div>
   {:else}
-    <div class="grid gap-2 sm:grid-cols-2">
-      <label class="block rounded-2xl border border-stone-200 bg-white p-3">
-        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Currency</span>
-        <select bind:value={menu.currencyCode} class="mt-2 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-400">
+    <div class="grid gap-3 border-b border-stone-200 pb-4 sm:grid-cols-2">
+      <label class="block text-sm font-medium text-stone-700">
+        Currency
+        <select bind:value={menu.currencyCode} class="mt-1.5 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200">
           {#each currencies as currency}
             <option value={currency}>{currency}</option>
           {/each}
         </select>
       </label>
-      <label class="block rounded-2xl border border-stone-200 bg-white p-3">
+      <label class="block text-sm font-medium text-stone-700">
         <span class="flex items-center justify-between gap-3">
-          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Restaurant timezone</span>
-          <span class="text-xs font-medium text-stone-600">{selectedTimeZoneCity} · {selectedTimeZoneTime}</span>
+          <span>Timezone</span>
+          <span class="text-xs font-normal text-stone-500">{selectedTimeZoneCity} · {selectedTimeZoneTime}</span>
         </span>
-        <select bind:value={menu.timeZone} class="mt-2 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-400">
+        <select bind:value={menu.timeZone} class="mt-1.5 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200">
           {#each timeZoneOptions as option}
             <option value={option.value}>{option.city} · {option.value}</option>
           {/each}
@@ -616,7 +617,7 @@
       </label>
     </div>
 
-    <div class="mt-3">
+    <div>
       <MenuLanguageToolbar
         languages={sortedLanguages}
         bind:activeLanguageCode
@@ -634,51 +635,36 @@
     </div>
 
     {#if adminTranslationTools}
-      <div class="mt-3 rounded-2xl border border-dashed border-stone-300 bg-white p-4">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <p class="text-sm font-semibold text-stone-900">Manual translation transfer</p>
-            <p class="mt-1 max-w-2xl text-xs leading-5 text-stone-500">Admin only. Export menu text, translate the JSON with your local AI subscription, then import it as unsaved changes.</p>
-          </div>
-          <span class="rounded-full bg-stone-900 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white">Admin</span>
-        </div>
-
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          <label class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
-            Source language
-            <select bind:value={translationSourceCode} class="mt-1.5 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm normal-case tracking-normal text-stone-900 outline-none focus:border-stone-400">
+      <div class="flex flex-wrap items-end gap-2 border-b border-stone-200 py-3">
+          <label class="min-w-32 flex-1 text-xs font-medium text-stone-500">
+            From
+            <select bind:value={translationSourceCode} class="mt-1 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200">
               {#each sortedLanguages as language}
                 <option value={language.languageCode}>{language.displayName}</option>
               {/each}
             </select>
           </label>
-          <label class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
-            Target language
-            <select bind:value={translationTargetCode} class="mt-1.5 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm normal-case tracking-normal text-stone-900 outline-none focus:border-stone-400" disabled={sortedLanguages.length < 2}>
+          <label class="min-w-32 flex-1 text-xs font-medium text-stone-500">
+            To
+            <select bind:value={translationTargetCode} class="mt-1 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200" disabled={sortedLanguages.length < 2}>
               {#each sortedLanguages.filter((language) => language.languageCode !== translationSourceCode) as language}
                 <option value={language.languageCode}>{language.displayName}</option>
               {/each}
             </select>
           </label>
-        </div>
-
-        {#if sortedLanguages.length < 2}
-          <p class="mt-3 text-xs leading-5 text-stone-500">Add Spanish or another target language above before exporting.</p>
-        {/if}
-
-        <div class="mt-4 flex flex-col gap-2 sm:flex-row">
-          <button type="button" class="btn-secondary text-sm" on:click={exportTranslationFile} disabled={!translationTargetCode}>Export translation JSON</button>
-          <label class={`btn-secondary cursor-pointer text-center text-sm ${translationTargetCode ? "" : "pointer-events-none opacity-40"}`}>
-            Import translated JSON
-            <input type="file" accept="application/json,.json" class="hidden" on:change={importTranslationFile} disabled={!translationTargetCode} />
-          </label>
-        </div>
+          <button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-300 disabled:opacity-40" on:click={exportTranslationFile} disabled={!translationTargetCode} aria-label="Download translation JSON" title="Download translation JSON">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+          </button>
+          <button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-300 disabled:opacity-40" on:click={() => translationFileInput?.click()} disabled={!translationTargetCode} aria-label="Upload translated JSON" title="Upload translated JSON">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0 4 4m-4-4-4 4M5 19h14" /></svg>
+          </button>
+          <input bind:this={translationFileInput} type="file" accept="application/json,.json" class="hidden" on:change={importTranslationFile} disabled={!translationTargetCode} />
       </div>
     {/if}
 
-    <div class="mt-4 flex items-center justify-between gap-3">
-      <h2 class="text-lg font-semibold text-stone-900">Menu sections</h2>
-      <button type="button" class="inline-flex min-h-11 items-center rounded-full bg-stone-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-stone-800" on:click={addCategory}>+ Section</button>
+    <div class="flex items-center justify-between gap-3 border-b border-stone-200 py-4">
+      <h2 class="text-base font-semibold text-stone-900">Sections</h2>
+      <button type="button" class="inline-flex min-h-11 items-center rounded-lg bg-stone-800 px-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-300" on:click={addCategory}>Add section</button>
     </div>
 
     {#if error}
@@ -693,45 +679,43 @@
     {/if}
 
     {#if menu.categories.length === 0}
-      <button type="button" on:click={addCategory} class="mt-5 w-full rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-8 text-center text-sm text-stone-600 transition-colors hover:border-stone-400">
-        Your menu has no sections yet. Add the first one.
+      <button type="button" on:click={addCategory} class="w-full border-b border-stone-200 px-4 py-10 text-center text-sm text-stone-500 transition-colors hover:bg-stone-50 hover:text-stone-900">
+        Add the first section
       </button>
     {:else}
-      <div class="mt-4 space-y-3">
+      <div>
         {#each menu.categories as category, categoryIndex}
-          <article class="overflow-hidden rounded-[1.35rem] border border-stone-200 bg-white shadow-sm">
-            <div class="flex items-center gap-2 p-3 sm:p-4">
-              <button type="button" class="min-w-0 flex-1 text-left" on:click={() => expandedCategoryId = expandedCategoryId === category.id ? "" : category.id}>
-                <span class="flex min-w-0 flex-wrap items-center gap-2">
-                  <span class="truncate text-lg font-semibold text-stone-900">{categoryName(category) || `Add ${activeLanguageName} section name`}</span>
+          <article class="border-b border-stone-200">
+            <div class="flex items-center gap-1 py-2.5">
+              <button type="button" class="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-stone-200" on:click={() => expandedCategoryId = expandedCategoryId === category.id ? "" : category.id} aria-expanded={expandedCategoryId === category.id}>
+                <svg class={`h-4 w-4 shrink-0 text-stone-400 transition-transform ${expandedCategoryId === category.id ? "rotate-90" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" /></svg>
+                <span class="min-w-0 flex-1">
+                  <span class="flex min-w-0 flex-wrap items-center gap-2">
+                  <span class="truncate text-base font-semibold text-stone-900">{categoryName(category) || `Add ${activeLanguageName} name`}</span>
                   {#if !categoryName(category).trim()}
-                    <span class="rounded-full bg-stone-200 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-stone-600">Missing translation</span>
+                    <span class="text-xs text-amber-700">Missing translation</span>
                   {/if}
+                  </span>
+                  <span class="mt-0.5 block text-xs text-stone-500">{category.items.length} {category.items.length === 1 ? "item" : "items"}{category.schedules.length ? " · Scheduled" : ""}</span>
                 </span>
-                <span class="mt-1 block text-xs text-stone-500">{category.items.length} {category.items.length === 1 ? "item" : "items"}{category.schedules.length ? " · Timed" : " · Always visible"}</span>
               </button>
-              <button type="button" class="h-10 w-10 rounded-full border border-stone-200 text-stone-600 disabled:opacity-30" on:click={() => moveCategory(categoryIndex, -1)} disabled={categoryIndex === 0} aria-label="Move section up">↑</button>
-              <button type="button" class="h-10 w-10 rounded-full border border-stone-200 text-stone-600 disabled:opacity-30" on:click={() => moveCategory(categoryIndex, 1)} disabled={categoryIndex === menu.categories.length - 1} aria-label="Move section down">↓</button>
-              <button type="button" class="h-10 w-10 rounded-full border border-red-100 text-red-600" on:click={() => removeCategory(category.id)} aria-label="Remove section">×</button>
+              <button type="button" class="h-11 w-11 rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-25" on:click={() => moveCategory(categoryIndex, -1)} disabled={categoryIndex === 0} aria-label="Move section up" title="Move up">↑</button>
+              <button type="button" class="h-11 w-11 rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-25" on:click={() => moveCategory(categoryIndex, 1)} disabled={categoryIndex === menu.categories.length - 1} aria-label="Move section down" title="Move down">↓</button>
+              <button type="button" class="h-11 w-11 rounded-lg text-stone-400 transition-colors hover:bg-red-50 hover:text-red-700" on:click={() => removeCategory(category.id)} aria-label="Remove section" title="Remove section">×</button>
             </div>
 
             {#if expandedCategoryId === category.id}
-              <div class="border-t border-stone-100 bg-stone-50/60 p-3 sm:p-5">
+              <div class="pb-5 pl-2 sm:pl-9">
                 {#key `${category.id}:${activeLanguageCode}`}
                   <label class="block">
-                    <span class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Section name · {activeLanguageName}</span>
-                      {#if !categoryName(category).trim()}
-                        <span class="text-xs font-medium text-stone-500">Missing translation</span>
-                      {/if}
-                    </span>
-                    <input value={categoryName(category)} on:input={(event) => updateCategoryName(category.id, event.currentTarget.value)} class="mt-2 block w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-stone-900 outline-none focus:border-stone-400" placeholder={`Add ${activeLanguageName} section name`} />
+                    <span class="sr-only">Section name in {activeLanguageName}</span>
+                    <input value={categoryName(category)} on:input={(event) => updateCategoryName(category.id, event.currentTarget.value)} class="block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-stone-900 outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200" placeholder={`Section name · ${activeLanguageName}`} />
                   </label>
                 {/key}
 
-                <div class="mt-4 rounded-xl border border-stone-200 bg-white p-4">
-                  <label class="flex items-center justify-between gap-4">
-                    <span><span class="block text-sm font-semibold text-stone-900">Timed section</span><span class="mt-1 block text-xs text-stone-500">Only show this section during serving hours.</span></span>
+                <div class="mt-3 border-t border-stone-200 pt-3">
+                  <label class="flex min-h-11 items-center justify-between gap-4">
+                    <span class="text-sm font-medium text-stone-700">Schedule</span>
                     <input type="checkbox" checked={category.schedules.length > 0} on:change={(event) => setScheduleEnabled(category, event.currentTarget.checked)} class="h-5 w-5 accent-stone-700" />
                   </label>
                   {#if category.schedules.length > 0}
@@ -749,27 +733,27 @@
                   {/if}
                 </div>
 
-                <div class="mt-4 space-y-3">
+                <div class="mt-3 border-t border-stone-200">
                   {#each category.items as item, itemIndex}
                     {@const translation = itemText(item)}
-                    <div class={`rounded-xl border bg-white p-3 ${item.isOutOfStock ? "border-amber-200" : "border-stone-200"}`}>
+                    <div class={`border-b border-stone-200 py-4 last:border-b-0 ${item.isOutOfStock ? "opacity-65" : ""}`}>
                       <div class="grid gap-3 sm:grid-cols-[1fr_8rem]">
-                        <input value={translation.name} on:input={(event) => updateItemTranslation(item, "name", event.currentTarget.value)} class="min-w-0 rounded-xl border border-stone-200 px-3 py-2.5 text-sm font-medium outline-none focus:border-stone-400" placeholder={`Item name · ${activeLanguageCode.toUpperCase()}`} />
-                        <input value={item.priceText} on:input={(event) => updateItem(item.id, { priceText: event.currentTarget.value })} inputmode="decimal" class="rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-stone-400" placeholder={`8.50 ${menu.currencyCode}`} />
+                        <input value={translation.name} on:input={(event) => updateItemTranslation(item, "name", event.currentTarget.value)} class="min-w-0 rounded-lg border border-stone-300 px-3 py-2.5 text-sm font-medium outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200" placeholder={`Item name · ${activeLanguageCode.toUpperCase()}`} aria-label={`Item name in ${activeLanguageName}`} />
+                        <input value={item.priceText} on:input={(event) => updateItem(item.id, { priceText: event.currentTarget.value })} inputmode="decimal" class="rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200" placeholder={`Price · ${menu.currencyCode}`} aria-label="Item price" />
                       </div>
-                      <textarea value={translation.description} on:input={(event) => updateItemTranslation(item, "description", event.currentTarget.value)} rows="2" class="mt-3 block w-full resize-none rounded-xl border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-stone-400" placeholder={`Description · ${activeLanguageCode.toUpperCase()}`}></textarea>
-                      <div class="mt-3 flex flex-wrap items-center gap-2">
-                        <button type="button" on:click={() => toggleAvailability(item)} class={`min-h-10 rounded-full border px-4 text-xs font-semibold ${item.isOutOfStock ? "border-stone-300 bg-stone-200 text-stone-700" : "border-[rgba(140,157,142,0.28)] bg-[rgba(220,228,216,0.72)] text-stone-800"}`}>{item.isOutOfStock ? "Hidden · out of stock" : "Available"}</button>
-                        <div class="ml-auto flex gap-2">
-                          <button type="button" class="h-10 w-10 rounded-full border border-stone-200 disabled:opacity-30" on:click={() => moveItem(category.id, itemIndex, -1)} disabled={itemIndex === 0} aria-label="Move item up">↑</button>
-                          <button type="button" class="h-10 w-10 rounded-full border border-stone-200 disabled:opacity-30" on:click={() => moveItem(category.id, itemIndex, 1)} disabled={itemIndex === category.items.length - 1} aria-label="Move item down">↓</button>
-                          <button type="button" class="h-10 w-10 rounded-full border border-red-100 text-red-600" on:click={() => removeItem(category.id, item.id)} aria-label="Remove item">×</button>
+                      <textarea value={translation.description} on:input={(event) => updateItemTranslation(item, "description", event.currentTarget.value)} rows="2" class="mt-2 block w-full resize-none rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-200" placeholder={`Description · ${activeLanguageCode.toUpperCase()}`} aria-label={`Item description in ${activeLanguageName}`}></textarea>
+                      <div class="mt-2 flex items-center gap-1">
+                        <button type="button" on:click={() => toggleAvailability(item)} class={`min-h-10 rounded-lg px-3 text-xs font-medium transition-colors ${item.isOutOfStock ? "bg-stone-200 text-stone-700" : "text-stone-600 hover:bg-stone-100"}`}>{item.isOutOfStock ? "Out of stock" : "Available"}</button>
+                        <div class="ml-auto flex">
+                          <button type="button" class="h-11 w-11 rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-25" on:click={() => moveItem(category.id, itemIndex, -1)} disabled={itemIndex === 0} aria-label="Move item up" title="Move up">↑</button>
+                          <button type="button" class="h-11 w-11 rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-25" on:click={() => moveItem(category.id, itemIndex, 1)} disabled={itemIndex === category.items.length - 1} aria-label="Move item down" title="Move down">↓</button>
+                          <button type="button" class="h-11 w-11 rounded-lg text-stone-400 transition-colors hover:bg-red-50 hover:text-red-700" on:click={() => removeItem(category.id, item.id)} aria-label="Remove item" title="Remove item">×</button>
                         </div>
                       </div>
                     </div>
                   {/each}
                 </div>
-                <button type="button" class="mt-4 w-full rounded-xl border border-dashed border-stone-300 bg-white px-4 py-3 text-sm font-medium text-stone-700 hover:border-stone-400" on:click={() => addItem(category.id)}>+ Add item</button>
+                <button type="button" class="min-h-11 rounded-lg px-3 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100" on:click={() => addItem(category.id)}>Add item</button>
               </div>
             {/if}
           </article>
@@ -778,8 +762,8 @@
     {/if}
 
     {#if hasChanges}
-      <div class="sticky bottom-2 z-10 mt-4 flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white/95 p-2.5 shadow-[0_12px_32px_rgba(45,53,46,0.14)] backdrop-blur">
-        <p class="min-w-0 px-1 text-xs text-stone-600 sm:text-sm">Unsaved changes</p>
+      <div class="sticky bottom-2 z-10 mt-4 flex items-center justify-between gap-3 rounded-xl border border-stone-300 bg-white/95 p-2 shadow-[0_8px_24px_rgba(45,53,46,0.12)] backdrop-blur">
+        <p class="min-w-0 px-2 text-xs text-stone-500 sm:text-sm">Unsaved</p>
         <button type="button" class="btn-primary shrink-0 text-sm" on:click={saveMenu} disabled={saving}>{saving ? "Saving..." : "Save menu"}</button>
       </div>
     {/if}

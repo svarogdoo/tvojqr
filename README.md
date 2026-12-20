@@ -306,6 +306,7 @@ Status markers for tasks:
 [DONE] 6.2.f.13 Upload, replace, and remove a language-independent Digital Menu cover image from General Settings.
 [DONE] 6.2.f.14 Show structured inline feedback and safely handle empty API responses for Digital Menu language and save failures.
 [DONE] 6.2.f.15 Add an admin-only manual JSON export/import workflow for translating Digital Menu text with an external local AI subscription.
+[DONE] 6.2.f.16 Simplify the Digital Menu editor into a flatter, quieter interface with compact accessible translation controls.
 [DONE] 6.2.g Manage languages
 [DONE] 6.2.g.1 Add/remove language sections in the project editor.
 [DONE] 6.2.g.2 Upload images into a selected language section.
