@@ -3,11 +3,12 @@
   import { language } from "$lib/stores/language";
 
   $: copy = homepageCopy[$language].whyUseUs;
+  $: dinerResearch = copy.benefits[0];
+  $: googleResearch = copy.benefits[1];
 </script>
 
 <section class="relative overflow-hidden border-b border-black/8 bg-[#f8f7f2] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-  <div class="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#dde4d8]/50" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -right-36 bottom-8 h-80 w-80 rounded-full bg-[#e7ddd8]/40" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-36 top-12 h-80 w-80 rounded-full bg-[#dde4d8]/45" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-6xl">
     <header class="mx-auto max-w-3xl text-center">
@@ -17,21 +18,27 @@
       <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#626962] sm:text-base">{copy.subtitle}</p>
     </header>
 
-    <div class="mt-10 grid gap-4 md:grid-cols-2">
-      {#each copy.benefits as benefit, index}
-        <article class={`relative min-h-48 overflow-hidden rounded-[1.25rem] border p-6 sm:p-7 ${index === 0 || index === 3 ? "border-[#c9d4c6] bg-[#e8eee4]" : "border-[#ddd8cd] bg-[#fffdf8]"}`}>
-          <div class="flex h-11 w-11 items-center justify-center rounded-full border border-[#718071]/20 bg-white/55 text-[#526856]" aria-hidden="true">
-            {#if index === 0}
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4z" /><path stroke-linecap="round" d="M15 15h2v2h3v3h-5v-5Zm5-4v2M11 20h2" /></svg>
-            {:else if index === 1}
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linejoin="round" d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" /><path d="M7 14h10v6H7z" /></svg>
-            {:else if index === 2}
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M3.5 9h17M3.5 15h17M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21M12 3C9.8 5.5 8.7 8.5 8.7 12S9.8 18.5 12 21" /></svg>
-            {:else}
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linejoin="round" d="m4 20 8.5-8.5M14 3l1.2 3.8L19 8l-3.8 1.2L14 13l-1.2-3.8L9 8l3.8-1.2L14 3Z" /></svg>
-            {/if}
-          </div>
-          <h3 class="mt-6 font-[Georgia,'Times_New_Roman',serif] text-2xl font-semibold tracking-[-0.025em] text-[#303630]">{benefit.title}</h3>
+    <div class="mt-10 grid gap-4 lg:grid-cols-12">
+      <article class="rounded-[1.4rem] border border-[#c5d0c2] bg-[#e8eee4] p-7 sm:p-9 lg:col-span-7">
+        <p class="font-[Georgia,'Times_New_Roman',serif] text-6xl font-semibold tracking-[-0.055em] text-[#405744] sm:text-7xl">{dinerResearch.eyebrow}</p>
+        <h3 class="mt-5 max-w-xl font-[Georgia,'Times_New_Roman',serif] text-2xl font-semibold tracking-[-0.03em] text-[#303630] sm:text-3xl">{dinerResearch.title}</h3>
+        <p class="mt-3 max-w-2xl text-sm leading-7 text-[#596159] sm:text-base">{dinerResearch.text}</p>
+        <a href={dinerResearch.sourceUrl} target="_blank" rel="noreferrer" class="mt-6 inline-flex text-xs font-medium text-[#526856] underline decoration-[#8fa08e] underline-offset-4 hover:text-[#344737]">{dinerResearch.source}</a>
+      </article>
+
+      <article class="rounded-[1.4rem] border border-[#ddd8cd] bg-[#fffdf8] p-7 sm:p-9 lg:col-span-5">
+        <p class="font-[Georgia,'Times_New_Roman',serif] text-lg italic text-[#667266]">{googleResearch.eyebrow}</p>
+        <h3 class="mt-5 font-[Georgia,'Times_New_Roman',serif] text-2xl font-semibold tracking-[-0.03em] text-[#303630] sm:text-3xl">{googleResearch.title}</h3>
+        <p class="mt-3 text-sm leading-7 text-[#626962] sm:text-base">{googleResearch.text}</p>
+        <a href={googleResearch.sourceUrl} target="_blank" rel="noreferrer" class="mt-6 inline-flex text-xs font-medium text-[#526856] underline decoration-[#8fa08e] underline-offset-4 hover:text-[#344737]">{googleResearch.source}</a>
+      </article>
+    </div>
+
+    <div class="mt-5 grid border-y border-[#697168]/20 md:grid-cols-2">
+      {#each copy.benefits.slice(2) as benefit, index}
+        <article class={`py-7 md:py-9 ${index === 0 ? "border-b border-[#697168]/20 md:border-b-0 md:border-r md:pr-10" : "md:pl-10"}`}>
+          <p class="text-xs font-semibold text-[#687568]">{benefit.eyebrow}</p>
+          <h3 class="mt-2 font-[Georgia,'Times_New_Roman',serif] text-2xl font-semibold tracking-[-0.025em] text-[#303630]">{benefit.title}</h3>
           <p class="mt-2 max-w-xl text-sm leading-6 text-[#626962]">{benefit.text}</p>
         </article>
       {/each}

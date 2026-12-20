@@ -71,28 +71,14 @@
 
     <section class="relative z-10 mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
       <header class="lg:sticky lg:top-28 lg:self-start">
-        <p class="font-[Georgia,'Times_New_Roman',serif] text-lg italic text-[#667266]">{copy.label}</p>
-        <h1 class="mt-3 max-w-xl font-[Georgia,'Times_New_Roman',serif] text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-[#292c29] sm:text-6xl">
+        <h1 class="max-w-xl font-[Georgia,'Times_New_Roman',serif] text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-[#292c29] sm:text-6xl">
           {copy.title}
         </h1>
         <p class="mt-5 max-w-lg text-base leading-7 text-[#626962]">{copy.subtitle}</p>
 
-        <ol class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-xs text-[#4d554d]">
-          {#each copy.steps as step, index}
-            <li class="flex items-center gap-2">
-              <span class="font-[Georgia,'Times_New_Roman',serif] italic text-[#718071]">0{index + 1}</span>
-              <span class="font-medium">{step}</span>
-              {#if index < copy.steps.length - 1}<span class="ml-1 text-[#8b9689]" aria-hidden="true">→</span>{/if}
-            </li>
-          {/each}
-        </ol>
-
-        <div class="mt-7 border-t border-[#697168]/20 pt-5">
-          <p class="text-xs font-semibold text-[#394139]">{copy.directContact.title}</p>
-          <div class="mt-2 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
             <a href={whatsAppUrl} target="_blank" rel="noreferrer" class="font-medium text-[#526856] underline decoration-[#8fa08e] underline-offset-4 hover:text-[#344737]">{copy.directContact.whatsapp}</a>
             <a href={phoneHref} class="font-medium text-[#526856] underline decoration-[#8fa08e] underline-offset-4 hover:text-[#344737]">{callLabels[currentLang]} +357 99 824320</a>
-          </div>
         </div>
       </header>
 

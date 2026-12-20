@@ -205,7 +205,7 @@ Status markers for tasks:
 [DONE] 1.5.j Give each mobile journey step a longer scroll dwell and an accessible progress navigator.
 [DONE] 1.5.k Replace the scroll-driven journey with a static five-step timeline connected between content blocks without crossing text.
 [DONE] 1.5.l Highlight that initial translation assistance is free across every localized homepage journey.
-[DONE] 1.5.m Add a concise, localized, product-accurate "Why HostingQr?" section before the family-run business section.
+[DONE] 1.5.m Add a concise, localized, research-backed online-menu section before the family-run business section.
 [DONE] 1.5.n Match the free-translations emphasis to the existing sage homepage highlight treatment.
 
 ### 2. UI Redesign / Visual System

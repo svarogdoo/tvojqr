@@ -64,13 +64,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Why HostingQr?",
-      subtitle: "A menu that's easier to share, update, and keep current.",
+      title: "Why put your menu online?",
+      subtitle: "Guests look before they visit. Make that first look useful and keep updates simple.",
       benefits: [
-        { title: "Keep the same QR code", text: "Update your menu without replacing the code." },
-        { title: "Print less often", text: "Change dishes, prices, or files online instead of printing for every edit." },
-        { title: "Serve up to 3 languages", text: "Initial translation help is included with your menu." },
-        { title: "Setup handled for you", text: "We prepare your menu and can help add its link to your Google Business Profile." },
+        { eyebrow: "85%", title: "Diners look before they choose", text: "of surveyed U.S. diners said they always or often check a menu online before deciding on a new restaurant.", source: "TouchBistro, 2024 diner report", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", title: "Put the menu where people look", text: "Google lets restaurants add a menu link and says detailed menus help customers discover what they offer.", source: "Google Business Profile Help", sourceUrl: "https://support.google.com/business/answer/9455840" },
+        { eyebrow: "Fewer reprints", title: "Change the menu, not the paper", text: "Update dishes, prices, or files online instead of printing a replacement after every edit.", source: "", sourceUrl: "" },
+        { eyebrow: "One QR code", title: "Keep the code already on the table", text: "The QR code stays the same while the menu behind it changes.", source: "", sourceUrl: "" },
       ],
       cta: "See pricing",
     },
@@ -171,7 +171,6 @@ export const homepageCopy = {
         "Send your menu, a photo, a PDF, or an idea. We'll email you when your menu is ready.",
       success:
         "We have it. We'll prepare your menu and email you when it's ready.",
-      steps: ["Send what you have", "We prepare your menu", "Receive it ready by email"],
       directContact: {
         title: "Want to talk first?",
         description:
@@ -268,13 +267,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "¿Por qué HostingQr?",
-      subtitle: "Un menú más fácil de compartir, actualizar y mantener al día.",
+      title: "¿Por qué poner tu menú online?",
+      subtitle: "Los clientes miran antes de visitar. Facilita esa primera consulta y simplifica los cambios.",
       benefits: [
-        { title: "Conserva el mismo código QR", text: "Actualiza tu menú sin reemplazar el código." },
-        { title: "Imprime con menos frecuencia", text: "Cambia platos, precios o archivos en línea sin imprimir con cada cambio." },
-        { title: "Ofrece hasta 3 idiomas", text: "La ayuda inicial con las traducciones está incluida." },
-        { title: "Nos ocupamos de configurarlo", text: "Preparamos tu menú y podemos ayudarte a añadir el enlace a tu Perfil de Empresa de Google." },
+        { eyebrow: "85%", title: "Los clientes miran antes de elegir", text: "de los comensales estadounidenses encuestados consulta siempre o a menudo el menú online antes de elegir un restaurante nuevo.", source: "TouchBistro, informe de comensales 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", title: "Pon el menú donde buscan", text: "Google permite añadir el enlace del menú y afirma que un menú detallado ayuda a descubrir lo que ofrece un restaurante.", source: "Ayuda de Perfil de Empresa de Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=es" },
+        { eyebrow: "Menos reimpresiones", title: "Cambia el menú, no el papel", text: "Actualiza platos, precios o archivos online sin imprimir un reemplazo con cada cambio.", source: "", sourceUrl: "" },
+        { eyebrow: "Un código QR", title: "Conserva el código que ya está en la mesa", text: "El código QR no cambia aunque cambie el menú que abre.", source: "", sourceUrl: "" },
       ],
       cta: "Ver precios",
     },
@@ -376,7 +375,6 @@ export const homepageCopy = {
         "Envíanos tu menú, una foto, un PDF o una idea. Te escribiremos cuando esté listo.",
       success:
         "Ya lo tenemos. Prepararemos tu menú y te escribiremos cuando esté listo.",
-      steps: ["Envíanos lo que tengas", "Preparamos tu menú", "Recíbelo listo por correo"],
       directContact: {
         title: "¿Prefieres hablar primero?",
         description:
@@ -473,13 +471,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Perché HostingQr?",
-      subtitle: "Un menu più facile da condividere, aggiornare e mantenere attuale.",
+      title: "Perché mettere il menu online?",
+      subtitle: "Gli ospiti guardano prima di venire. Rendi utile quella prima visita e semplifica gli aggiornamenti.",
       benefits: [
-        { title: "Mantieni lo stesso codice QR", text: "Aggiorna il menu senza sostituire il codice." },
-        { title: "Stampa meno spesso", text: "Modifica piatti, prezzi o file online senza ristampare a ogni cambiamento." },
-        { title: "Offri fino a 3 lingue", text: "L'assistenza iniziale per le traduzioni è inclusa." },
-        { title: "Pensiamo noi alla configurazione", text: "Prepariamo il menu e possiamo aiutarti ad aggiungere il link al Profilo dell'attività su Google." },
+        { eyebrow: "85%", title: "Gli ospiti guardano prima di scegliere", text: "dei commensali statunitensi intervistati consulta sempre o spesso il menu online prima di scegliere un nuovo ristorante.", source: "TouchBistro, rapporto sui commensali 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", title: "Metti il menu dove le persone cercano", text: "Google permette di aggiungere il link del menu e afferma che un menu dettagliato aiuta a scoprire cosa offre un ristorante.", source: "Guida Profilo dell'attività su Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=it" },
+        { eyebrow: "Meno ristampe", title: "Cambia il menu, non la carta", text: "Aggiorna piatti, prezzi o file online senza ristampare tutto a ogni modifica.", source: "", sourceUrl: "" },
+        { eyebrow: "Un codice QR", title: "Mantieni il codice già sul tavolo", text: "Il codice QR resta uguale mentre cambia il menu che apre.", source: "", sourceUrl: "" },
       ],
       cta: "Vedi i prezzi",
     },
@@ -581,7 +579,6 @@ export const homepageCopy = {
         "Inviaci il tuo menu, una foto, un PDF o un'idea. Ti scriveremo quando sarà pronto.",
       success:
         "Abbiamo tutto. Prepareremo il tuo menu e ti scriveremo quando sarà pronto.",
-      steps: ["Inviaci ciò che hai", "Prepariamo il tuo menu", "Ricevilo pronto via email"],
       directContact: {
         title: "Preferisci parlarne prima?",
         description:
@@ -677,13 +674,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Zašto HostingQr?",
-      subtitle: "Jelovnik koji je lakše dijeliti, mijenjati i održavati ažurnim.",
+      title: "Zašto staviti jelovnik online?",
+      subtitle: "Gosti gledaju prije dolaska. Olakšajte im prvi pregled i pojednostavite izmjene.",
       benefits: [
-        { title: "Zadržite isti QR kod", text: "Ažurirajte jelovnik bez zamjene koda." },
-        { title: "Tiskajte rjeđe", text: "Mijenjajte jela, cijene ili datoteke online bez tiskanja nakon svake izmjene." },
-        { title: "Ponudite do 3 jezika", text: "Početna pomoć s prijevodima uključena je u uslugu." },
-        { title: "Mi se brinemo za postavljanje", text: "Pripremamo jelovnik i možemo pomoći dodati poveznicu na Google profil tvrtke." },
+        { eyebrow: "85%", title: "Gosti gledaju prije odabira", text: "ispitanih gostiju u SAD-u uvijek ili često pregleda jelovnik online prije nego što odabere novi restoran.", source: "TouchBistro, izvješće o gostima 2024.", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", title: "Postavite jelovnik tamo gdje ljudi traže", text: "Google omogućuje poveznicu na jelovnik i navodi da detaljni jelovnici pomažu gostima otkriti ponudu restorana.", source: "Pomoć za Google profil tvrtke", sourceUrl: "https://support.google.com/business/answer/9455840?hl=hr" },
+        { eyebrow: "Manje ponovnog tiskanja", title: "Mijenjajte jelovnik, ne papir", text: "Ažurirajte jela, cijene ili datoteke online bez novog tiska nakon svake izmjene.", source: "", sourceUrl: "" },
+        { eyebrow: "Jedan QR kod", title: "Zadržite kod koji je već na stolu", text: "QR kod ostaje isti dok se jelovnik koji otvara mijenja.", source: "", sourceUrl: "" },
       ],
       cta: "Pogledaj cijene",
     },
@@ -784,7 +781,6 @@ export const homepageCopy = {
         "Pošaljite jelovnik, fotografiju, PDF ili ideju. Javit ćemo vam se kada bude spreman.",
       success:
         "Imamo sve. Pripremit ćemo vaš jelovnik i javiti vam se e-poštom kada bude spreman.",
-      steps: ["Pošaljite što imate", "Pripremamo vaš jelovnik", "Primite ga spremnog e-poštom"],
       directContact: {
         title: "Želite prvo razgovarati?",
         description:
