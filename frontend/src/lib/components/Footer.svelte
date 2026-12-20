@@ -1,6 +1,7 @@
 <script lang="ts">
   import { language, type LanguageCode } from "$lib/stores/language";
   import { translations } from "$lib/translations";
+  import { openAnalyticsSettingsEvent } from "$lib/analyticsConsent";
 
   const currentYear = new Date().getFullYear();
 
@@ -12,6 +13,10 @@
 
   $: t = translations[currentLang];
   $: copyright = t.footer.copyright.replace("2025", String(currentYear));
+
+  function openAnalyticsSettings() {
+    window.dispatchEvent(new CustomEvent(openAnalyticsSettingsEvent));
+  }
 </script>
 
 <!-- Footer -->
@@ -27,6 +32,7 @@
       <a href="/terms" class="transition-colors hover:text-white">Terms</a>
       <a href="/privacy" class="transition-colors hover:text-white">Privacy</a>
       <a href="/contact" class="transition-colors hover:text-white">Contact</a>
+      <button type="button" class="transition-colors hover:text-white" on:click={openAnalyticsSettings}>{t.footer.analyticsSettings}</button>
     </nav>
   </div>
 </footer>

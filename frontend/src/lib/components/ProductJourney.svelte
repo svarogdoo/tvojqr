@@ -730,7 +730,8 @@
     grid-row: 2;
   }
 
-  .free-panel h3 mark {
+  .free-panel h3 mark,
+  .merged-copy h3 mark {
     border-radius: 0.25em;
     padding: 0.02em 0.18em 0.07em;
     background: #dce7d7;

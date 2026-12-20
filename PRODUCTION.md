@@ -30,9 +30,12 @@ Optional:
 
 ```text
 PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=your-site-token
+PUBLIC_GOOGLE_TAG_MANAGER_ID=GTM-W5NQN7P5
 ```
 
 `EMAIL_USER` and `EMAIL_PASS` are secrets. The contact form cannot accept plan requests without them.
+
+The Cloudflare token and Google Tag Manager container ID are public identifiers, not secrets. Google Tag Manager loads only after optional analytics consent. Configure a GA4 Google tag in container `GTM-W5NQN7P5`, publish the container, and verify that no request to `googletagmanager.com` occurs before consent.
 
 ## Railway Variables
 

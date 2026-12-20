@@ -8,6 +8,7 @@ type NavigationTranslation = {
   };
   footer: {
     copyright: string;
+    analyticsSettings: string;
   };
 };
 
@@ -20,6 +21,7 @@ export const translations: Record<LanguageCode, NavigationTranslation> = {
     },
     footer: {
       copyright: "© 2025 HostingQr. All rights reserved.",
+      analyticsSettings: "Analytics settings",
     },
   },
   it: {
@@ -30,6 +32,7 @@ export const translations: Record<LanguageCode, NavigationTranslation> = {
     },
     footer: {
       copyright: "© 2025 HostingQr. Tutti i diritti riservati.",
+      analyticsSettings: "Impostazioni analisi",
     },
   },
   es: {
@@ -40,6 +43,7 @@ export const translations: Record<LanguageCode, NavigationTranslation> = {
     },
     footer: {
       copyright: "© 2025 HostingQr. Todos los derechos reservados.",
+      analyticsSettings: "Configuración de analítica",
     },
   },
   hr: {
@@ -50,6 +54,7 @@ export const translations: Record<LanguageCode, NavigationTranslation> = {
     },
     footer: {
       copyright: "© 2025 HostingQr. Sva prava pridržana.",
+      analyticsSettings: "Postavke analitike",
     },
   },
 };

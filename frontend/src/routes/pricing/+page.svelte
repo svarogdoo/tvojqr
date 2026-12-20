@@ -34,10 +34,10 @@
 
   let currentLang: LanguageCode = "en";
   const pricingMetaDescriptions: Record<LanguageCode, string> = {
-    en: "Choose a HostingQr plan, send us your details, and receive personal setup help and invoices directly from us.",
-    it: "Scegli un piano HostingQr, inviaci i tuoi dati e ricevi assistenza personale per la configurazione e le fatture direttamente da noi.",
-    es: "Elige un plan de HostingQr, envíanos tus datos y recibe ayuda personal con la configuración y las facturas directamente de nosotros.",
-    hr: "Odaberite HostingQr paket, pošaljite nam svoje podatke i primite osobnu pomoć pri postavljanju te račune izravno od nas.",
+    en: "Compare HostingQr Image Menu and Digital Menu plans with free setup and translations.",
+    it: "Confronta i piani Menu con immagini e Menu digitale di HostingQr, con configurazione e traduzioni gratuite.",
+    es: "Compara los planes Menú en imágenes y Menú digital de HostingQr, con configuración y traducciones gratis.",
+    hr: "Usporedite HostingQr pakete za slikovni i digitalni jelovnik s besplatnim postavljanjem i prijevodima.",
   };
 
   language.subscribe((value) => {
@@ -69,9 +69,7 @@
 <div class="flex min-h-screen flex-col bg-[#f8f7f2]">
   <Navigation />
 
-  <main
-    class="relative flex-1 overflow-hidden px-4 pb-20 pt-28 sm:px-6 lg:px-8"
-  >
+  <main class="relative flex-1 overflow-hidden px-4 pb-20 pt-28 sm:px-6 lg:px-8">
     <div
       class="pointer-events-none absolute -left-32 top-8 h-80 w-80 rounded-full bg-[#dde4d8]/55"
       aria-hidden="true"
@@ -82,23 +80,19 @@
     ></div>
 
     <section class="relative z-10 mx-auto max-w-6xl">
-      <header
-        class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
-      >
-        <h1
-          class="font-[Georgia,'Times_New_Roman',serif] text-4xl font-semibold tracking-[-0.04em] text-[#292c29] sm:text-5xl"
-        >
-          {copy.eyebrow}
+      <header class="mx-auto max-w-3xl text-center">
+        <p class="font-[Georgia,'Times_New_Roman',serif] text-lg italic text-[#667266]">{copy.eyebrow}</p>
+        <h1 class="mt-3 font-[Georgia,'Times_New_Roman',serif] text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#292c29] sm:text-6xl">
+          {copy.title}
         </h1>
-        <div>
-          <div
-            class="inline-grid w-full max-w-sm grid-cols-2 gap-1 rounded-[1.15rem] border border-[#d7dbd2] bg-white/65 p-1 shadow-[0_8px_24px_rgba(45,53,46,0.05)] backdrop-blur sm:w-80"
-          >
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#626962] sm:text-base">{copy.subtitle}</p>
+        <div class="mt-7">
+          <div class="inline-grid w-full max-w-xs grid-cols-2 gap-1 rounded-xl border border-[#d7dbd2] bg-white/70 p-1 backdrop-blur">
             <button
               type="button"
               on:click={() => setBillingCycle("monthly")}
               aria-pressed={billingCycle === "monthly"}
-              class={`rounded-[0.85rem] px-4 py-2.5 text-sm font-semibold transition-colors ${billingCycle === "monthly" ? "bg-[#526856] text-white" : "text-[#5f665f] hover:bg-white/70 hover:text-[#292c29]"}`}
+              class={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${billingCycle === "monthly" ? "bg-[#526856] text-white" : "text-[#5f665f] hover:bg-white hover:text-[#292c29]"}`}
             >
               {copy.monthly}
             </button>
@@ -106,45 +100,28 @@
               type="button"
               on:click={() => setBillingCycle("annual")}
               aria-pressed={billingCycle === "annual"}
-              class={`rounded-[0.85rem] px-4 py-2.5 text-sm font-semibold transition-colors ${billingCycle === "annual" ? "bg-[#526856] text-white" : "text-[#5f665f] hover:bg-white/70 hover:text-[#292c29]"}`}
+              class={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${billingCycle === "annual" ? "bg-[#526856] text-white" : "text-[#5f665f] hover:bg-white hover:text-[#292c29]"}`}
             >
               {copy.annual}
             </button>
           </div>
-          <p
-            class="mt-3 max-w-sm text-sm leading-6 text-[#687069] sm:text-right"
-          >
-            {copy.annualNote}
-          </p>
+          <p class="mt-2 text-xs text-[#687069]">{copy.annualNote}</p>
         </div>
       </header>
 
-      <div
-        class="mt-10 grid gap-5 md:grid-cols-[0.95fr_1.05fr] md:items-stretch"
-      >
-        {#each plans as plan, index}
+      <div class="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2 md:items-stretch">
+        {#each plans as plan}
           <article
             id={plan.id}
-            class={`relative flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border p-6 sm:p-8 ${plan.id === "standard" ? "border-[#ddd8cd] bg-[#fffdf8]" : "border-[#cbd6c8] bg-[#e8eee4]"}`}
+            class={`relative flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] border p-6 sm:p-8 ${plan.id === "standard" ? "border-[#ddd8cd] bg-[#fffdf8]" : "border-[#c5d0c2] bg-[#e8eee4]"}`}
           >
-            <div class="flex items-start justify-between gap-6">
-              <div>
-                <p
-                  class="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#727a72]"
-                >
-                  0{index + 1}
-                </p>
-                <h2
-                  class="mt-2 font-[Georgia,'Times_New_Roman',serif] text-3xl font-semibold tracking-[-0.035em] text-[#292c29] sm:text-4xl"
-                >
-                  {copy.badges[plan.id]}
-                </h2>
-              </div>
+            <div class="flex items-start justify-between gap-5">
+              <h2 class="max-w-52 font-[Georgia,'Times_New_Roman',serif] text-3xl font-semibold leading-none tracking-[-0.035em] text-[#292c29] sm:text-4xl">
+                {copy.badges[plan.id]}
+              </h2>
 
               <div class="shrink-0 text-right">
-                <span
-                  class="block font-[Georgia,'Times_New_Roman',serif] text-4xl font-semibold tracking-[-0.04em] text-[#303630] sm:text-5xl"
-                >
+                <span class="block font-[Georgia,'Times_New_Roman',serif] text-4xl font-semibold tracking-[-0.04em] text-[#303630] sm:text-5xl">
                   {plan.price[billingCycle].amount}
                 </span>
                 {#if plan.price[billingCycle].period}
@@ -157,21 +134,13 @@
               </div>
             </div>
 
-            <p class="mt-6 max-w-xl text-sm leading-7 text-[#5f665f]">
-              {planCopy[plan.id].description}
-            </p>
-
-            <p
-              class="mt-6 border-l-2 border-[#81947f] pl-4 font-[Georgia,'Times_New_Roman',serif] text-base font-semibold leading-6 text-[#465a4a]"
-            >
+            <p class="mt-6 w-fit bg-[#f3dca8]/55 px-2 py-1 font-[Georgia,'Times_New_Roman',serif] text-base font-semibold leading-6 text-[#465a4a]">
               {planCopy[plan.id].included}
             </p>
 
-            <ul class="mt-8 border-y border-[#697168]/15">
+            <ul class="mt-6 border-y border-[#697168]/15">
               {#each planCopy[plan.id].features as feature}
-                <li
-                  class="flex gap-3 border-b border-[#697168]/15 py-3.5 text-sm leading-6 text-[#3f463f] last:border-b-0"
-                >
+                <li class="flex gap-3 border-b border-[#697168]/15 py-3 text-sm leading-6 text-[#3f463f] last:border-b-0">
                   <span class="text-[#728073]" aria-hidden="true">—</span>
                   <span>{feature}</span>
                 </li>
@@ -191,27 +160,14 @@
         {/each}
       </div>
 
-      <aside
-        class="mt-16 grid gap-6 border-y border-[#8c9d8e]/30 bg-[#eef2eb]/65 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
-      >
-        <div>
-          <p
-            class="text-xs font-bold uppercase tracking-[0.18em] text-[#657466]"
-          >
-            {copy.trial.eyebrow}
-          </p>
-          <h2
-            class="mt-2 font-[Georgia,'Times_New_Roman',serif] text-3xl font-semibold tracking-[-0.03em] text-[#292c29]"
-          >
-            {copy.trial.title}
-          </h2>
-          <p class="mt-3 max-w-2xl text-sm leading-7 text-[#626962]">
-            {copy.trial.description}
-          </p>
+      <aside class="mx-auto mt-10 flex max-w-5xl flex-col gap-5 border-y border-[#8c9d8e]/30 px-1 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-baseline gap-3">
+          <p class="text-xs font-semibold text-[#657466]">{copy.trial.eyebrow}</p>
+          <h2 class="font-[Georgia,'Times_New_Roman',serif] text-2xl font-semibold tracking-[-0.03em] text-[#292c29]">{copy.trial.title}</h2>
         </div>
         <a
           href="/contact?plan=free&billingCycle=trial"
-          class="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#9eaa9c] bg-white/55 px-6 py-3 text-sm font-semibold text-[#354337] transition-colors hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#526856]/30"
+          class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#9eaa9c] bg-white/55 px-5 py-2.5 text-sm font-semibold text-[#354337] transition-colors hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#526856]/30"
         >
           {copy.trial.button}
         </a>

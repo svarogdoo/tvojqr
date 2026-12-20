@@ -3,6 +3,7 @@
   import Navigation from "$lib/components/Navigation.svelte";
   import ProductJourney from "$lib/components/ProductJourney.svelte";
   import Seo from "$lib/components/Seo.svelte";
+  import WhyHostingQr from "$lib/components/WhyHostingQr.svelte";
   import WhoAreWe from "$lib/components/WhoAreWe.svelte";
   import { siteUrl } from "$lib/config";
   import { language, languages, type LanguageCode } from "$lib/stores/language";
@@ -64,6 +65,7 @@
   <Navigation />
   <main class="flex-1">
     <ProductJourney />
+    <WhyHostingQr />
     <WhoAreWe />
   </main>
   <Footer />

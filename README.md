@@ -186,10 +186,12 @@ Status markers for tasks:
 [DONE] 1.3.b Add billing/subscription CTA.
 [DONE] 1.3.c Replace generic tiers with Image Menu and Digital Menu pricing plus a separate two-week trial prompt.
 [DONE] 1.3.d Restyle pricing with a compact localized title as a concise static editorial extension of the landing-page visual language.
+[DONE] 1.3.e Reduce pricing to three scannable plan differences and align its cream/sage panels with the homepage.
 [DONE] 1.4 Improve navigation for product app flow.
 [DONE] 1.4.a Add clear links for authentication, project access, and pricing.
 [DONE] 1.4.b Keep current multilingual language switch but ensure labels remain consistent.
 [DONE] 1.4.c Limit the language switch to English, Italian, Spanish, and Croatian.
+[DONE] 1.4.d Add accessible mobile navigation for services, pricing, contact, and WhatsApp.
 1.5 Front-page polish/fixes.
 1.5.a Review mobile spacing/overflow on hero image crop.
 1.5.b Check accessibility (button labels, focus states, heading order).
@@ -203,6 +205,8 @@ Status markers for tasks:
 [DONE] 1.5.j Give each mobile journey step a longer scroll dwell and an accessible progress navigator.
 [DONE] 1.5.k Replace the scroll-driven journey with a static five-step timeline connected between content blocks without crossing text.
 [DONE] 1.5.l Highlight that initial translation assistance is free across every localized homepage journey.
+[DONE] 1.5.m Add a concise, localized, product-accurate "Why HostingQr?" section before the family-run business section.
+[DONE] 1.5.n Match the free-translations emphasis to the existing sage homepage highlight treatment.
 
 ### 2. UI Redesign / Visual System
 
@@ -250,6 +254,7 @@ Status markers for tasks:
 [DONE] 4.2 Add attachment limits, file-signature validation, and honeypot protection.
 [DONE] 4.3 Handle missing email configuration and delivery failures with user-facing errors.
 [DONE] 4.4 Reframe the localized contact page around sending existing material and receiving a prepared menu by email.
+[DONE] 4.5 Align the contact page with the homepage palette, typography, ambient shapes, and concise content rhythm.
 
 ### 5. Public Hosted Page (`/[slug]`)
 
@@ -488,6 +493,7 @@ Status markers for tasks:
 [DONE] 14.2.a Configure cookie-free Cloudflare Web Analytics without a consent popup.
 [DONE] 14.2.b Track public landing pages and standard referral sources without measuring private or customer routes.
 [DONE] 14.2.c Document Cloudflare analytics configuration and privacy disclosure.
+[DONE] 14.2.d Add consent-gated Google Tag Manager on public marketing/legal pages with localized privacy controls.
 
 ### 15. Admin
 
@@ -569,9 +575,12 @@ Production frontend env should set:
 PUBLIC_API_BASE_URL=https://api.hostingqr.com
 PUBLIC_SITE_URL=https://hostingqr.com
 PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=your-32-character-site-token
+PUBLIC_GOOGLE_TAG_MANAGER_ID=GTM-W5NQN7P5
 ```
 
 HostingQr includes its public Cloudflare Web Analytics site token by default. `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is an optional override and is not a secret.
+
+HostingQr also includes the public Google Tag Manager container ID `GTM-W5NQN7P5` by default. `PUBLIC_GOOGLE_TAG_MANAGER_ID` is an optional override and is not a secret. GTM loads only after optional analytics consent on public marketing/legal pages. Configure and publish a GA4 Google tag inside the container before expecting Google Analytics data.
 
 To configure free Cloudflare Web Analytics for the Netlify-hosted frontend:
 
@@ -591,7 +600,7 @@ After deploying the SEO routes:
 4. Inspect `https://hostingqr.com/` and request indexing.
 5. Use Search Console's Web performance report for queries, impressions, clicks, and traffic that may include Google AI features.
 
-Cloudflare Web Analytics reports referring sites but currently does not report UTM query parameters or custom events. HostingQr disables Cloudflare's automatic SPA measurement and includes the beacon only on public marketing/legal routes, so private dashboard and customer paths are not measured.
+Cloudflare Web Analytics remains cookie-free and always measures only public marketing/legal routes. Consent-based Google Tag Manager can supplement it with GA4 campaign and conversion reporting; private dashboard and customer paths are not measured by either integration.
 
 ## Build
 

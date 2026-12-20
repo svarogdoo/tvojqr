@@ -3,7 +3,7 @@
   import Navigation from "$lib/components/Navigation.svelte";
   import Seo from "$lib/components/Seo.svelte";
 
-  const lastUpdated = "27 November 2026";
+  const lastUpdated = "20 December 2026";
 </script>
 
 <Seo
@@ -40,6 +40,9 @@
           <p class="mt-3">
             On public marketing and legal pages, Cloudflare Web Analytics processes page-level usage and performance information to provide aggregate reports about pages viewed, referring pages, country, device and browser categories, and page performance. A beacon request necessarily reaches Cloudflare from the visitor's IP address, but Cloudflare states that it discards that address at the nearest data center and does not store it in its core analytics databases or logs. The service does not use cookies or browser storage and does not log query strings. We use these reports to understand traffic and improve HostingQr.
           </p>
+          <p class="mt-3">
+            If you consent to optional analytics, Google Tag Manager may load Google Analytics on public marketing and legal pages. Google Analytics may process page views, referral and campaign information, approximate location, device and browser information, and interactions configured in our Tag Manager container. It may set identifiers such as <code>_ga</code> cookies. We do not load Google Tag Manager before you consent.
+          </p>
         </section>
 
         <section>
@@ -66,7 +69,7 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">6. Service Providers</h2>
           <p class="mt-3">
-            We use third-party providers to run the service. These may include Netlify for frontend hosting and domain/DNS services, Railway for backend/database hosting, Cloudflare for uploaded asset and private invoice storage and privacy-first Web Analytics, Google for authentication, and our email provider for support, contact-form messages, and invoice delivery. These providers process data only as needed to provide their services to us.
+            We use third-party providers to run the service. These may include Netlify for frontend hosting and domain/DNS services, Railway for backend/database hosting, Cloudflare for uploaded asset and private invoice storage and privacy-first Web Analytics, Google for authentication and consent-based Google Analytics through Google Tag Manager, and our email provider for support, contact-form messages, and invoice delivery. These providers process data only as needed to provide their services to us.
           </p>
         </section>
 
@@ -80,7 +83,7 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">8. Cookies And Sessions</h2>
           <p class="mt-3">
-            HostingQr uses essential cookies or similar session mechanisms to keep users signed in and to protect authenticated account areas. These are necessary for the service to work. Cloudflare Web Analytics does not set analytics cookies or access browser storage.
+            HostingQr uses essential cookies or similar session mechanisms to keep users signed in and to protect authenticated account areas. These are necessary for the service to work. Cloudflare Web Analytics does not set analytics cookies or access browser storage. Google Analytics is optional and loads only after consent; it may set <code>_ga</code> cookies. You can accept, reject, or withdraw that consent using Analytics settings in the footer. Withdrawing consent removes accessible Google Analytics cookies and reloads the page without Google Tag Manager.
           </p>
         </section>
 

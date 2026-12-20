@@ -6,6 +6,7 @@ declare global {
 			PUBLIC_API_BASE_URL?: string;
 			PUBLIC_SITE_URL?: string;
 			PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?: string;
+			PUBLIC_GOOGLE_TAG_MANAGER_ID?: string;
 		}
 	}
 
