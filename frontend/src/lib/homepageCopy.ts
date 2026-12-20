@@ -64,15 +64,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Why put your menu online?",
-      subtitle: "Guests look before they visit. Make that first look useful and keep updates simple.",
+      title: "Why menus belong online",
       benefits: [
-        { eyebrow: "85%", title: "Diners look before they choose", text: "of surveyed U.S. diners said they always or often check a menu online before deciding on a new restaurant.", source: "TouchBistro, 2024 diner report", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
-        { eyebrow: "Google Search + Maps", title: "Put the menu where people look", text: "Google lets restaurants add a menu link and says detailed menus help customers discover what they offer.", source: "Google Business Profile Help", sourceUrl: "https://support.google.com/business/answer/9455840" },
-        { eyebrow: "Fewer reprints", title: "Change the menu, not the paper", text: "Update dishes, prices, or files online instead of printing a replacement after every edit.", source: "", sourceUrl: "" },
-        { eyebrow: "One QR code", title: "Keep the code already on the table", text: "The QR code stays the same while the menu behind it changes.", source: "", sourceUrl: "" },
+        { eyebrow: "85%", text: "of surveyed U.S. diners always or often check menus online before choosing a new restaurant.", source: "TouchBistro, 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", text: "Restaurants can add a menu link so customers can open it where they search.", source: "Google Business Profile Help", sourceUrl: "https://support.google.com/business/answer/9455840" },
+        { eyebrow: "Fewer reprints", text: "Update online instead of printing a replacement after every change.", source: "", sourceUrl: "" },
+        { eyebrow: "One QR code", text: "Keep the same code while the menu behind it changes.", source: "", sourceUrl: "" },
       ],
-      cta: "See pricing",
     },
     family: {
       label: "Who are we?",
@@ -267,15 +265,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "¿Por qué poner tu menú online?",
-      subtitle: "Los clientes miran antes de visitar. Facilita esa primera consulta y simplifica los cambios.",
+      title: "Por qué tu menú debe estar online",
       benefits: [
-        { eyebrow: "85%", title: "Los clientes miran antes de elegir", text: "de los comensales estadounidenses encuestados consulta siempre o a menudo el menú online antes de elegir un restaurante nuevo.", source: "TouchBistro, informe de comensales 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
-        { eyebrow: "Google Search + Maps", title: "Pon el menú donde buscan", text: "Google permite añadir el enlace del menú y afirma que un menú detallado ayuda a descubrir lo que ofrece un restaurante.", source: "Ayuda de Perfil de Empresa de Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=es" },
-        { eyebrow: "Menos reimpresiones", title: "Cambia el menú, no el papel", text: "Actualiza platos, precios o archivos online sin imprimir un reemplazo con cada cambio.", source: "", sourceUrl: "" },
-        { eyebrow: "Un código QR", title: "Conserva el código que ya está en la mesa", text: "El código QR no cambia aunque cambie el menú que abre.", source: "", sourceUrl: "" },
+        { eyebrow: "85%", text: "de los comensales estadounidenses encuestados consulta siempre o a menudo el menú online antes de elegir un restaurante nuevo.", source: "TouchBistro, 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", text: "Los restaurantes pueden añadir un enlace al menú para que los clientes lo abran donde buscan.", source: "Ayuda de Perfil de Empresa de Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=es" },
+        { eyebrow: "Menos reimpresiones", text: "Actualiza online sin imprimir un reemplazo con cada cambio.", source: "", sourceUrl: "" },
+        { eyebrow: "Un código QR", text: "Conserva el mismo código mientras cambia el menú que abre.", source: "", sourceUrl: "" },
       ],
-      cta: "Ver precios",
     },
     family: {
       label: "¿Quiénes somos?",
@@ -471,15 +467,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Perché mettere il menu online?",
-      subtitle: "Gli ospiti guardano prima di venire. Rendi utile quella prima visita e semplifica gli aggiornamenti.",
+      title: "Perché il menu deve essere online",
       benefits: [
-        { eyebrow: "85%", title: "Gli ospiti guardano prima di scegliere", text: "dei commensali statunitensi intervistati consulta sempre o spesso il menu online prima di scegliere un nuovo ristorante.", source: "TouchBistro, rapporto sui commensali 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
-        { eyebrow: "Google Search + Maps", title: "Metti il menu dove le persone cercano", text: "Google permette di aggiungere il link del menu e afferma che un menu dettagliato aiuta a scoprire cosa offre un ristorante.", source: "Guida Profilo dell'attività su Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=it" },
-        { eyebrow: "Meno ristampe", title: "Cambia il menu, non la carta", text: "Aggiorna piatti, prezzi o file online senza ristampare tutto a ogni modifica.", source: "", sourceUrl: "" },
-        { eyebrow: "Un codice QR", title: "Mantieni il codice già sul tavolo", text: "Il codice QR resta uguale mentre cambia il menu che apre.", source: "", sourceUrl: "" },
+        { eyebrow: "85%", text: "dei commensali statunitensi intervistati consulta sempre o spesso il menu online prima di scegliere un nuovo ristorante.", source: "TouchBistro, 2024", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", text: "I ristoranti possono aggiungere il link del menu perché i clienti lo aprano dove cercano.", source: "Guida Profilo dell'attività su Google", sourceUrl: "https://support.google.com/business/answer/9455840?hl=it" },
+        { eyebrow: "Meno ristampe", text: "Aggiorna online senza ristampare tutto a ogni modifica.", source: "", sourceUrl: "" },
+        { eyebrow: "Un codice QR", text: "Mantieni lo stesso codice mentre cambia il menu che apre.", source: "", sourceUrl: "" },
       ],
-      cta: "Vedi i prezzi",
     },
     family: {
       label: "Chi siamo?",
@@ -674,15 +668,13 @@ export const homepageCopy = {
       },
     },
     whyUseUs: {
-      title: "Zašto staviti jelovnik online?",
-      subtitle: "Gosti gledaju prije dolaska. Olakšajte im prvi pregled i pojednostavite izmjene.",
+      title: "Zašto jelovnik treba biti online",
       benefits: [
-        { eyebrow: "85%", title: "Gosti gledaju prije odabira", text: "ispitanih gostiju u SAD-u uvijek ili često pregleda jelovnik online prije nego što odabere novi restoran.", source: "TouchBistro, izvješće o gostima 2024.", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
-        { eyebrow: "Google Search + Maps", title: "Postavite jelovnik tamo gdje ljudi traže", text: "Google omogućuje poveznicu na jelovnik i navodi da detaljni jelovnici pomažu gostima otkriti ponudu restorana.", source: "Pomoć za Google profil tvrtke", sourceUrl: "https://support.google.com/business/answer/9455840?hl=hr" },
-        { eyebrow: "Manje ponovnog tiskanja", title: "Mijenjajte jelovnik, ne papir", text: "Ažurirajte jela, cijene ili datoteke online bez novog tiska nakon svake izmjene.", source: "", sourceUrl: "" },
-        { eyebrow: "Jedan QR kod", title: "Zadržite kod koji je već na stolu", text: "QR kod ostaje isti dok se jelovnik koji otvara mijenja.", source: "", sourceUrl: "" },
+        { eyebrow: "85%", text: "ispitanih gostiju u SAD-u uvijek ili često pregleda jelovnik online prije odabira novog restorana.", source: "TouchBistro, 2024.", sourceUrl: "https://www.touchbistro.com/wp-content/uploads/2022/09/American_Diner_Report_2024_Final.pdf" },
+        { eyebrow: "Google Search + Maps", text: "Restorani mogu dodati poveznicu na jelovnik kako bi ga gosti otvorili tamo gdje pretražuju.", source: "Pomoć za Google profil tvrtke", sourceUrl: "https://support.google.com/business/answer/9455840?hl=hr" },
+        { eyebrow: "Manje ponovnog tiskanja", text: "Ažurirajte online bez novog tiska nakon svake izmjene.", source: "", sourceUrl: "" },
+        { eyebrow: "Jedan QR kod", text: "Zadržite isti kod dok se jelovnik koji otvara mijenja.", source: "", sourceUrl: "" },
       ],
-      cta: "Pogledaj cijene",
     },
     family: {
       label: "Tko smo mi?",
