@@ -24,6 +24,27 @@
   export let onAddLanguage: (languageCode: string) => boolean | Promise<boolean>;
   export let onRemoveLanguage: (language: ProjectLanguageVariant) => void | Promise<void>;
   export let onMakeDefaultLanguage: (language: ProjectLanguageVariant) => void | Promise<void>;
+  export let adminTranslationTools = false;
+
+  type TranslationTransfer = {
+    schemaVersion: 1;
+    projectId: string;
+    sourceLanguageCode: string;
+    targetLanguageCode: string;
+    instructions: string[];
+    categories: Array<{
+      id: string;
+      sourceName: string;
+      translatedName: string;
+      items: Array<{
+        id: string;
+        sourceName: string;
+        sourceDescription: string;
+        translatedName: string;
+        translatedDescription: string;
+      }>;
+    }>;
+  };
 
   const weekdays = [
     { value: 1, short: "Mon" },
@@ -59,6 +80,8 @@
   let loadedSuccessfully = false;
   let currentClock = new Date();
   let synchronizedLanguageCodes = "";
+  let translationSourceCode = "";
+  let translationTargetCode = "";
 
   $: sortedLanguages = [...languages].sort((a, b) => a.sortOrder - b.sortOrder);
   $: if (!sortedLanguages.some((language) => language.languageCode === activeLanguageCode)) {
@@ -67,6 +90,16 @@
   $: activeLanguageName = sortedLanguages.find((language) => language.languageCode === activeLanguageCode)?.displayName ?? activeLanguageCode.toUpperCase();
   $: selectedTimeZoneCity = timeZoneCity(menu.timeZone);
   $: selectedTimeZoneTime = formatTimeInZone(menu.timeZone, currentClock);
+  $: if (adminTranslationTools && sortedLanguages.length > 0) {
+    if (!sortedLanguages.some((language) => language.languageCode === translationSourceCode)) {
+      translationSourceCode = sortedLanguages.find((language) => language.isDefault)?.languageCode ?? sortedLanguages[0].languageCode;
+    }
+    if (!sortedLanguages.some((language) => language.languageCode === translationTargetCode) || translationTargetCode === translationSourceCode) {
+      translationTargetCode = sortedLanguages.find((language) => language.languageCode === "es" && language.languageCode !== translationSourceCode)?.languageCode
+        ?? sortedLanguages.find((language) => language.languageCode !== translationSourceCode)?.languageCode
+        ?? "";
+    }
+  }
   $: if (loadedSuccessfully) {
     const languageCodes = sortedLanguages.map((language) => language.languageCode).sort().join(",");
     if (languageCodes !== synchronizedLanguageCodes) {
@@ -195,6 +228,13 @@
       : [...category.translations, { languageCode, name }];
   }
 
+  function upsertItemTranslation(item: DigitalMenuItem, languageCode: string, name: string, description: string) {
+    const exists = item.translations.some((translation) => translation.languageCode === languageCode);
+    return exists
+      ? item.translations.map((translation) => translation.languageCode === languageCode ? { ...translation, name, description } : translation)
+      : [...item.translations, { languageCode, name, description }];
+  }
+
   function updateItem(itemId: string, changes: Partial<DigitalMenuItem>) {
     menu = {
       ...menu,
@@ -211,6 +251,159 @@
       ? item.translations.map((translation) => translation.languageCode === activeLanguageCode ? { ...translation, [field]: value } : translation)
       : [...item.translations, { languageCode: activeLanguageCode, name: field === "name" ? value : "", description: field === "description" ? value : "" }];
     updateItem(item.id, { translations });
+  }
+
+  function translationName(languageCode: string) {
+    return sortedLanguages.find((language) => language.languageCode === languageCode)?.displayName ?? languageCode.toUpperCase();
+  }
+
+  function exportTranslationFile() {
+    if (!translationSourceCode || !translationTargetCode || translationSourceCode === translationTargetCode) {
+      showSnackbar("Add and select different source and target languages first.", "error");
+      return;
+    }
+
+    const missingSourceNames = menu.categories.some((category) =>
+      !categoryName(category, translationSourceCode).trim()
+      || category.items.some((item) => !itemText(item, translationSourceCode).name.trim()));
+    if (missingSourceNames) {
+      showSnackbar(`Complete all ${translationName(translationSourceCode)} section and item names before exporting.`, "error");
+      return;
+    }
+
+    const transfer: TranslationTransfer = {
+      schemaVersion: 1,
+      projectId,
+      sourceLanguageCode: translationSourceCode,
+      targetLanguageCode: translationTargetCode,
+      instructions: [
+        "Translate every sourceName and sourceDescription into the target language.",
+        "Write translations only into translatedName and translatedDescription.",
+        "Keep schemaVersion, projectId, language codes, IDs, source fields, and JSON structure unchanged.",
+        "Preserve culinary meaning, proper names, dietary terms, and the original tone. Return valid JSON only.",
+      ],
+      categories: menu.categories.map((category) => ({
+        id: category.id,
+        sourceName: categoryName(category, translationSourceCode),
+        translatedName: categoryName(category, translationTargetCode),
+        items: category.items.map((item) => ({
+          id: item.id,
+          sourceName: itemText(item, translationSourceCode).name,
+          sourceDescription: itemText(item, translationSourceCode).description,
+          translatedName: itemText(item, translationTargetCode).name,
+          translatedDescription: itemText(item, translationTargetCode).description,
+        })),
+      })),
+    };
+
+    const blobUrl = URL.createObjectURL(new Blob([JSON.stringify(transfer, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = `digital-menu-${projectId}-${translationSourceCode}-to-${translationTargetCode}.json`;
+    link.click();
+    URL.revokeObjectURL(blobUrl);
+    showSnackbar("Translation file exported.", "success");
+  }
+
+  async function importTranslationFile(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+
+    try {
+      if (file.size > 2_000_000) {
+        throw new Error("Translation files must be smaller than 2 MB.");
+      }
+
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("The translation file must contain a JSON object.");
+      }
+
+      const transfer = parsed as Partial<TranslationTransfer>;
+      if (transfer.schemaVersion !== 1 || transfer.projectId !== projectId) {
+        throw new Error("This translation file belongs to a different project or format version.");
+      }
+      if (typeof transfer.sourceLanguageCode !== "string" || typeof transfer.targetLanguageCode !== "string"
+        || transfer.sourceLanguageCode === transfer.targetLanguageCode
+        || !sortedLanguages.some((language) => language.languageCode === transfer.sourceLanguageCode)
+        || !sortedLanguages.some((language) => language.languageCode === transfer.targetLanguageCode)) {
+        throw new Error("The translation file must use two languages currently added to this menu.");
+      }
+      if (!Array.isArray(transfer.categories) || transfer.categories.length !== menu.categories.length) {
+        throw new Error("The translation file does not contain the current set of menu sections.");
+      }
+
+      const importedCategories = new Map<string, TranslationTransfer["categories"][number]>();
+      for (const importedCategory of transfer.categories) {
+        if (!importedCategory || typeof importedCategory.id !== "string" || importedCategories.has(importedCategory.id)
+          || typeof importedCategory.sourceName !== "string" || typeof importedCategory.translatedName !== "string"
+          || !Array.isArray(importedCategory.items)) {
+          throw new Error("The translation file contains an invalid or duplicate menu section.");
+        }
+
+        const currentCategory = menu.categories.find((category) => category.id === importedCategory.id);
+        if (!currentCategory || importedCategory.sourceName !== categoryName(currentCategory, transfer.sourceLanguageCode)
+          || importedCategory.items.length !== currentCategory.items.length) {
+          throw new Error("The menu changed after this translation file was exported. Export a new file and try again.");
+        }
+        if (!importedCategory.translatedName.trim()) {
+          throw new Error(`The section “${importedCategory.sourceName}” is missing its translation.`);
+        }
+
+        const importedItemIds = new Set<string>();
+        for (const importedItem of importedCategory.items) {
+          if (!importedItem || typeof importedItem.id !== "string" || importedItemIds.has(importedItem.id)
+            || typeof importedItem.sourceName !== "string" || typeof importedItem.sourceDescription !== "string"
+            || typeof importedItem.translatedName !== "string" || typeof importedItem.translatedDescription !== "string") {
+            throw new Error("The translation file contains an invalid or duplicate menu item.");
+          }
+
+          const currentItem = currentCategory.items.find((item) => item.id === importedItem.id);
+          const currentSource = currentItem ? itemText(currentItem, transfer.sourceLanguageCode) : null;
+          if (!currentItem || importedItem.sourceName !== currentSource?.name || importedItem.sourceDescription !== currentSource?.description) {
+            throw new Error("The menu changed after this translation file was exported. Export a new file and try again.");
+          }
+          if (!importedItem.translatedName.trim()) {
+            throw new Error(`The item “${importedItem.sourceName}” is missing its translation.`);
+          }
+          importedItemIds.add(importedItem.id);
+        }
+
+        importedCategories.set(importedCategory.id, importedCategory);
+      }
+
+      menu = {
+        ...menu,
+        categories: menu.categories.map((category) => {
+          const importedCategory = importedCategories.get(category.id)!;
+          const importedItems = new Map(importedCategory.items.map((item) => [item.id, item]));
+          return {
+            ...category,
+            translations: upsertCategoryTranslation(category, transfer.targetLanguageCode!, importedCategory.translatedName.trim()),
+            items: category.items.map((item) => {
+              const importedItem = importedItems.get(item.id)!;
+              return {
+                ...item,
+                translations: upsertItemTranslation(
+                  item,
+                  transfer.targetLanguageCode!,
+                  importedItem.translatedName.trim(),
+                  importedItem.translatedDescription.trim(),
+                ),
+              };
+            }),
+          };
+        }),
+      };
+      translationSourceCode = transfer.sourceLanguageCode;
+      translationTargetCode = transfer.targetLanguageCode;
+      activeLanguageCode = transfer.targetLanguageCode;
+      showSnackbar(`${translationName(transfer.targetLanguageCode)} translations imported. Review and save the menu.`, "success");
+    } catch (caught) {
+      showSnackbar(caught instanceof Error ? caught.message : "The translation file could not be imported.", "error");
+    }
   }
 
   function addCategory() {
@@ -439,6 +632,49 @@
         onMakeDefault={onMakeDefaultLanguage}
       />
     </div>
+
+    {#if adminTranslationTools}
+      <div class="mt-3 rounded-2xl border border-dashed border-stone-300 bg-white p-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-stone-900">Manual translation transfer</p>
+            <p class="mt-1 max-w-2xl text-xs leading-5 text-stone-500">Admin only. Export menu text, translate the JSON with your local AI subscription, then import it as unsaved changes.</p>
+          </div>
+          <span class="rounded-full bg-stone-900 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white">Admin</span>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
+            Source language
+            <select bind:value={translationSourceCode} class="mt-1.5 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm normal-case tracking-normal text-stone-900 outline-none focus:border-stone-400">
+              {#each sortedLanguages as language}
+                <option value={language.languageCode}>{language.displayName}</option>
+              {/each}
+            </select>
+          </label>
+          <label class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
+            Target language
+            <select bind:value={translationTargetCode} class="mt-1.5 block w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm normal-case tracking-normal text-stone-900 outline-none focus:border-stone-400" disabled={sortedLanguages.length < 2}>
+              {#each sortedLanguages.filter((language) => language.languageCode !== translationSourceCode) as language}
+                <option value={language.languageCode}>{language.displayName}</option>
+              {/each}
+            </select>
+          </label>
+        </div>
+
+        {#if sortedLanguages.length < 2}
+          <p class="mt-3 text-xs leading-5 text-stone-500">Add Spanish or another target language above before exporting.</p>
+        {/if}
+
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <button type="button" class="btn-secondary text-sm" on:click={exportTranslationFile} disabled={!translationTargetCode}>Export translation JSON</button>
+          <label class={`btn-secondary cursor-pointer text-center text-sm ${translationTargetCode ? "" : "pointer-events-none opacity-40"}`}>
+            Import translated JSON
+            <input type="file" accept="application/json,.json" class="hidden" on:change={importTranslationFile} disabled={!translationTargetCode} />
+          </label>
+        </div>
+      </div>
+    {/if}
 
     <div class="mt-4 flex items-center justify-between gap-3">
       <h2 class="text-lg font-semibold text-stone-900">Menu sections</h2>

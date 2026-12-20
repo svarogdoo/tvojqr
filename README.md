@@ -271,6 +271,7 @@ Status markers for tasks:
 [DONE] 5.5.d Format numeric Digital Menu prices using the menu currency while preserving custom price text.
 [DONE] 5.5.e Keep newly added empty Digital Menu languages private until translated names are saved.
 [DONE] 5.5.f Display an optional restaurant cover image in a responsive Digital Menu header.
+[DONE] 5.5.g Smoothly highlight and horizontally center the active Digital Menu section in the sticky public navigation while scrolling.
 
 ### 6. Authentication & User Dashboard (Core Missing Product Layer)
 
@@ -304,6 +305,7 @@ Status markers for tasks:
 [DONE] 6.2.f.12 Support default-language changes, safe immediate language removal, and touch-friendly Image Menu ordering from the editor toolbar.
 [DONE] 6.2.f.13 Upload, replace, and remove a language-independent Digital Menu cover image from General Settings.
 [DONE] 6.2.f.14 Show structured inline feedback and safely handle empty API responses for Digital Menu language and save failures.
+[DONE] 6.2.f.15 Add an admin-only manual JSON export/import workflow for translating Digital Menu text with an external local AI subscription.
 [DONE] 6.2.g Manage languages
 [DONE] 6.2.g.1 Add/remove language sections in the project editor.
 [DONE] 6.2.g.2 Upload images into a selected language section.

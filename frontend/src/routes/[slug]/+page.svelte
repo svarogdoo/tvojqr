@@ -53,9 +53,15 @@
   let selectedLanguageCode = "";
   let languageMenuOpen = false;
   let digitalMenu: DigitalMenu | null = null;
+  let activeDigitalCategoryId = "";
+  let sectionNavElement: HTMLElement | null = null;
+  let sectionScrollFrame = 0;
   $: visibleDigitalCategories = (digitalMenu?.categories ?? [])
     .map((category) => ({ ...category, items: category.items.filter((item) => !item.isOutOfStock) }))
     .filter((category) => category.items.length > 0);
+  $: if (visibleDigitalCategories.length > 0 && !visibleDigitalCategories.some((category) => category.id === activeDigitalCategoryId)) {
+    activeDigitalCategoryId = visibleDigitalCategories[0].id;
+  }
 
   $: availableLanguages = (project?.languages ?? [])
     .filter((language) => project?.menuType === "digital"
@@ -125,6 +131,75 @@
     }).format(Number(normalized));
   }
 
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function centerActiveCategoryLink(categoryId: string) {
+    const activeLink = Array.from(sectionNavElement?.querySelectorAll<HTMLElement>("[data-category-id]") ?? [])
+      .find((link) => link.dataset.categoryId === categoryId);
+    if (!sectionNavElement || !activeLink) return;
+
+    const navBounds = sectionNavElement.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    sectionNavElement.scrollTo({
+      left: sectionNavElement.scrollLeft + linkBounds.left - navBounds.left - (navBounds.width - linkBounds.width) / 2,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  function setActiveDigitalCategory(categoryId: string) {
+    if (!categoryId || categoryId === activeDigitalCategoryId) return;
+    activeDigitalCategoryId = categoryId;
+    requestAnimationFrame(() => centerActiveCategoryLink(categoryId));
+  }
+
+  function updateActiveDigitalCategory() {
+    sectionScrollFrame = 0;
+    if (!sectionNavElement || visibleDigitalCategories.length === 0) return;
+
+    const threshold = sectionNavElement.getBoundingClientRect().bottom + 24;
+    let activeCategoryId = visibleDigitalCategories[0].id;
+    for (const category of visibleDigitalCategories) {
+      const section = document.getElementById(`section-${category.id}`);
+      if (section && section.getBoundingClientRect().top <= threshold) {
+        activeCategoryId = category.id;
+      } else {
+        break;
+      }
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      activeCategoryId = visibleDigitalCategories.at(-1)?.id ?? activeCategoryId;
+    }
+    setActiveDigitalCategory(activeCategoryId);
+  }
+
+  function queueActiveCategoryUpdate() {
+    if (!sectionScrollFrame) {
+      sectionScrollFrame = requestAnimationFrame(updateActiveDigitalCategory);
+    }
+  }
+
+  function scrollToDigitalCategory(event: MouseEvent, categoryId: string) {
+    event.preventDefault();
+    setActiveDigitalCategory(categoryId);
+    document.getElementById(`section-${categoryId}`)?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
+  onMount(() => {
+    window.addEventListener("scroll", queueActiveCategoryUpdate, { passive: true });
+    window.addEventListener("resize", queueActiveCategoryUpdate);
+    queueActiveCategoryUpdate();
+    return () => {
+      window.removeEventListener("scroll", queueActiveCategoryUpdate);
+      window.removeEventListener("resize", queueActiveCategoryUpdate);
+      if (sectionScrollFrame) cancelAnimationFrame(sectionScrollFrame);
+    };
+  });
+
   onMount(async () => {
     slug = window.location.pathname.replace(/^\//, "");
 
@@ -169,6 +244,7 @@
         digitalMenu = (await menuResponse.json()) as DigitalMenu;
       }
       state = "active";
+      requestAnimationFrame(queueActiveCategoryUpdate);
     } catch {
       state = "error";
     }
@@ -305,10 +381,18 @@
         {/if}
 
         {#if visibleDigitalCategories.length > 1}
-          <nav class="sticky top-0 z-10 w-screen overflow-x-auto border-b border-black/6 bg-white/94 px-4 py-3 shadow-[0_10px_24px_rgba(45,53,46,0.12)] backdrop-blur" style="margin-left: calc(50% - 50vw);" aria-label="Menu sections">
+          <nav bind:this={sectionNavElement} class="sticky top-0 z-10 w-screen overflow-x-auto border-b border-black/6 bg-white/94 px-4 py-3 shadow-[0_10px_24px_rgba(45,53,46,0.12)] backdrop-blur" style="margin-left: calc(50% - 50vw);" aria-label="Menu sections">
             <div class="mx-auto flex min-w-max max-w-5xl gap-2">
               {#each visibleDigitalCategories as category}
-                <a href={`#section-${category.id}`} class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100">{translatedCategoryName(category, selectedLanguageCode)}</a>
+                <a
+                  href={`#section-${category.id}`}
+                  data-category-id={category.id}
+                  aria-current={activeDigitalCategoryId === category.id ? "location" : undefined}
+                  class={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-out ${activeDigitalCategoryId === category.id
+                    ? "bg-stone-200/80 text-stone-950 shadow-[inset_0_0_0_1px_rgba(120,113,108,0.08)]"
+                    : "text-stone-600 hover:bg-stone-100"}`}
+                  on:click={(event) => scrollToDigitalCategory(event, category.id)}
+                >{translatedCategoryName(category, selectedLanguageCode)}</a>
               {/each}
             </div>
           </nav>

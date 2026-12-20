@@ -1533,6 +1533,7 @@
                 onAddLanguage={addLanguage}
                 onRemoveLanguage={removeLanguage}
                 onMakeDefaultLanguage={makeDefaultLanguage}
+                adminTranslationTools={currentTier === "admin"}
                 bind:dirty={hasDigitalMenuChanges}
               />
             </div>
