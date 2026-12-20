@@ -16,8 +16,8 @@
   let uploadLabel = "";
 
   let currentLang: LanguageCode = "en";
-  const phoneHref = "tel:+35799180703";
-  const whatsAppUrl = "https://wa.me/35799180703";
+  const phoneHref = "tel:+35799824320";
+  const whatsAppUrl = "https://wa.me/35799824320";
   const contactMetaDescriptions: Record<LanguageCode, string> = {
     en: "Tell HostingQr what you need and we will email you back shortly.",
     it: "Racconta a HostingQr cosa ti serve e ti risponderemo presto via email.",
@@ -156,7 +156,7 @@
                 class="inline-flex min-h-10 flex-col items-center justify-center rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-medium leading-tight text-stone-800 transition-all hover:border-stone-400 hover:bg-stone-50 sm:flex-row sm:gap-1 sm:text-sm sm:leading-normal"
               >
                 <span>{callLabels[currentLang]}</span>
-                <span>+357 99 180703</span>
+                <span>+357 99 824320</span>
               </a>
             </div>
           </div>

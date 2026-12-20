@@ -12,7 +12,7 @@
   let userMenuOpen = false;
   let entitlement: Entitlement | null = null;
   let loadedEntitlementUserId = "";
-  const whatsAppUrl = "https://wa.me/35799180703";
+  const whatsAppUrl = "https://wa.me/35799824320";
 
   language.subscribe((value: LanguageCode) => {
     currentLang = value;

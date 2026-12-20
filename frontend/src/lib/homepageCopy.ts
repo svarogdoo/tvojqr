@@ -192,7 +192,7 @@ export const homepageCopy = {
         description:
           "Message us there for the quickest reply, or call the same number if that is easier.",
         whatsapp: "WhatsApp",
-        call: "Call +357 99 180703",
+        call: "Call +357 99 824320",
       },
       fields: {
         name: "Name",
@@ -412,7 +412,7 @@ export const homepageCopy = {
         description:
           "Escríbenos allí para una respuesta más rápida, o llama al mismo número si te resulta más fácil.",
         whatsapp: "WhatsApp",
-        call: "Llamar al +357 99 180703",
+        call: "Llamar al +357 99 824320",
       },
       fields: {
         name: "Nombre",
@@ -632,7 +632,7 @@ export const homepageCopy = {
         description:
           "Scrivici lì per una risposta più rapida, oppure chiama lo stesso numero se è più comodo.",
         whatsapp: "WhatsApp",
-        call: "Chiama +357 99 180703",
+        call: "Chiama +357 99 824320",
       },
       fields: {
         name: "Nome",
@@ -850,7 +850,7 @@ export const homepageCopy = {
         description:
           "Pošaljite nam poruku tamo za najbrži odgovor ili nazovite isti broj ako vam je lakše.",
         whatsapp: "WhatsApp",
-        call: "Nazovi +357 99 180703",
+        call: "Nazovi +357 99 824320",
       },
       fields: {
         name: "Ime",

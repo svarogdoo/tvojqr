@@ -25,7 +25,7 @@
         <section>
           <h2 class="text-xl font-semibold text-stone-900">1. Who Controls Your Data</h2>
           <p class="mt-3">
-            HostingQr is operated by Svarog d.o.o., Jovana R. Deretica 61, 89101 Trebinje, Bosnia and Herzegovina. JIB: 4404749190009. For privacy questions, deletion requests, or data requests, contact <a class="font-medium text-stone-950 underline" href="mailto:support@hostingqr.com">support@hostingqr.com</a> or <a class="font-medium text-stone-950 underline" href="tel:+35799180703">+357 99 180703</a>.
+            HostingQr is operated by Svarog d.o.o., Jovana R. Deretica 61, 89101 Trebinje, Bosnia and Herzegovina. JIB: 4404749190009. For privacy questions, deletion requests, or data requests, contact <a class="font-medium text-stone-950 underline" href="mailto:support@hostingqr.com">support@hostingqr.com</a> or <a class="font-medium text-stone-950 underline" href="tel:+35799824320">+357 99 824320</a>.
           </p>
         </section>
 
